@@ -1,0 +1,10 @@
+N = 3: matrix size 1, all 8 tournaments: nonsingular: True
+N = 4: matrix size 2, all 64 tournaments: nonsingular: True
+N = 5: matrix size 4, all 1024 tournaments: nonsingular: True
+N = 6: matrix size 6, transitive and 7 random tournaments: nonsingular: True
+N = 7: matrix size 9, transitive and 7 random tournaments: nonsingular: True
+N = 8: matrix size 12, transitive and 7 random tournaments: nonsingular: True
+N = 9: matrix size 16, transitive and 7 random tournaments: nonsingular: True
+N = 10: matrix size 20, transitive and 7 random tournaments: nonsingular: True
+N = 4, L_01 = 1 + c, L_10 = c with c = 38727 in GF(2^16) (not in F_2): L_pq + L_qp = 1 for all p != q, rank of M_4(L) = 1 of 2: singular, as stated
+ALL OK

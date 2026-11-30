@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. It is not peer reviewed."
+title: "The crossing number of K_{2,m,n}: Harborth's conjecture for complete tripartite graphs with a part of size two"
+version: "1.0"
+authors:
+  - alias: schulzee
+    name: "schulzee"
+date-released: 2026-11-30
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+keywords:
+  - crossing number
+  - complete tripartite graph
+  - Harborth's conjecture
+  - independent odd crossing number
+  - Zarankiewicz's conjecture
+  - polynomial method
+abstract: >-
+  A proof that the crossing number and the independent odd crossing number of the complete tripartite
+  graph K_{2,m,n} are Z(m+2,n+2) - mn for all m, n (Harborth's conjecture of 1971 for K_{2,m,n}), and that
+  the independent odd crossing number of K_{1,m,n} is Z(m+1,n+1) - floor(m/2) floor(n/2). The proof adapts
+  the polynomial method of the 2026 proofs of the Harary-Hill and Zarankiewicz conjectures in the form of
+  Schaefer and Stefankovic (arXiv:2611.21516). It was found and written by AI agents (Claude, Anthropic)
+  and checked by AI referees only; no human mathematician has checked it. It depends on two statements of
+  the unrefereed preprint arXiv:2611.21516, whose proofs are reproduced in the appendix. We found no
+  earlier proof (search of 2026-11-30); novelty is not stated as a fact. The case K_{3,m,n} is open.
+references:
+  - type: article
+    title: "Crossing numbers of complete graphs: the independent odd crossing number"
+    authors:
+      - family-names: Schaefer
+        given-names: Marcus
+      - family-names: Štefankovič
+        given-names: Daniel
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2611.21516"
+    notes: "Preprint, version 1 of 16 November 2026. Source of the two tools of the proof (Lemma 3.1 and Corollary 3.1; Theorem 3 and Corollary 4.1) and of the question."
+  - type: article
+    title: "Über die Kreuzungszahl vollständiger, n-geteilter Graphen"
+    authors:
+      - family-names: Harborth
+        given-names: Heiko
+    journal: "Mathematische Nachrichten"
+    volume: 48
+    start: 179
+    end: 188
+    year: 1971
+    notes: "The drawings and the conjecture."
+  - type: article
+    title: "On crossing numbers of complete tripartite and balanced complete multipartite graphs"
+    authors:
+      - family-names: Gethner
+        given-names: Ellen
+      - family-names: Hogben
+        given-names: Leslie
+      - family-names: Lidický
+        given-names: Bernard
+      - family-names: Pfender
+        given-names: Florian
+      - family-names: Ruiz
+        given-names: Amanda
+      - family-names: Young
+        given-names: Michael
+    journal: "Journal of Graph Theory"
+    volume: 84
+    start: 552
+    end: 565
+    year: 2017
+    notes: "The upper bound in the form that the paper uses."

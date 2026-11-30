@@ -1,0 +1,680 @@
+% GENERATED from harborth_k2mn.md by tools/md2tex.py. Do not edit; edit the .md file.
+% Compile: tectonic harborth_k2mn.tex
+\documentclass[10pt]{amsart}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={AI-generated},pdftitle={The crossing number of K(2,m,n)}}
+\emergencystretch=3em
+\raggedbottom
+\newenvironment{stmt}[1]{\par\medskip\noindent\textbf{#1}\ \itshape\ignorespaces}{\par\smallskip}
+\newenvironment{note}{\par\medskip\noindent\begin{center}\begin{tabular}{|p{0.92\textwidth}|}\hline}{\\\hline\end{tabular}\end{center}\medskip}
+\begin{document}
+
+\title[The crossing number of $K_{2,m,n}$]{The crossing number of $K_{2,m,n}$: Harborth's conjecture for complete tripartite graphs with a part of size two}
+\author[AI-generated]{AI-generated (Claude, Anthropic); not checked by a human mathematician; see Section 1.4}
+\date{2026-11-30}
+\begin{abstract}
+Let $z(k)=\lfloor k/2\rfloor\lfloor (k-1)/2\rfloor$ and $Z(M,N)=z(M)z(N)$. We prove that the crossing number of the complete tripartite graph $K_{2,m,n}$ is $Z(m+2,n+2)-mn$ for all $m,n\ge 1$. This is the value that Harborth conjectured in 1971. The same value holds for the independent odd crossing number, and thus for all crossing number variants between the two. We also prove that the independent odd crossing number of $K_{1,m,n}$ is $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. The proof adapts the polynomial method of the 2026 proofs of the Harary--Hill and Zarankiewicz conjectures, in the form given by Schaefer and \v{S}tefankovi\v{c} (arXiv:2611.21516). The new step is a labelling of the edges of $K_{l,m,n}$ by the cells of an $(m+l)\times(n+l)$ grid, together with a space of polynomials that vanish on prescribed planes. The method does not reach $K_{3,m,n}$. \textbf{Status.} The proof was found and written by AI agents and checked by AI referees only. It depends on two statements of the unrefereed preprint arXiv:2611.21516; complete proofs of both statements are reproduced in the appendix. We found no earlier proof of the main theorem (search of 2026-11-30).
+
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+
+Take three groups of points in the plane, with $l$, $m$ and $n$ points. Join each two points from different groups by a curve. Points of the same group are not joined. What is the smallest possible number of crossings of the curves? This number is the \emph{crossing number} $\operatorname{cr}(K_{l,m,n})$ of the complete tripartite graph $K_{l,m,n}$.
+
+For two groups this is Tur\'an's brick factory problem. Zarankiewicz [Zar] gave a drawing of $K_{m,n}$ with $Z(m,n)$ crossings and a proof of optimality that has a gap (see [Guy]). For the complete graph $K_n$ the corresponding conjecture is due to Harary and Hill [HH]. Harborth [Har] gave drawings of all complete multipartite graphs and conjectured that they are optimal. For three groups his number is
+
+\[
+A(n_1,n_2,n_3)=\sum_{i=1}^{3}\Bigl(z(n_j)z(n_k)+z(n_i)\Bigl\lfloor\frac{n_jn_k}{2}\Bigr\rfloor\Bigr),\qquad \lbrace j,k\rbrace=\lbrace 1,2,3\rbrace\setminus\lbrace i\rbrace .
+\]
+This form of the bound, with a straight-line drawing that attains it, is in the paper of Gethner, Hogben, Lidick\'y, Pfender, Ruiz and Young [GHLPRY]. For $l=1$ and $l=2$ it reads $A(1,m,n)=Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$ and $A(2,m,n)=Z(m+2,n+2)-mn$ (Lemma 7.1).
+
+\emph{Exact values before 2026.} Proofs for infinite families were known only when two parts are small: $K_{1,2,n}$ and conditional results for $K_{1,m,n}$ (Ho [Ho08]), $K_{2,2,n}$ (Kle\v{s}\v{c} and Schr\"otter [KS]), $K_{1,3,n}$ and $K_{2,3,n}$ (Asano [Asa]), $K_{1,4,n}$ (Huang and Zhao [HZ]), $K_{2,4,n}$ (Ho [Ho13]); see the survey [CHN, Section 2.1]. Ho [Ho08] and Yang and Wang [YW] proved that Zarankiewicz's conjecture implies Harborth's value for $\operatorname{cr}(K_{1,m,n})$. Gethner et al. [GHLPRY] proved $\operatorname{cr}(K_{n,n,n})\ge 0.666\thinspace A(n,n,n)$ for large $n$.
+
+\emph{The year 2026.} Two preprints of OpenAI, dated 23 September 2026, give proofs of the Harary--Hill conjecture [OAIa] and of Zarankiewicz's conjecture [OAIb] by a new polynomial method over a field of characteristic 2. Balko [Bal] and Salazar [Sal] wrote expositions of the proof for complete graphs. Schaefer and \v{S}tefankovi\v{c} [SS] gave self-contained proofs of both results in a stronger form, for the independent odd crossing number. In their list of open questions they write: ``Can the edge chain approach be adapted to prove Harborth's conjecture? The case $k=3$ would be a good starting point.'' This paper answers the question for complete tripartite graphs with a part of size $1$ or $2$.
+
+\subsection{Results}
+
+A \emph{drawing} and the crossing numbers $\operatorname{cr}$ and $\operatorname{iocr}$ are defined in Section 2. We have $\operatorname{iocr}(G)\le\operatorname{cr}(G)$ for every graph $G$.
+
+\begin{stmt}{Theorem 1.1 (a part of size one).}
+For all $m,n\ge 1$,
+
+\[
+\operatorname{iocr}(K_{1,m,n})=\operatorname{cr}(K_{1,m,n})=Z(m+1,n+1)-\Bigl\lfloor\frac m2\Bigr\rfloor\Bigl\lfloor\frac n2\Bigr\rfloor .
+\]
+\end{stmt}
+
+\begin{stmt}{Theorem 1.2 (a part of size two; Harborth's conjecture for $K_{2,m,n}$).}
+For all $m,n\ge 1$,
+
+\[
+\operatorname{iocr}(K_{2,m,n})=\operatorname{cr}(K_{2,m,n})=Z(m+2,n+2)-mn .
+\]
+\end{stmt}
+
+Both theorems are proved modulo the two statements of [SS] that are named in Section 1.4; their proofs are in Appendix A. The proofs do not use Zarankiewicz's conjecture.
+
+\begin{stmt}{Corollary 1.3 (other crossing numbers).}
+Let $G$ be $K_{1,m,n}$ or $K_{2,m,n}$. Every graph parameter $\varphi$ with $\operatorname{iocr}(G)\le\varphi(G)\le\operatorname{cr}(G)$ has the value of Theorem 1.1 or 1.2 on $G$. This applies to the odd crossing number, the pair crossing number, the algebraic crossing number, and to their variants in which crossings of adjacent edges are forbidden or not counted (see [PT], [Sch], [SS, Section 2]).
+
+\end{stmt}
+
+\begin{stmt}{Corollary 1.4 (the 4-partite graphs $K_{1,1,m,n}$; conditional).}
+Assume the three lower bounds of Yang, Lu, Chen and Yang [YLCY, Theorems 1, 2 and 3], Harborth's upper bound [Har] for $K_{1,1,m,n}$, and $\operatorname{cr}(K_{p,q})=Z(p,q)$ for all $p,q$ ([OAIb]; [SS, Theorem 2]). Then, for all $m,n\ge 1$,
+
+\[
+\operatorname{cr}(K_{1,1,m,n})=Z(m+2,n+2)-mn+\Bigl\lfloor\frac m2\Bigr\rfloor\Bigl\lfloor\frac n2\Bigr\rfloor .
+\]
+\end{stmt}
+
+The proof of Corollary 1.4 is in Section 7.3. It uses Theorems 1.1 and 1.2 for the ordinary crossing number.
+
+\subsection{What is new and what is not}
+
+\begin{itemize}
+\item \emph{Not new:} the ordinary crossing number in Theorem 1.1. Given Zarankiewicz's formula, it follows from the inequalities of Ho [Ho08] and of Yang and Wang [YW]; Section 7.4 has the computation. Zarankiewicz's formula is the result of [OAIb] and of [SS, Theorem 2]. Our proof of Theorem 1.1 is direct and does not use these results.
+\item \emph{We found no earlier proof} (search of 2026-11-30, see the file \texttt{STATUS.md} of the repository) of Theorem 1.2, for $\operatorname{cr}$ and for $\operatorname{iocr}$, and of the statement on $\operatorname{iocr}$ in Theorem 1.1. For $\min(m,n)\le 4$ the value of $\operatorname{cr}(K_{2,m,n})$ is in the literature that Section 1.1 names. The first case that we did not find there is $K_{2,5,5}$, with the value $56$. We know no derivation of Theorem 1.2 from Zarankiewicz's formula.
+\item \emph{Not new as a value:} Corollary 1.4. The formula is Harborth's conjecture for $K_{1,1,m,n}$. The reduction is that of [YLCY]; we add the hypothesis on $K_{2,m,n}$ (Theorem 1.2) and correct one intermediate value. Shanthini and Babujee [SB] state $\operatorname{cr}(K_{1,1,m,n})=\operatorname{cr}(K_{m+2,n+2})+\lfloor m/2\rfloor\lfloor n/2\rfloor-mn$, which gives the same value; the survey [CHN, Section 1.1 and Theorem 2.9] marks that result as one from a journal without reliable peer review. We did not read [SB].
+\item \emph{The method is not ours.} The pairing, the cycle identity, the localization at a vertex, the descent and the dimension argument are those of [OAIa], [OAIb] and [SS]. Sections 5 and 6 follow the proof of [SS, Theorem 2] step by step. New are the labelling of Section 3 and the spaces of Section 4.
+\end{itemize}
+
+A search cannot exclude unpublished or unindexed work. We make no claim of priority.
+
+\subsection{Origin and status of this text}
+
+\textbf{This paper is AI-generated.} The proof was found and written by AI agents (Claude, Anthropic). It was refereed by an AI agent of a different model family (GPT-6.2 Astra, OpenAI), which derived the argument again and reported three repairs. The repairs are applied in this text (the exact hypothesis of Lemma 2.2; the domain of the evaluation map in Section 6; the computation in Section 7.3). A second AI referee (Claude), which did not read the first report, wrote the proof again and found no error; its points on the presentation are applied (Lemma 3.1, the remark after the table in Section 3, Remarks 8.3 and 8.4). \textbf{No human mathematician has checked the proof.}
+
+\textbf{Dependence on unrefereed work of 2026.} The proofs of Theorems 1.1 and 1.2 use two statements of the preprint [SS] (arXiv:2611.21516, version 1 of 16 November 2026), which is not refereed:
+
+\begin{itemize}
+\item[(a)] the intersection pairing and its cycle identity, [SS, Lemma 3.1 and Corollary 3.1]; here Lemma 2.1;
+\item[(b)] the local detector, [SS, Theorem 3 and Corollary 4.1]; here Lemma 2.2.
+\end{itemize}
+
+Complete proofs of both statements are reproduced in Appendix A, with attribution. Statement (b) is new in [SS]. We use it for both parities of the number $N$ of nodes; in [SS] it is stated for all $N\ge 3$ and applied for odd $N$ only. With Appendix A the proofs of Theorems 1.1 and 1.2 are self-contained, except for the upper bound, which is the published theorem [GHLPRY, Theorem 1.1] (and [Har]). The theorems do not depend on [OAIa], [OAIb], [Bal] or [Sal]. Corollary 1.4 has more hypotheses: an unrefereed preprint of 2022 and Zarankiewicz's formula.
+
+Programs that test each step on explicit drawings are in the directory \texttt{programs/} of the repository (Section 9). The tests are not a part of the proof.
+
+\subsection{The method in brief}
+
+A drawing $D$ of a graph defines a bilinear form $R_D$ over $\mathbb F_2$ on edge chains. It records the parity of the crossings of independent edges, and it vanishes on pairs of cycles (Lemma 2.1). For $K_{M,N}$ the edges are the cells of an $M\times N$ grid. A polynomial $H(x,u,y,v)$ of small degree, evaluated at pairs of cells and multiplied by Lagrange weights, gives a tensor of cycles; so the sum of its values over all pairs of edges, weighted by $R_D$, is zero. If the polynomial is chosen so that it vanishes at all pairs of adjacent edges, the sum runs over the pairs of independent edges that cross an odd number of times. This gives an isotropic space of functions on these pairs, and the dimension of the space bounds their number from below.
+
+For $K_{l,m,n}$ we use the grid with $m+l$ rows and $n+l$ columns: each vertex of the small class $A$ is a row and a column. The $l^2$ cells in the corner $A\times A$ are not edges. In the boundary computation the diagonal cells of the corner appear twice and cancel in characteristic 2. The other cells of the corner, and the pairs of edges that are adjacent through a vertex of $A$, must be killed by vanishing conditions on the polynomials. For $l\le 2$ these conditions cost exactly the difference between $Z(m+l,n+l)$ and Harborth's number.
+
+\section{Drawings, crossing numbers and three tools}
+
+\subsection{Definitions}
+
+All graphs are finite and simple. A \emph{drawing} $D$ of a graph $G$ in the plane represents the vertices by distinct points and each edge by a simple piecewise linear arc between its end vertices, such that: no edge passes through a vertex; two edges have finitely many common points; each common point of two edges that is not a common end vertex is a crossing (the edges cross transversally there); no three edges cross in one point. Adjacent edges can cross, and two edges can cross several times. This is the class of drawings of [SS, Section 2], with simple piecewise linear arcs. This is no restriction: a self-crossing of an edge can be removed without a change of its crossings with other edges, and a drawing with continuous arcs can be approximated by one of this class with the same crossings.
+
+Let $\operatorname{cr}_D(e,f)$ be the number of crossings of the edges $e\ne f$. Then $\operatorname{cr}(D)=\sum_{\lbrace e,f\rbrace}\operatorname{cr}_D(e,f)$ and $\operatorname{cr}(G)=\min_D\operatorname{cr}(D)$. Two edges are \emph{independent} if they have no common end vertex. The number $\operatorname{iocr}(D)$ is the number of unordered pairs $\lbrace e,f\rbrace$ of independent edges with $\operatorname{cr}_D(e,f)$ odd, and $\operatorname{iocr}(G)=\min_D\operatorname{iocr}(D)$ is the \emph{independent odd crossing number}. Since $\operatorname{iocr}(D)\le\operatorname{cr}(D)$ for every drawing, $\operatorname{iocr}(G)\le\operatorname{cr}(G)$.
+
+For a field $K$ of characteristic 2 let $C_1(G;K)$ be the vector space with the edges of $G$ as a basis, and let $\partial(vw)=v+w$. The kernel $Z_1(G;K)$ of $\partial$ is the \emph{cycle space}. The matrix of $\partial$ has entries in $\mathbb F_2$, so $Z_1(G;K)$ is spanned by $Z_1(G;\mathbb F_2)$.
+
+The \emph{rotation} at a vertex $v$ of a drawing is the counter-clockwise cyclic order of the edges at $v$. A \emph{cut} of the rotation is a linear order $\prec_v$ of the edges at $v$ that is obtained from the rotation by the choice of a first edge.
+
+\subsection{The pairing}
+
+The first tool is a bilinear form that a drawing defines on the edge chains.
+
+\begin{stmt}{Lemma 2.1 (pairing; [SS, Lemma 3.1 and Corollary 3.1]).}
+Let $D$ be a drawing of a graph $G$, and let a cut $\prec_v$ be chosen at each vertex $v$. Let $R=R_D$ be the bilinear form on $C_1(G;\mathbb F_2)$ with
+
+\begin{itemize}
+\item[(a)] $R(e,f)=\operatorname{cr}_D(e,f) \bmod 2$ if $e,f$ are independent;
+\item[(b)] $R(e,f)=\operatorname{cr}_D(e,f)+[e\prec_v f] \bmod 2$ if $e\ne f$ have the common end vertex $v$;
+\item[(c)] $R(e,e)=1$.
+\end{itemize}
+
+Then $R(z,z')=0$ for all cycles $z,z'\in Z_1(G;\mathbb F_2)$.
+
+\end{stmt}
+
+Here $[e\prec_v f]$ is $1$ if $e\prec_v f$ and $0$ if not. The proof is in Appendix A.1. We use these consequences. By (a), $R(e,f)=R(f,e)$ for independent edges. By (b), $R(e,f)+R(f,e)=1$ for adjacent edges $e\ne f$. We extend $R$ bilinearly to $C_1(G;K)$ for a field $K\supseteq\mathbb F_2$; then $R(z,z')=0$ for all $z,z'\in Z_1(G;K)$. Let
+
+\[
+T_D=\lbrace (e,f): e,f \text{ independent edges},\ R_D(e,f)=1\rbrace .
+\]
+The set $T_D$ of ordered pairs is symmetric, and $\lvert T_D\rvert=2\operatorname{iocr}(D)$.
+
+\subsection{The local detector}
+
+A \emph{tournament} on a finite set $I$ is a matrix $L=(L_{pq})_{p,q\in I}$ \textbf{with entries in $\mathbb F_2$} such that $L_{pq}+L_{qp}=1$ for all $p\ne q$. There is no condition on the diagonal.
+
+\begin{stmt}{Lemma 2.2 (local detector; [SS, Theorem 3 and Corollary 4.1]).}
+Let $N\ge 3$, let $w_1,\dots,w_N$ be algebraically independent over $\mathbb F_2$, and let $K$ be a field that contains $\mathbb F_2(w_1,\dots,w_N)$. Put $\lambda_p=\prod_{q\ne p}(w_p+w_q)^{-1}$, $d_1=\lceil (N-3)/2\rceil$ and $d_2=\lfloor (N-3)/2\rfloor$. Let $L$ be a tournament on $\lbrace 1,\dots,N\rbrace$, and let $(e_1,e_2)$ be $(d_1,d_2)$ or $(d_2,d_1)$. Let $F\in K[u,v]$ have degree at most $e_1$ in $u$ and at most $e_2$ in $v$. If
+
+\[
+\sum_{p\ne q}L_{pq}\lambda_p\lambda_q(w_p+w_q)F(w_p,w_q)Q(w_p,w_q)=0
+\]
+for all $Q\in K[u,v]$ of degree at most $e_2$ in $u$ and at most $e_1$ in $v$, then $F=0$.
+
+\end{stmt}
+
+The proof is in Appendix A.2. The hypothesis that the entries of $L$ are in $\mathbb F_2$ is necessary: the statement is false for some matrices with $L_{pq}+L_{qp}=1$ and entries in a larger field (Remark A.7). In this paper $L$ is always a matrix of values of the form $R_D$ on edges, so its entries are in $\mathbb F_2$.
+
+\subsection{Lagrange weights}
+
+The third tool is elementary.
+
+\begin{stmt}{Lemma 2.3 (Lagrange).}
+Let $x_1,\dots,x_k$ be distinct elements of a field of characteristic 2 and $\omega_i=\prod_{h\ne i}(x_i+x_h)^{-1}$. Then $\sum_i\omega_ig(x_i)=0$ for every polynomial $g$ of degree at most $k-2$ with coefficients in that field, and $\sum_i\omega_ix_i^{k-1}=1$.
+
+\end{stmt}
+
+\begin{proof}
+For a polynomial $g$ of degree at most $k-1$, Lagrange interpolation gives $g(x)=\sum_i\omega_ig(x_i)\prod_{h\ne i}(x+x_h)$. Compare the coefficients of $x^{k-1}$.
+\end{proof}
+
+\section{The grid model of $K_{l,m,n}$}
+
+Let $l\in\lbrace 1,2\rbrace$ and $G=K_{l,m,n}$ with the classes $A$, $B$, $C$ of sizes $l$, $m$, $n$. Put $M=m+l$ and $N=n+l$. For $l=1$ we write $A=\lbrace a\rbrace$. For $l=2$ we write $A=\lbrace a,a'\rbrace$; the order of the two vertices is fixed.
+
+\textbf{Rows, columns, cells.} Let $B^+=B\sqcup A$ be the set of \emph{rows} and $C^+=C\sqcup A$ the set of \emph{columns}; two disjoint copies of $A$ are used. Let $K$ be the field of rational functions over $\mathbb F_2$ in $M+N$ independent variables $U_i$ ($i\in B^+$) and $W_j$ ($j\in C^+$). We write $s_a=U_a$ and $t_a=W_a$ for $a\in A$, and for $l=2$ also $s=s_a$, $s'=s_{a'}$, $t=t_a$, $t'=t_{a'}$. Each edge $e$ of $G$ gets a row $\rho(e)$ and a column $\kappa(e)$:
+
+{\small
+\begin{longtable}{|l|l|l|l|}
+\hline
+edge $e$ & row $\rho(e)$ & column $\kappa(e)$ & point $(U_e,W_e)$ \\
+\hline\endhead
+$pc$ with $p\in B$, $c\in C$ & $p$ & $c$ & $(U_p,W_c)$ \\
+$ac$ with $a\in A$, $c\in C$ & $a$ & $c$ & $(s_a,W_c)$ \\
+$pa$ with $p\in B$, $a\in A$ & $p$ & $a$ & $(U_p,t_a)$ \\
+\hline
+\end{longtable}
+}
+
+We put $U_e=U_{\rho(e)}$ and $W_e=W_{\kappa(e)}$. The map $e\mapsto(\rho(e),\kappa(e))$ is a bijection from $E(G)$ to the set of cells $B^+\times C^+$ without the corner $A\times A$. The cells $(a,a)$ of the corner are the \emph{loop cells}. For $l=2$ the cells $(a,a')$ and $(a',a)$ are the \emph{phantom cells}; their points are $(s,t')$ and $(s',t)$.
+
+The model has this origin: $K_{l,m,n}$ is obtained from $K_{M,N}$ if, for each $a\in A$, the row vertex $a$ and the column vertex $a$ are identified, and the edges between them are deleted. This is a motivation only. No drawing is contracted, and no drawing of $K_{M,N}$ is used. All statements below are about $G$ and one drawing of $G$.
+
+\textbf{Weights.} Let $\beta_i=\prod_{h\in B^+,h\ne i}(U_i+U_h)^{-1}$ for $i\in B^+$ and $\gamma_j=\prod_{h\in C^+,h\ne j}(W_j+W_h)^{-1}$ for $j\in C^+$. The weight of an edge is $\operatorname{wt}(e)=\beta_{\rho(e)}\gamma_{\kappa(e)}\ne 0$. For a polynomial $H\in K[x,u,y,v]$ and edges $e,f$ we write $H(e,f)=H(U_e,W_e,U_f,W_f)$.
+
+\begin{stmt}{Lemma 3.1 (incidence).}
+(1) The edges at $p\in B$ are the edges with row $p$; their columns are the elements of $C^+$, each once. The edges at $c\in C$ are the edges with column $c$; their rows are the elements of $B^+$, each once. The edges at $a\in A$ are the edges with row $a$ (their columns are the elements of $C$, each once) and the edges with column $a$ (their rows are the elements of $B$, each once).
+(2) Two distinct edges $e,f$ are adjacent if and only if they have the same row, or the same column, or, for some $a\in A$, one of them has the row $a$ and the other has the column $a$.
+(3) If $e,f$ are independent, then $U_e\ne U_f$ and $W_e\ne W_f$.
+
+\end{stmt}
+
+\begin{proof}
+(1) is read from the table. (2) A common end vertex in $B$ is a common row, and a common end vertex in $C$ is a common column. Two distinct edges at $a\in A$ are $ac,ac'$ (same row), or $pa,qa$ (same column), or $ac,qa$ (the third case). The converse follows from (1). (3) follows from (2).
+\end{proof}
+
+We call a pair of edges $\lbrace ac,qa\rbrace$ with $a\in A$, $c\in C$, $q\in B$ a \emph{mixed pair at $a$}. A mixed pair is a pair of adjacent edges with different rows and different columns. For such a pair the values $R(e,f)$ and $R(f,e)$ are two bits with the sum $1$, and nothing more is known. The polynomials of Section 4 vanish at these pairs.
+
+\begin{stmt}{Lemma 3.2 (cycle identity).}
+Let $H\in K[x,u,y,v]$ have degree at most $M-2$ in $x$ and in $y$, and at most $N-2$ in $u$ and in $v$. If $l=2$, assume the four identities
+
+\[
+H(s,t',y,v)=0,\qquad H(s',t,y,v)=0,\qquad H(x,u,s,t')=0,\qquad H(x,u,s',t)=0 .
+\]
+Then for every drawing $D$ of $G$ and every choice of the cuts,
+
+\[
+\sum_{e,f\in E(G)}\operatorname{wt}(e)\operatorname{wt}(f)H(e,f)R_D(e,f)=0 ,
+\]
+where the sum is over all ordered pairs of edges, the pairs with $e=f$ included.
+
+\end{stmt}
+
+\begin{proof}
+Let $\tau_{ef}=\operatorname{wt}(e)\operatorname{wt}(f)H(e,f)$. We show first that for each edge $f$ the chain $z_f=\sum_e\tau_{ef}\thinspace e$ is a cycle. Fix $f$ and put $h(x,u)=H(x,u,U_f,W_f)$. The polynomial $h$ has degree at most $M-2$ in $x$ and at most $N-2$ in $u$, and for $l=2$ it vanishes at the two phantom points. Up to the factor $\operatorname{wt}(f)$, the coefficient of $\partial z_f$ at a vertex is as follows, by Lemma 3.1 (1).
+
+At $p\in B$: $\beta_p\sum_{j\in C^+}\gamma_jh(U_p,W_j)$. This is $0$ by Lemma 2.3 for the $N$ elements $W_j$.
+
+At $c\in C$: $\gamma_c\sum_{i\in B^+}\beta_ih(U_i,W_c)$. This is $0$ by Lemma 2.3 for the $M$ elements $U_i$.
+
+At $a\in A$: $\beta_a\sum_{c\in C}\gamma_ch(s_a,W_c)+\gamma_a\sum_{p\in B}\beta_ph(U_p,t_a)$. By Lemma 2.3 for all of $C^+$ and for all of $B^+$, and since the characteristic is 2,
+
+\[
+\sum_{c\in C}\gamma_ch(s_a,W_c)=\sum_{b\in A}\gamma_bh(s_a,t_b),\qquad \sum_{p\in B}\beta_ph(U_p,t_a)=\sum_{b\in A}\beta_bh(s_b,t_a).
+\]
+So the coefficient at $a$ is
+
+\[
+\beta_a\gamma_ah(s_a,t_a)+\gamma_a\beta_ah(s_a,t_a)+\sum_{b\in A,\ b\ne a}\bigl(\beta_a\gamma_bh(s_a,t_b)+\gamma_a\beta_bh(s_b,t_a)\bigr).
+\]
+The first two terms belong to the loop cell $(a,a)$; they are equal and cancel. For $l=1$ there are no other terms. For $l=2$ the other terms are values of $h$ at the phantom points, and they are $0$. So $z_f$ is a cycle. In the same way, with the hypotheses on the last two variables, $\sum_f\tau_{ef}\thinspace f$ is a cycle for each edge $e$.
+
+Now let $z_1,\dots,z_r$ be a basis of the space spanned by the chains $z_f$ (the column space of the matrix $\tau$). It consists of cycles. There are unique chains $y_1,\dots,y_r$ with $\tau_{ef}=\sum_k(z_k)_e(y_k)_f$ for all $e,f$. Each $y_k$ is a linear combination of rows of $\tau$, because the $z_k$ are linearly independent; so each $y_k$ is a cycle. Hence $\sum_{e,f}\tau_{ef}R(e,f)=\sum_kR(z_k,y_k)=0$ by Lemma 2.1.
+\end{proof}
+
+\section{The polynomial spaces}
+
+\textbf{Degrees.} Let
+
+\[
+d_x=\Bigl\lceil\frac{M-3}{2}\Bigr\rceil,\qquad d_y=\Bigl\lfloor\frac{M-3}{2}\Bigr\rfloor,\qquad d_u=\Bigl\lfloor\frac{N-3}{2}\Bigr\rfloor,\qquad d_v=\Bigl\lceil\frac{N-3}{2}\Bigr\rceil .
+\]
+So $d_x+d_y=M-3$ and $d_u+d_v=N-3$. Let $\mathcal P$ be the space of all $P\in K[x,u,y,v]$ of degree at most $d_x,d_u,d_y,d_v$ in $x,u,y,v$; $\mathcal P=0$ if a bound is negative. For odd $M=2k+1$ we have $d_x=d_y=k-1$, and for even $M=2k$ we have $d_x=k-1$, $d_y=k-2$. In both cases $(d_x+1)(d_y+1)=z(M)$. The same holds for $N$ with $d_v,d_u$. Hence
+
+\[
+\dim\mathcal P=(d_x+1)(d_y+1)(d_u+1)(d_v+1)=Z(M,N).
+\]
+A bound is negative only if $M=2$ or $N=2$, and then $Z(M,N)=0$. Let $(\sigma P)(x,u,y,v)=P(y,v,x,u)$.
+
+\textbf{Definition 4.1 (the space $S$).} For $l=1$,
+
+\[
+S=\lbrace P\in\mathcal P:\ P(s_a,u,y,t_a)=0\rbrace .
+\]
+For $l=2$, $S$ is the space of all $P\in\mathcal P$ with
+
+\[
+\text{(i)}\ P(s',t,y,v)=0,\qquad \text{(ii)}\ P(x,u,s,t')=0,\qquad \text{(iii)}\ P(x,t,s,v)=0,\qquad \text{(iv)}\ P(s',u,y,t')=0 .
+\]
+Each condition is an identity of polynomials in the two free variables.
+
+The meaning of the conditions for $l=2$: by (i), $P$ vanishes if the first edge is replaced by the phantom cell $(a',a)$; by (ii), $P$ vanishes if the second edge is replaced by the phantom cell $(a,a')$; by (iii), $P(e,f)=0$ if $e$ has the column $a$ and $f$ has the row $a$; by (iv), $P(e,f)=0$ if $e$ has the row $a'$ and $f$ has the column $a'$. The two vertices of $A$ are treated in opposite ways. This asymmetry is necessary for the count of the next lemma (Remark 8.2).
+
+\begin{stmt}{Lemma 4.2 (dimension).}
+For $l=1$, $\dim S=Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. For $l=2$, $\dim S=Z(m+2,n+2)-mn$.
+
+\end{stmt}
+
+\begin{proof}
+If $\mathcal P=0$, then $l=1$ and $m=1$ or $n=1$, and both sides are $0$. Let all four bounds be non-negative. A translation of the variables, $P(x,u,y,v)\mapsto P(x+\xi,u+\eta,y+\zeta,v+\theta)$ with $\xi,\eta,\zeta,\theta\in K$, is a linear automorphism of $\mathcal P$.
+
+Let $l=1$ and $\tilde P(x,u,y,v)=P(x+s_a,u,y,v+t_a)$. The condition on $P$ is $\tilde P(0,u,y,0)=0$. It says that the coefficient of $x^\alpha u^\beta y^\gamma v^\delta$ in $\tilde P$ is $0$ whenever $\alpha=0$ and $\delta=0$. These are $(d_u+1)(d_y+1)$ coefficients. Now $d_u+1=\lfloor (N-1)/2\rfloor=\lfloor n/2\rfloor$ and $d_y+1=\lfloor (M-1)/2\rfloor=\lfloor m/2\rfloor$. So exactly $\lfloor m/2\rfloor\lfloor n/2\rfloor$ coefficients are $0$, the others are free, and $\dim S=Z(M,N)-\lfloor m/2\rfloor\lfloor n/2\rfloor$.
+
+Let $l=2$ and $\tilde P(x,u,y,v)=P(x+s',u+t,y+s,v+t')$. Each variable has one prescribed value in the conditions (i) to (iv): $x=s'$, $u=t$, $y=s$, $v=t'$. So the conditions are $\tilde P(0,0,y,v)=0$, $\tilde P(x,u,0,0)=0$, $\tilde P(x,0,0,v)=0$, $\tilde P(0,u,y,0)=0$. They say that the coefficient of $x^\alpha u^\beta y^\gamma v^\delta$ in $\tilde P$ is $0$ in the cases $\alpha=\beta=0$; $\gamma=\delta=0$; $\beta=\gamma=0$; $\alpha=\delta=0$. The union of the four cases is: ($\alpha=0$ or $\gamma=0$) and ($\beta=0$ or $\delta=0$). The number of pairs $(\alpha,\gamma)$ with $\alpha=0$ or $\gamma=0$ is $(d_y+1)+(d_x+1)-1=M-2=m$. The number of pairs $(\beta,\delta)$ with $\beta=0$ or $\delta=0$ is $d_u+d_v+1=N-2=n$. So exactly $mn$ coefficients are $0$, the others are free, and $\dim S=Z(M,N)-mn$.
+\end{proof}
+
+For the lower bounds the inequality $\dim S\ge\dots$ is sufficient. Written out for $m=2\mu+\epsilon$ and $n=2\nu+\delta$ with $\epsilon,\delta\in\lbrace 0,1\rbrace$, the dimensions are:
+
+{\small
+\begin{longtable}{|c|l|l|}
+\hline
+$(\epsilon,\delta)$ & $\dim S$ for $l=1$ & $\dim S$ for $l=2$ \\
+\hline\endhead
+$(0,0)$ & $\mu^2\nu^2-\mu\nu$ & $\mu(\mu+1)\nu(\nu+1)-4\mu\nu$ \\
+$(0,1)$ & $\mu^2\nu(\nu+1)-\mu\nu$ & $\mu(\mu+1)(\nu+1)^2-2\mu(2\nu+1)$ \\
+$(1,0)$ & $\mu(\mu+1)\nu^2-\mu\nu$ & $(\mu+1)^2\nu(\nu+1)-2\nu(2\mu+1)$ \\
+$(1,1)$ & $\mu(\mu+1)\nu(\nu+1)-\mu\nu$ & $(\mu+1)^2(\nu+1)^2-(2\mu+1)(2\nu+1)$ \\
+\hline
+\end{longtable}
+}
+
+\section{Injectivity}
+
+\begin{stmt}{Lemma 5.1 (injectivity).}
+Let $D$ be a drawing of $G=K_{l,m,n}$, $l\in\lbrace 1,2\rbrace$, and let $P\in S$. If $P(e,f)=0$ for all $(e,f)\in T_D$, then $P=0$.
+
+\end{stmt}
+
+\begin{proof}
+If $\mathcal P=0$ there is nothing to prove. So let $M\ge 3$ and $N\ge 3$. Assume that the lemma is false, and let $P\ne 0$ be a counterexample with the smallest degree in $x$.
+
+\emph{Step 1: localization at a vertex $j\in B$.} The set $B^+\setminus\lbrace j\rbrace$ has $M-1$ elements. Put $k_1=M-2-d_x=\lfloor (M-1)/2\rfloor\ge 1$ and $k_2=M-2-d_y=\lceil (M-1)/2\rceil\ge 1$; then $k_1+k_2=M-1$. Choose a partition $B^+\setminus\lbrace j\rbrace=J_1\sqcup J_2$ with $\lvert J_1\rvert=k_1$, $\lvert J_2\rvert=k_2$ and
+
+\begin{itemize}
+\item $a\in J_2$ if $l=1$;
+\item $a\in J_1$ and $a'\in J_2$ if $l=2$.
+\end{itemize}
+
+Let
+
+\[
+\mathcal U(x)=\prod_{h\in J_1}\frac{x+U_h}{U_j+U_h},\qquad \mathcal V(y)=\prod_{h\in J_2}\frac{y+U_h}{U_j+U_h}.
+\]
+Then $\mathcal U(U_i)\mathcal V(U_i)=0$ for $i\in B^+$, $i\ne j$, and $\mathcal U(U_j)\mathcal V(U_j)=1$. Let $Q\in K[u,v]$ be an arbitrary polynomial of degree at most $d_v$ in $u$ and at most $d_u$ in $v$, and let
+
+\[
+H(x,u,y,v)=P(x,u,y,v)\thinspace(u+v)\thinspace\mathcal U(x)\thinspace\mathcal V(y)\thinspace Q(u,v).
+\]
+The degree of $H$ is at most $d_x+k_1=M-2$ in $x$, at most $d_y+k_2=M-2$ in $y$, and at most $d_u+1+d_v=N-2$ in $u$ and in $v$. For $l=2$ the four identities of Lemma 3.2 hold: $H(s,t',y,v)=0$ because $\mathcal U(s)=0$; $H(s',t,y,v)=0$ by (i); $H(x,u,s,t')=0$ by (ii); $H(x,u,s',t)=0$ because $\mathcal V(s')=0$. So Lemma 3.2 gives $\sum_{e,f}\operatorname{wt}(e)\operatorname{wt}(f)H(e,f)R(e,f)=0$. We go through the ordered pairs $(e,f)$ with Lemma 3.1 (2).
+
+\begin{itemize}
+\item $e=f$, or $e\ne f$ with the same column: $H(e,f)=0$ by the factor $u+v$.
+\item $e\ne f$ with the same row $i$: $H(e,f)$ has the factor $\mathcal U(U_i)\mathcal V(U_i)$. It is $0$ unless $i=j$.
+\item Mixed pairs at $a$, $l=1$. The pair $(ac,qa)$ is the point $(s_a,W_c,U_q,t_a)$, where $P=0$ by the definition of $S$. The pair $(qa,ac)$ is the point $(U_q,t_a,s_a,W_c)$, where $\mathcal V(s_a)=0$.
+\item Mixed pairs at $a$, $l=2$. The pair $(ac,qa)$ is the point $(s,W_c,U_q,t)$, where $\mathcal U(s)=0$. The pair $(qa,ac)$ is the point $(U_q,t,s,W_c)$, where $P=0$ by (iii).
+\item Mixed pairs at $a'$, $l=2$. The pair $(a'c,qa')$ is the point $(s',W_c,U_q,t')$, where $P=0$ by (iv). The pair $(qa',a'c)$ is the point $(U_q,t',s',W_c)$, where $\mathcal V(s')=0$.
+\item Independent pairs: $R(e,f)=0$, or $(e,f)\in T_D$ and $P(e,f)=0$.
+\end{itemize}
+
+What remains are the pairs of distinct edges with row $j$. By Lemma 3.1 (1) these are the $N$ edges at the vertex $j$, one for each column $c\in C^+$; we call them $jc$. Put $L_{cd}=R(jc,jd)$ for $c\ne d$ in $C^+$. This is a tournament on $C^+$ with entries in $\mathbb F_2$, by Lemma 2.1 (b). We get
+
+\[
+\beta_j^2\sum_{c\ne d\in C^+}L_{cd}\gamma_c\gamma_d(W_c+W_d)F(W_c,W_d)Q(W_c,W_d)=0,\qquad F(u,v)=P(U_j,u,U_j,v).
+\]
+The polynomial $F$ has degree at most $d_u=\lfloor (N-3)/2\rfloor$ in $u$ and at most $d_v=\lceil (N-3)/2\rceil$ in $v$, and $Q$ is arbitrary of degree at most $d_v$ in $u$ and $d_u$ in $v$. The $N$ elements $W_c$, $c\in C^+$, are algebraically independent over $\mathbb F_2$, and the $\gamma_c$ are their weights. Lemma 2.2 with $(e_1,e_2)=(d_2,d_1)$ gives $F=0$.
+
+\emph{Step 2: descent.} The polynomial $P(x,u,x,v)$ has degree at most $d_x+d_y=M-3=m+l-3\le m-1$ in $x$. Here $l\le 2$ is used. By Step 1 it has the $m$ distinct roots $U_j$, $j\in B$. So $P(x,u,x,v)=0$, and $P=(x+y)P_1$ for a polynomial $P_1\ne 0$. (If $d_y=0$, then $P$ does not contain $y$, and $P(x,u,x,v)=0$ says $P=0$ at once.) The degrees of $P_1$ in $x$ and in $y$ are smaller by one than those of $P$, and the degrees in $u$ and $v$ are the same; so $P_1\in\mathcal P$. Each condition of Definition 4.1 gives a value to at most one of the variables $x,y$. After the substitution the factor $x+y$ is one of $s_a+y$, $s'+y$, $x+s$, which is not $0$. So $P_1$ satisfies the same condition, and $P_1\in S$. For $(e,f)\in T_D$ we have $U_e\ne U_f$ by Lemma 3.1 (3), so $P_1(e,f)=P(e,f)/(U_e+U_f)=0$. Thus $P_1$ is a counterexample of smaller degree in $x$. This is a contradiction.
+\end{proof}
+
+\section{Orthogonality and the lower bound}
+
+\begin{stmt}{Lemma 6.1 (orthogonality).}
+Let $D$ be a drawing of $G$ and $P,P'\in S$. Then
+
+\[
+\sum_{(e,f)\in T_D}g(e,f)P(e,f)P'(f,e)=0,\qquad g(e,f)=\operatorname{wt}(e)\operatorname{wt}(f)(U_e+U_f)(W_e+W_f).
+\]
+\end{stmt}
+
+\begin{proof}
+Let $Q=\sigma P'$, so $Q(x,u,y,v)=P'(y,v,x,u)$; its degree is at most $d_y,d_v,d_x,d_u$ in $x,u,y,v$. Let $H=P\thinspace Q\thinspace(x+y)(u+v)$. Its degree is at most $d_x+d_y+1=M-2$ in $x$ and in $y$, and at most $d_u+d_v+1=N-2$ in $u$ and in $v$. For $l=2$ the identities of Lemma 3.2 hold: $H(s,t',y,v)=0$ because $Q(s,t',y,v)=P'(y,v,s,t')=0$ by (ii); $H(s',t,y,v)=0$ by (i) for $P$; $H(x,u,s,t')=0$ by (ii) for $P$; $H(x,u,s',t)=0$ because $Q(x,u,s',t)=P'(s',t,x,u)=0$ by (i). So $\sum_{e,f}\operatorname{wt}(e)\operatorname{wt}(f)H(e,f)R(e,f)=0$. The pairs:
+
+\begin{itemize}
+\item $e=f$, the same row, or the same column: $H(e,f)=0$ by the factors $x+y$ and $u+v$.
+\item Mixed pairs at $a$, $l=1$. At $(ac,qa)$, the point $(s_a,W_c,U_q,t_a)$: $P=0$. At $(qa,ac)$, the point $(U_q,t_a,s_a,W_c)$: $Q=P'(s_a,W_c,U_q,t_a)=0$.
+\item Mixed pairs at $a$, $l=2$. At $(ac,qa)$, the point $(s,W_c,U_q,t)$: $Q=P'(U_q,t,s,W_c)=0$ by (iii). At $(qa,ac)$, the point $(U_q,t,s,W_c)$: $P=0$ by (iii).
+\item Mixed pairs at $a'$, $l=2$. At $(a'c,qa')$, the point $(s',W_c,U_q,t')$: $P=0$ by (iv). At $(qa',a'c)$, the point $(U_q,t',s',W_c)$: $Q=P'(s',W_c,U_q,t')=0$ by (iv).
+\item Independent pairs: $R(e,f)=1$ exactly on $T_D$, and there the term is $g(e,f)P(e,f)P'(f,e)$.
+\end{itemize}
+
+So the sum over $T_D$ is $0$.
+\end{proof}
+
+\begin{stmt}{Proposition 6.2 (lower bound).}
+For every drawing $D$ of $K_{l,m,n}$ with $l\in\lbrace 1,2\rbrace$, $\operatorname{iocr}(D)\ge\dim S$.
+
+\end{stmt}
+
+\begin{proof}
+Let $T=T_D$. Let $\operatorname{ev}$ be the evaluation map from the whole polynomial ring $K[x,u,y,v]$ to $K^T$, $\operatorname{ev}(P)=(P(e,f))_{(e,f)\in T}$. (The space $\sigma S$ is in general not a subspace of $\mathcal P$, because the degree bounds of $x$ and $y$ can differ.) Let $X_1=\operatorname{ev}(S)$ and $X_2=\operatorname{ev}(\sigma S)$. By Lemma 5.1, $\dim X_1=\dim S$. The set $T$ is symmetric, and $\operatorname{ev}(\sigma P')(e,f)=P'(f,e)$. So $X_2$ is the image of $X_1$ under the permutation of the coordinates $(e,f)\mapsto(f,e)$, and $\dim X_2=\dim S$. The bilinear form $\langle\phi,\psi\rangle=\sum_{(e,f)\in T}g(e,f)\phi(e,f)\psi(e,f)$ on $K^T$ is non-degenerate, because $g(e,f)\ne 0$ for independent edges (Lemma 3.1 (3)). By Lemma 6.1, $X_2$ is contained in the orthogonal space of $X_1$, which has the dimension $\lvert T\rvert-\dim X_1$. Hence $2\dim S\le\lvert T\rvert=2\operatorname{iocr}(D)$.
+\end{proof}
+
+\section{The upper bound and the proofs of the theorems}
+
+\subsection{The upper bound}
+
+The upper bound comes from the known drawings.
+
+\begin{stmt}{Lemma 7.1 (upper bound).}
+For all $m,n\ge 1$, $\operatorname{cr}(K_{1,m,n})\le Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$ and $\operatorname{cr}(K_{2,m,n})\le Z(m+2,n+2)-mn$.
+
+\end{stmt}
+
+\begin{proof}
+By [GHLPRY, Theorem 1.1], $\operatorname{cr}(K_{n_1,n_2,n_3})\le A(n_1,n_2,n_3)$ for all $n_1,n_2,n_3\ge 1$, with the function $A$ of Section 1.1. Their drawing is rectilinear: the class $i$ is on a line $\ell_i$ through a centre, with $\lceil n_i/2\rceil$ points close to the centre on one side and $\lfloor n_i/2\rfloor$ points far from the centre on the other side; the three rays with the close points have angles of $120$ degrees. (Their theorem says that the drawing has at most $A$ crossings. If three edges of the drawing pass through one point, a small perturbation removes this without a change of the number of crossing pairs.) The upper bound is also the theorem of Harborth [Har]. We have $z(1)=z(2)=0$, $\lfloor 1\cdot k/2\rfloor=\lfloor k/2\rfloor$ and $\lfloor 2k/2\rfloor=k$. So
+
+\[
+A(1,m,n)=z(m)z(n)+z(m)\Bigl\lfloor\frac n2\Bigr\rfloor+z(n)\Bigl\lfloor\frac m2\Bigr\rfloor,\qquad A(2,m,n)=z(m)z(n)+n\thinspace z(m)+m\thinspace z(n).
+\]
+From the definition of $z$ we get $z(k+1)=z(k)+\lfloor k/2\rfloor$, because $\lfloor (k+1)/2\rfloor-\lfloor (k-1)/2\rfloor=1$; and then $z(k+2)=z(k)+\lfloor k/2\rfloor+\lfloor (k+1)/2\rfloor=z(k)+k$. Hence
+
+\[
+Z(m+1,n+1)=\Bigl(z(m)+\Bigl\lfloor\frac m2\Bigr\rfloor\Bigr)\Bigl(z(n)+\Bigl\lfloor\frac n2\Bigr\rfloor\Bigr)=A(1,m,n)+\Bigl\lfloor\frac m2\Bigr\rfloor\Bigl\lfloor\frac n2\Bigr\rfloor
+\]
+and $Z(m+2,n+2)=(z(m)+m)(z(n)+n)=A(2,m,n)+mn$.
+\end{proof}
+
+The program \texttt{check\_upper\_bound.py} makes the drawing with exact rational coordinates and counts the crossings; for $l\in\lbrace 1,2\rbrace$ and all $m,n\le 12$ the count is the value of the lemma.
+
+\subsection{Proofs of Theorems 1.1 and 1.2 and of Corollary 1.3}
+
+\begin{proof}[Proof of Theorems 1.1 and 1.2.]
+Let $l\in\lbrace 1,2\rbrace$. For every drawing $D$ of $K_{l,m,n}$, Proposition 6.2 and Lemma 4.2 give $\operatorname{iocr}(D)\ge\dim S$, and $\dim S$ is the value in the theorem. So $\operatorname{cr}(K_{l,m,n})\ge\operatorname{iocr}(K_{l,m,n})\ge\dim S$. Lemma 7.1 gives $\operatorname{cr}(K_{l,m,n})\le\dim S$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary 1.3.]
+The value of $\varphi$ is between two equal numbers. The inequalities $\operatorname{iocr}\le\varphi\le\operatorname{cr}$ for the parameters that are named in the corollary are in [SS, Section 2].
+\end{proof}
+
+\emph{Small cases.} The formulas agree with the known values: $K_{1,1,n}$ is planar, and $Z(2,n+1)=0$. For $K_{1,2,n}$ both theorems apply, and $Z(3,n+1)-\lfloor n/2\rfloor=Z(3,n+2)-n=z(n)$, the value of [Ho08]. The values for $K_{2,2,n}$, $K_{1,3,n}$, $K_{2,3,n}$, $K_{1,4,n}$ and $K_{2,4,n}$ are $2z(n)$, $2z(n)+\lfloor n/2\rfloor$, $4z(n)+n$, $n(n-1)$ and $6z(n)+2n$, as in [KS], [Asa], [HZ] and [Ho13]. The octahedron $K_{2,2,2}$ has the value $0$.
+
+\subsection{Proof of Corollary 1.4}
+
+\begin{proof}[Proof of Corollary 1.4.]
+The upper bound is a hypothesis of the corollary. (The program \texttt{check\_upper\_bound.py} verifies it for $m,n\le 12$: the edge $aa'$ is added to the drawing of $K_{2,m,n}$ of Section 7.1 with $\lfloor m/2\rfloor\lfloor n/2\rfloor$ new crossings.) For the lower bound let $h(m,n)=Z(m+2,n+2)-mn+\lfloor m/2\rfloor\lfloor n/2\rfloor$. The three hypotheses from [YLCY] are, with $\operatorname{cr}(K_{p,q})=Z(p,q)$ substituted:
+
+\begin{itemize}
+\item (E) for $m,n$ even: $\operatorname{cr}(K_{1,1,m,n})\ge\tfrac12\bigl(Z(m+1,n+3)+Z(m+3,n+1)-mn-\tfrac14(m^2+n^2)\bigr)$;
+\item (O) for $m,n$ odd: $\operatorname{cr}(K_{1,1,m,n})\ge\tfrac12\bigl(\operatorname{cr}(K_{1,m+1,n+1})+\operatorname{cr}(K_{2,m,n})-\tfrac14(m+1)(n+1)+1\bigr)$;
+\item (X) for $m$ even and $n$ odd: $\operatorname{cr}(K_{1,1,m,n})\ge\tfrac14\bigl(Z(m+1,n+2)+Z(m+3,n+2)+2\operatorname{cr}(K_{2,m,n})-m(n+1)-\tfrac14(n+1)^2\bigr)$.
+\end{itemize}
+
+\emph{Case (E), $m=2r$, $n=2s$.} The right side is $\tfrac12\bigl(r^2(s+1)^2+(r+1)^2s^2-4rs-r^2-s^2\bigr)=r^2s^2+r^2s+rs^2-2rs$. And $h(2r,2s)=r(r+1)s(s+1)-3rs$ is the same number.
+
+\emph{Case (O), $m=2r+1$, $n=2s+1$.} Let $Z_0=Z(2r+3,2s+3)$. By Theorem 1.1, $\operatorname{cr}(K_{1,2r+2,2s+2})=Z_0-(r+1)(s+1)$. By Theorem 1.2, $\operatorname{cr}(K_{2,2r+1,2s+1})=Z_0-(2r+1)(2s+1)$. The right side of (O) is $Z_0-\tfrac12\bigl(2(r+1)(s+1)+(2r+1)(2s+1)-1\bigr)=Z_0-(3rs+2r+2s+1)$. And $h(2r+1,2s+1)=Z_0-(2r+1)(2s+1)+rs$ is the same number.
+
+\emph{Case (X), $m=2r$, $n=2s+1$.} By Theorem 1.2,
+
+\[
+\operatorname{cr}(K_{2,2r,2s+1})=Z(2r+2,2s+3)-2r(2s+1)=r(r+1)(s+1)^2-2r(2s+1).
+\]
+(The proof of Corollary 3 in [YLCY] prints $-4r(2s+1)$ in this place. This is a factor of two too much in an intermediate line; the bound (X) contains $2\operatorname{cr}(K_{2,m,n})$, and the final value there is correct.) The right side of (X) is
+
+\[
+\tfrac14\bigl(r^2(s+1)^2+(r+1)^2(s+1)^2+2r(r+1)(s+1)^2-4r(2s+1)-4r(s+1)-(s+1)^2\bigr),
+\]
+and this is $r(r+1)(s+1)^2-r(3s+2)$.
+
+And $h(2r,2s+1)=r(r+1)(s+1)^2-2r(2s+1)+rs$ is the same number. The case $m$ odd, $n$ even follows by the symmetry of $m$ and $n$.
+\end{proof}
+
+We checked the algebra above, and not the proofs of the three bounds in [YLCY]; those proofs modify good drawings and concern the ordinary crossing number only.
+
+\subsection{The earlier route to $\operatorname{cr}(K_{1,m,n})$}
+
+For the record we write the computation that Section 1.3 refers to. Ho [Ho08] proved $\operatorname{cr}(K_{1,m,n})\ge\operatorname{cr}(K_{m+1,n+1})-\lfloor\tfrac nm\lfloor\tfrac m2\rfloor\lfloor\tfrac{m+1}2\rfloor\rfloor$ for all $m,n$, and $\operatorname{cr}(K_{1,m,n})\ge\tfrac12\bigl(\operatorname{cr}(K_{m+1,n+2})+\operatorname{cr}(K_{m+1,n})-\tfrac m2(\tfrac m2+n-1)\bigr)$ for even $m$. Yang and Wang [YW] proved $\operatorname{cr}(K_{1,m,n})\ge\tfrac12\bigl(\operatorname{cr}(K_{m+2,n})+\operatorname{cr}(K_{m,n+2})-\lfloor\tfrac m2\rfloor^2-\lfloor\tfrac n2\rfloor^2\bigr)$ for odd $m,n$. (We quote the three inequalities from [YLCY, Section 1].) With $\operatorname{cr}(K_{p,q})=Z(p,q)$, the first inequality gives $r^2s^2-rs$ for $m=2r$, $n=2s$; the second gives $r^2s(s+1)-rs$ for $m=2r$, $n=2s+1$; the third gives $rs(rs+r+s)$ for $m=2r+1$, $n=2s+1$. These are the values of Theorem 1.1.
+
+\section{Where the method stops}
+
+\textbf{Remark 8.1 (the case $l=3$).} The scheme of Sections 3 to 6 has a direct analogue for every $l$. Split $A=A_1\sqcup A_2$. For $a\in A_1$ require $P(x,t_a,s_a,v)=0$ and $P(x,u,s_a,t_b)=0$ for all $b\in A$, $b\ne a$. For $a\in A_2$ require $P(s_a,u,y,t_a)=0$ and $P(s_a,t_b,y,v)=0$ for all $b\in A$, $b\ne a$. In the localization put $A_1$ into $J_1$ and $A_2$ into $J_2$. For $l=1$ and $l=2$ these are the spaces of Definition 4.1. Two things fail for $l\ge 3$.
+
+First, the descent of Lemma 5.1 needs $m+l-3\le m-1$, that is $l\le 2$.
+
+Second, the dimension is too small. This is a computation, not a theorem (program \texttt{explore\_l3.py}, field $\mathbb F_{2^{16}}$, random values of the variables). For $K_{3,4,4}$, Harborth's number is $A(3,4,4)=40$ and $Z(7,7)=81$; the space has the dimension $18$, $30$, $30$, $18$ for $\lvert A_1\rvert=0,1,2,3$. So the best of these spaces proves at most $\operatorname{iocr}(K_{3,4,4})\ge 30$. For $K_{3,3,3}$ the numbers are $A=15$ and dimensions $0$, $7$, $4$, $0$. A possible reason: Harborth's drawing of $K_{l,m,n}$ has $z(l)\lfloor mn/2\rfloor$ crossings between an edge from $A$ to $B$ and an edge from $A$ to $C$ with different end vertices in $A$. This term is $0$ exactly for $l\le 2$. Our conditions kill all pairs that involve a phantom cell, and for $l\ge 3$ this is too much. We do not claim that no space of polynomials works for $l=3$. The case $K_{3,m,n}$ is open.
+
+\textbf{Remark 8.2 (the asymmetry for $l=2$).} If both vertices of $A$ are treated in the same way ($A_1=\emptyset$ in Remark 8.1), the space is smaller: the program finds the dimension $4$ for $K_{2,3,3}$ and $51$ for $K_{2,5,5}$, where the values of Theorem 1.2 are $7$ and $56$.
+
+\textbf{Remark 8.3 (the case $l=0$).} For $l=0$ there are no conditions, $S=\mathcal P$, and Sections 3 to 6 are the proof of $\operatorname{iocr}(K_{M,N})\ge Z(M,N)$ of [SS, Section 9]. There the proof is written for odd $M,N$, and the other cases are reduced to it by a counting argument. With the unequal degree bounds of Section 4, and with Lemma 2.2 for both parities of $N$, no reduction is necessary.
+
+\textbf{Remark 8.4 (what the statement on $\operatorname{cr}$ needs).} For the ordinary crossing number it is sufficient to consider drawings in which adjacent edges do not cross. In such a drawing $R(e,f)=[e\prec_v f]$ for adjacent edges, so the tournament $L$ in the proof of Lemma 5.1 is transitive. Thus the statement on $\operatorname{cr}$ in Theorem 1.2 uses Lemma 2.2 for transitive tournaments only; the statements on $\operatorname{iocr}$ use it for all tournaments. The second referee made this remark. We did not examine whether the transitive case, with the degree bounds that are necessary for even $N$, is contained in the earlier texts [OAIb], [Bal], [Sal].
+
+\section{Computer checks}
+
+The directory \texttt{programs/} of the repository has programs in Python without dependencies. Their recorded outputs are in \texttt{programs/outputs/}. They test the statements on examples; they are not a part of the proof.
+
+{\small
+\begin{longtable}{|l|>{\raggedright\arraybackslash}p{0.68\textwidth}|}
+\hline
+Program & What it checks \\
+\hline\endhead
+\texttt{check\_formulas.py} & $A(l,m,n)$, the closed forms and the table of Section 4 are equal for $l\le 2$ and $m,n\le 60$; the published formulas for small parts; the computations of Sections 7.3 and 7.4; Harborth's bound in the form printed in [CHN] is $A$ for three classes. \\\hline
+\texttt{check\_upper\_bound.py} & The straight-line drawing of Section 7.1 has exactly the number of crossings of Lemma 7.1, for $l\le 2$ and $m,n\le 12$ (exact rational arithmetic); the drawing of $K_{1,1,m,n}$ of Section 7.3. \\\hline
+\texttt{check\_dimension.py} & Lemma 4.2: by the count of the monomials for $m,n\le 30$, and by linear algebra over $\mathbb F_{2^{16}}$ with the conditions as stated, for $m,n\le 7$. \\\hline
+\texttt{check\_identities.py} & For 27 graphs up to $K_{2,6,6}$ and $K_{2,5,7}$, each with seven drawings (the optimal one, two random straight-line drawings, four with random moves of edges over vertices, so that adjacent edges cross): the cycle identity of Lemma 2.1; injectivity (Lemma 5.1): the rank of the evaluation of $S$ on $T_D$ is $\dim S$; orthogonality (Lemma 6.1); the localization identity of Lemma 5.1 with the vanishing of all terms that the proof names. \\\hline
+\texttt{check\_detector.py} & Lemma 2.2: the matrix of Theorem A.1 is nonsingular for all tournaments with $N\le 5$ and for samples with $N\le 10$; the example of Remark A.7. \\\hline
+\texttt{explore\_l3.py} & The numbers of Remarks 8.1 and 8.2. \\
+\hline
+\end{longtable}
+}
+
+The program \texttt{check\_identities.py} also runs the case $l=0$ of Remark 8.3 for four complete bipartite graphs.
+
+\appendix
+\section{The two imported statements, with proofs}
+
+The statements and the proofs of this appendix are from Schaefer and \v{S}tefankovi\v{c} [SS]. We reproduce them so that the paper is self-contained. The pairing follows [SS, Section 3], reduced modulo 2; the idea of such a pairing goes back to Tutte [Tut]. The local detector follows [SS, Sections 4 and 6 to 8]. We added details on the degrees and on the hypothesis on $L$. Any error in this appendix is ours.
+
+\subsection{The pairing}
+
+\begin{proof}[Proof of Lemma 2.1.]
+\emph{The red and blue curves.} Around each vertex $v$ take a small closed disk $\Delta_v$. The disks are disjoint, they contain no crossing, and $\Delta_v$ meets only the edges at $v$, each in one straight segment from $v$ to the circle $\partial\Delta_v$ (a \emph{spoke}). Let $e_1\prec_v e_2\prec_v\dots\prec_v e_d$ be the edges at $v$. On $\partial\Delta_v$ choose $2d+2$ points in this counter-clockwise order:
+
+\[
+r_v,\ b_v,\ r_{v,e_1},\ b_{v,e_1},\ r_{v,e_2},\ b_{v,e_2},\ \dots,\ r_{v,e_d},\ b_{v,e_d},
+\]
+such that the end of the spoke of $e_i$ is between $r_{v,e_i}$ and $b_{v,e_i}$, and close to both. The points $r_v,b_v$ are in the gap between the spokes of $e_d$ and $e_1$. The \emph{red chord} of $e_i$ at $v$ is the segment from $r_v$ to $r_{v,e_i}$, and the \emph{blue chord} is the segment from $b_v$ to $b_{v,e_i}$.
+
+For an edge $e=vw$ let $e^\circ$ be the part of $e$ outside the open disks. Take a thin strip around $e^\circ$ (a \emph{corridor}). The corridors of two edges meet only in small quadrilaterals around the crossings of the two edges. In the corridor of $e$ draw a \emph{red track} from $r_{v,e}$ to $r_{w,e}$ and a \emph{blue track} from $b_{v,e}$ to $b_{w,e}$, both piecewise linear and close to $e^\circ$, such that: at each crossing of $e$ with another edge $f$, each of the two tracks of $e$ crosses each of the two tracks of $f$ exactly once, and the four crossing points are distinct; the tracks of different edges have no other common points. Seen from $v$ along the spoke, the red point $r_{v,e}$ is on the right side of the edge and the blue point on the left side, because the order on the circle is counter-clockwise. The same holds at $w$, seen from $w$. So with respect to a fixed direction of $e$, the red track starts on one side of $e$ and ends on the other side, and the blue track does the opposite. Hence the red and the blue track of $e$ cross an odd number of times. We draw them so that they cross exactly once, at a point that is on no other track.
+
+For an edge $e=vw$ let $e^{\mathrm r}$ be the path that consists of the red chord of $e$ at $v$, the red track of $e$, and the red chord of $e$ at $w$; it joins $r_v$ and $r_w$. Define $e^{\mathrm b}$ in the same way with blue. A red path and a blue path have finitely many common points, and each is a crossing. Define $R'(e,f)$ as the number of common points of $e^{\mathrm r}$ and $f^{\mathrm b}$ modulo 2, and extend $R'$ bilinearly.
+
+\emph{$R'$ satisfies (a), (b), (c).} (a) Let $e,f$ be independent. Their chords are in different disks. So the common points of $e^{\mathrm r}$ and $f^{\mathrm b}$ are the crossings of the red track of $e$ with the blue track of $f$, one for each crossing of $e$ and $f$. (b) Let $e\ne f$ have the common end vertex $v$; the other end vertices are different, because the graph is simple. Outside $\Delta_v$ the paths $e^{\mathrm r}$ and $f^{\mathrm b}$ have $\operatorname{cr}_D(e,f)$ common points. In $\Delta_v$ the red chord from $r_v$ to $r_{v,e}$ and the blue chord from $b_v$ to $b_{v,f}$ cross if and only if their end points alternate on the circle. In the counter-clockwise order that starts at $r_v$, the point $b_v$ is the next point. So the end points alternate if and only if $b_{v,f}$ comes after $r_{v,e}$, that is if and only if $e\prec_v f$. (c) For $f=e=vw$ the red and the blue chord of $e$ cross once in $\Delta_v$, because $b_{v,e}$ is the point after $r_{v,e}$; they cross once in $\Delta_w$; and the tracks cross once. The sum is $3$. So $R'=R$.
+
+\emph{Cycles.} Let $z$ be the edge set of a cycle of the graph $G$. The union of the paths $e^{\mathrm r}$, $e\in z$, is a closed piecewise linear curve $z^{\mathrm r}$: at each vertex $v$ of the cycle the two red chords meet in $r_v$. In the same way a cycle $z'$ gives a closed curve $z'^{\mathrm b}$. The two closed curves have finitely many common points, each of them a crossing, and $R(z,z')$ is their number modulo 2. Two closed curves in the plane with this property cross an even number of times. (Colour each point outside $z^{\mathrm r}$ by the parity of the number of its intersections with a general ray from the point; the colour changes exactly when one crosses $z^{\mathrm r}$ at a point that is not a self-crossing of $z^{\mathrm r}$, and a closed curve returns to its first colour. The crossings of $z'^{\mathrm b}$ with $z^{\mathrm r}$ are not at self-crossings of $z^{\mathrm r}$, because the crossing points of the tracks are distinct.) So $R(z,z')=0$. Every element of $Z_1(G;\mathbb F_2)$ is a sum of edge sets of cycles of $G$, and $R$ is bilinear.
+\end{proof}
+
+\subsection{The local detector}
+
+In this section $N\ge 3$, $\mathbb F=\mathbb F_2(w_1,\dots,w_N)$ with independent variables $w_p$, $\lambda_p=\prod_{q\ne p}(w_p+w_q)^{-1}$, $d_1=\lceil (N-3)/2\rceil$, $d_2=\lfloor (N-3)/2\rfloor$, and $L$ is a tournament on $\lbrace 1,\dots,N\rbrace$ with entries in $\mathbb F_2$. For $i,k\ge -1$ let $\mathcal P_{i,k}$ be the space of polynomials in $\mathbb F[X,Y]$ of degree at most $i$ in $X$ and at most $k$ in $Y$ ($\mathcal P_{i,k}=0$ if $i<0$ or $k<0$). Let $\mathcal V=\mathcal P_{d_1,d_2}$. Note that $d_1+d_2=N-3$, $2d_1\le N-2$ and $d_1-1\le d_2$. For polynomials $f,g\in\mathbb F[X,Y]$ define
+
+\[
+\mathcal B(f,g)=\sum_{p\ne q}L_{pq}\lambda_p\lambda_q(w_p+w_q)f(w_p,w_q)g(w_q,w_p)
+\]
+and
+
+\[
+\mathcal A(f,g)=\sum_{p\ne q}L_{pq}\lambda_p\lambda_q(w_p+w_q)^2f(w_p,w_q)g(w_q,w_p).
+\]
+So $\mathcal A(f,g)=\mathcal B((X+Y)f,g)$.
+
+\begin{stmt}{Theorem A.1 (Schaefer and \v{S}tefankovi\v{c} [SS, Theorem 3]).}
+The bilinear form $\mathcal B$ is non-degenerate on $\mathcal V$: if $f\in\mathcal V$ and $\mathcal B(f,g)=0$ for all $g\in\mathcal V$, then $f=0$.
+
+\end{stmt}
+
+\begin{proof}[Proof of Lemma 2.2 from Theorem A.1.]
+Let first $(e_1,e_2)=(d_1,d_2)$. The matrix $\bigl(\mathcal B(X^iY^k,X^{i'}Y^{k'})\bigr)$, with $0\le i,i'\le d_1$ and $0\le k,k'\le d_2$, has entries in $\mathbb F$ and is nonsingular by Theorem A.1. So it is nonsingular over $K$. Write $F=\sum\phi_{ik}u^iv^k$ with $\phi_{ik}\in K$. The hypothesis for $Q=u^{k'}v^{i'}$ says $\sum_{i,k}\phi_{ik}\mathcal B(X^iY^k,X^{i'}Y^{k'})=0$. So all $\phi_{ik}$ are $0$. Let now $(e_1,e_2)=(d_2,d_1)$. Put $\tilde F(u,v)=F(v,u)$, $\tilde Q(u,v)=Q(v,u)$ and $\tilde L_{pq}=L_{qp}$. Then $\tilde L$ is a tournament, and the exchange of the names $p,q$ in the sum turns the hypothesis for $F,Q,L$ into the hypothesis of the first case for $\tilde F,\tilde Q,\tilde L$. So $\tilde F=0$.
+\end{proof}
+
+We use these facts on the weights. By Lemma 2.3,
+
+\[
+\sum_p\lambda_pw_p^i=0\quad(0\le i\le N-2),\qquad \sum_p\lambda_pw_p^{N-1}=1 .
+\]
+\begin{itemize}
+\item (M1) If $f\in\mathbb F[X,Y]$ has degree at most $N-2$ in $X$, or degree at most $N-2$ in $Y$, then $\sum_{p,q}\lambda_p\lambda_qf(w_p,w_q)=0$, where the sum is over all pairs, the pairs $p=q$ included.
+\item (M2) If in addition $f$ is symmetric, then $\sum_p\lambda_p^2f(w_p,w_p)=0$. In the sum of (M1) the terms of $(p,q)$ and $(q,p)$ are equal for $p\ne q$ and cancel.
+\end{itemize}
+
+\begin{stmt}{Lemma A.2.}
+The form $\mathcal B$ is symmetric on $\mathcal V$. For $f\in\mathcal V$, $\mathcal B(f,f)=\sum_pw_p\bigl(\lambda_pf(w_p,w_p)\bigr)^2$. If $f\in\mathcal V$ and $\mathcal B(f,f)=0$, then $X+Y$ divides $f$.
+
+\end{stmt}
+
+\begin{proof}
+Let $f,g\in\mathcal V$. Exchange the names $p,q$ in $\mathcal B(g,f)$ and use $L_{pq}+L_{qp}=1$:
+
+\[
+\mathcal B(f,g)+\mathcal B(g,f)=\sum_{p\ne q}\lambda_p\lambda_q(w_p+w_q)f(w_p,w_q)g(w_q,w_p).
+\]
+The terms with $p=q$ would be $0$, so this is the sum of (M1) for $(X+Y)f(X,Y)g(Y,X)$, which has degree at most $d_1+d_2+1=N-2$ in $X$. It is $0$. For $g=f$ the product $f(w_p,w_q)f(w_q,w_p)$ is symmetric in $p,q$. The terms of $(p,q)$ and $(q,p)$ in $\mathcal B(f,f)$ have the coefficients $L_{pq}$ and $L_{qp}$, with the sum $1$. So
+
+\[
+\mathcal B(f,f)=\sum_{p<q}\lambda_p\lambda_q(w_p+w_q)f(w_p,w_q)f(w_q,w_p)=\sum_{p\ne q}\lambda_p\lambda_qw_pf(w_p,w_q)f(w_q,w_p).
+\]
+By (M1) for $Xf(X,Y)f(Y,X)$, of degree at most $N-3$ in $Y$, the sum over all pairs $(p,q)$ is $0$. So the sum over $p\ne q$ is equal to the sum over $p=q$, which is $\sum_pw_p\lambda_p^2f(w_p,w_p)^2$.
+
+Let $\mathcal B(f,f)=0$. Put $c_p=\lambda_pf(w_p,w_p)\in\mathbb F$. In characteristic 2 the partial derivatives of a square are $0$. So $0=\partial(\sum_pw_pc_p^2)/\partial w_j=c_j^2$ for each $j$. Hence $f(w_j,w_j)=0$ for $j=1,\dots,N$. The polynomial $f(X,X)\in\mathbb F[X]$ has degree at most $N-3$ and $N$ distinct roots, so $f(X,X)=0$, and $X+Y$ divides $f$.
+\end{proof}
+
+Let $\mathcal U$ be the space of the symmetric polynomials in $\mathcal P_{d_1-1,d_1-1}$. It is contained in $\mathcal V$. If $g\in\mathcal U$, then $Xg\in\mathcal V$.
+
+\begin{stmt}{Lemma A.3.}
+The form $\mathcal A$ is symmetric on $\mathcal V$, and $\mathcal A(g_0,g_1)=0$ for all $g_0,g_1\in\mathcal U$.
+
+\end{stmt}
+
+\begin{proof}
+Let $f,g\in\mathcal V$. As before, $\mathcal A(f,g)+\mathcal A(g,f)$ is the sum of (M1) for $(X^2+Y^2)f(X,Y)g(Y,X)$. The part with $X^2$ has degree at most $N-3$ in $Y$, and the part with $Y^2$ has degree at most $N-3$ in $X$. So the sum is $0$. Let $g_0,g_1\in\mathcal U$ and $g=g_0g_1$. It is symmetric, of degree at most $2d_1-2\le N-4$ in each variable. As in the proof of Lemma A.2,
+
+\[
+\mathcal A(g_0,g_1)=\sum_{p<q}\lambda_p\lambda_q(w_p^2+w_q^2)g(w_p,w_q)=\sum_{p\ne q}\lambda_p\lambda_qw_p^2g(w_p,w_q)=\sum_p\lambda_p^2w_p^2g(w_p,w_p).
+\]
+The last step is (M1) for $X^2g(X,Y)$. The last sum is $0$ by (M2) for the symmetric polynomial $XYg(X,Y)$, of degree at most $N-3$ in each variable.
+\end{proof}
+
+\begin{stmt}{Lemma A.4.}
+Every $h\in\mathcal P_{d_1-1,d_2-1}$ is of the form $h=h_0+Xh_1$ with $h_0,h_1\in\mathcal U$.
+
+\end{stmt}
+
+\begin{proof}
+Let $h_1=(h(X,Y)+h(Y,X))/(X+Y)$. The numerator is symmetric, it is in $\mathcal P_{d_1-1,d_1-1}$, and it vanishes for $X=Y$. So $h_1$ is a symmetric polynomial of degree at most $d_1-2$ in each variable. Let $h_0=h+Xh_1$. Then $h_0(X,Y)+h_0(Y,X)=h(X,Y)+h(Y,X)+(X+Y)h_1=0$, so $h_0$ is symmetric. Its degree in $Y$ is at most $\max(d_2-1,d_1-2)\le d_1-1$, and by symmetry the same holds for $X$.
+\end{proof}
+
+For $g\in\mathcal U$ let $\Phi(g)=\mathcal A(g,Xg)$. Let $\mathcal D_i=\sum_r\lambda_rw_r^i\thinspace\partial/\partial w_r$ for $0\le i\le N-1$; it is a derivation of the field $\mathbb F$.
+
+\begin{stmt}{Lemma A.5.}
+For $0\le i\le N-1$: $\mathcal D_iw_p=\lambda_pw_p^i$; $\mathcal D_i\lambda_p=0$ if $i$ is even; $\mathcal D_i\lambda_p=\lambda_p^2w_p^{i-1}$ if $i$ is odd.
+
+\end{stmt}
+
+\begin{proof}
+The first formula is the definition. For $r\ne p$ we have $\partial\lambda_p/\partial w_r=\lambda_p/(w_p+w_r)$, so $\lambda_r\thinspace\partial\lambda_p/\partial w_r=\lambda_p\thinspace\partial\lambda_r/\partial w_p$. Hence
+
+\[
+\mathcal D_i\lambda_p=\sum_r\lambda_rw_r^i\frac{\partial\lambda_p}{\partial w_r}=\lambda_p\sum_rw_r^i\frac{\partial\lambda_r}{\partial w_p}=\lambda_p\frac{\partial}{\partial w_p}\Bigl(\sum_r\lambda_rw_r^i\Bigr)+i\lambda_p^2w_p^{i-1}.
+\]
+The sum in the bracket is the constant $0$ or $1$ for $0\le i\le N-1$.
+\end{proof}
+
+\begin{stmt}{Lemma A.6.}
+If $g\in\mathcal U$ and $g\ne 0$, then $\Phi(g)\ne 0$.
+
+\end{stmt}
+
+\begin{proof}
+Assume that there is a $g\ne 0$ in $\mathcal U$ with $\Phi(g)=0$, and take one of the smallest degree in $X$. Let $G_{pq}=(w_p+w_q)g(w_p,w_q)\in\mathbb F$. Since $g$ is symmetric,
+
+\[
+\Phi(g)=\sum_{p\ne q}L_{pq}\lambda_p\lambda_qw_qG_{pq}^2 .
+\]
+Let $0\le i\le d_1$ and apply $\mathcal D_{2i}$; note $2i\le N-2$. A derivation kills squares in characteristic 2, and $\mathcal D_{2i}$ kills $\lambda_p$ and $\lambda_q$ (Lemma A.5). So only the factor $w_q$ is differentiated:
+
+\[
+\mathcal D_{2i}\Phi(g)=\sum_{p\ne q}L_{pq}\lambda_p\lambda_q^2w_q^{2i}G_{pq}^2=\sum_p\lambda_p\Bigl(\sum_{q\ne p}L_{pq}\lambda_qw_q^iG_{pq}\Bigr)^2 .
+\]
+Here $L_{pq}^2=L_{pq}$ is used: \textbf{the entries of $L$ are in $\mathbb F_2$.} Let $0\le k\le d_2$ and apply $\mathcal D_{2k+1}$; note $2k+1\le N-2$. Now only the factor $\lambda_p$ is differentiated:
+
+\[
+\mathcal D_{2k+1}\mathcal D_{2i}\Phi(g)=\sum_p\lambda_p^2w_p^{2k}\Bigl(\sum_{q\ne p}L_{pq}\lambda_qw_q^iG_{pq}\Bigr)^2=\Bigl(\sum_{p\ne q}L_{pq}\lambda_p\lambda_qw_p^kw_q^iG_{pq}\Bigr)^2=\mathcal B(g,X^iY^k)^2 .
+\]
+Since $\Phi(g)=0$, we get $\mathcal B(g,X^iY^k)=0$ for all $0\le i\le d_1$, $0\le k\le d_2$, so $\mathcal B(g,f)=0$ for all $f\in\mathcal V$. In particular $\mathcal B(g,g)=0$, and by Lemma A.2, $g=(X+Y)h$. The polynomial $h$ is symmetric, $h\ne 0$, $h\in\mathcal U$, and its degree in $X$ is smaller than that of $g$. For all $f\in\mathcal V$, $\mathcal A(h,f)=\mathcal B(g,f)=0$. With $f=Xh\in\mathcal V$ this is $\Phi(h)=0$. This contradicts the choice of $g$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A.1.]
+Let $f\in\mathcal V$ with $\mathcal B(f,g)=0$ for all $g\in\mathcal V$. Then $\mathcal B(f,f)=0$, and by Lemma A.2, $f=(X+Y)h$ with $h\in\mathcal P_{d_1-1,d_2-1}$. So $\mathcal A(h,g)=\mathcal B(f,g)=0$ for all $g\in\mathcal V$. By Lemma A.4, $h=h_0+Xh_1$ with $h_0,h_1\in\mathcal U$. The polynomials $h_1$ and $Xh_1$ are in $\mathcal V$. By Lemma A.3,
+
+\[
+0=\mathcal A(h,h_1)=\mathcal A(h_0,h_1)+\mathcal A(Xh_1,h_1)=\mathcal A(h_1,Xh_1)=\Phi(h_1).
+\]
+By Lemma A.6, $h_1=0$. So $h=h_0\in\mathcal U$, and $0=\mathcal A(h_0,Xh_0)=\Phi(h_0)$ gives $h_0=0$. Hence $f=0$.
+\end{proof}
+
+\textbf{Remark A.7 (the entries of $L$).} Theorem A.1 is false if $L$ is only assumed to satisfy $L_{pq}+L_{qp}=1$ with entries in a field that contains $\mathbb F_2$. Let $N=4$; then $\mathcal V$ has the basis $1,X$. If the same element $c$ is added to $L_{12}$ and to $L_{21}$, then $\mathcal B(1,1)$ and $\mathcal B(X,X)$ do not change, and $\mathcal B(1,X)$ changes by $c\lambda_1\lambda_2(w_1+w_2)^2$. Over an algebraically closed field, $c$ can be chosen so that $\mathcal B(1,X)^2=\mathcal B(1,1)\mathcal B(X,X)$; then the form is degenerate. The program \texttt{check\_detector.py} has a numerical example. The first referee of this paper found this point.
+
+\section*{References}
+\begin{itemize}[leftmargin=4.6em,labelsep=0.6em]
+\item[{[Asa]}] K. Asano, The crossing number of $K_{1,3,n}$ and $K_{2,3,n}$, J. Graph Theory 10 (1986), 1--8.
+\item[{[Bal]}] M. Balko, Proof of the Harary--Hill conjecture: an exposition, arXiv:2610.34444 (2026). Preprint.
+\item[{[CHN]}] K. Clancy, M. Haythorpe, A. Newcombe, A survey of graphs with known or bounded crossing numbers, Australas. J. Combin. 78 (2020), 209--296; arXiv:1901.05155 (version 2.0 of 8 December 2021 was read).
+\item[{[GHLPRY]}] E. Gethner, L. Hogben, B. Lidick\'y, F. Pfender, A. Ruiz, M. Young, On crossing numbers of complete tripartite and balanced complete multipartite graphs, J. Graph Theory 84 (2017), 552--565; arXiv:1410.0720 (the arXiv version was read).
+\item[{[Guy]}] R. K. Guy, The decline and fall of Zarankiewicz's theorem, in: Proof Techniques in Graph Theory, Academic Press, New York (1969), 63--69. Not read; cited after [YLCY].
+\item[{[Har]}] H. Harborth, \"Uber die Kreuzungszahl vollst\"andiger, n-geteilter Graphen, Math. Nachr. 48 (1971), 179--188. Not read; the bound is used in the forms of [GHLPRY], [CHN] and [YLCY].
+\item[{[HH]}] F. Harary, A. Hill, On the number of crossings in a complete graph, Proc. Edinburgh Math. Soc. (2) 13 (1963), 333--338.
+\item[{[Ho08]}] P. T. Ho, The crossing number of $K_{1,m,n}$, Discrete Math. 308 (2008), 5996--6002. Not read; the inequalities are quoted from [YLCY].
+\item[{[Ho13]}] P. T. Ho, The crossing number of $K_{2,4,n}$, Ars Combin. 109 (2013), 527--537. Not read.
+\item[{[HZ]}] Y. Huang, T. Zhao, The crossing number of $K_{1,4,n}$, Discrete Math. 308 (2008), 1634--1638. Not read.
+\item[{[KS]}] M. Kle\v{s}\v{c}, \v{S}. Schr\"otter, The crossing numbers of join products of paths with graphs of order four, Discuss. Math. Graph Theory 31 (2011), 321--331. Not read; cited after [CHN].
+\item[{[OAIa]}] OpenAI, The crossing number of complete graphs, preprint dated 23 September 2026, \url{https://github.com/openai/math/tree/main/preprints/The-crossing-number-of-complete-graphs-September-23-2026}. Not used in the proofs; not read by us.
+\item[{[OAIb]}] OpenAI, The crossing number of complete bipartite graphs, preprint dated 23 September 2026, \url{https://github.com/openai/math/tree/main/preprints/The-crossing-number-of-complete-bipartite-graphs-September-23-2026}. Not used in the proofs of Theorems 1.1 and 1.2; not read by us.
+\item[{[PT]}] J. Pach, G. T\'oth, Which crossing number is it anyway?, J. Combin. Theory Ser. B 80 (2000), 225--246.
+\item[{[Sal]}] G. Salazar, The proof of the Harary--Hill conjecture: a detailed exposition and an extension to rotation systems, arXiv:2611.03515 (2026). Preprint.
+\item[{[SB]}] N. Shanthini, J. B. Babujee, Crossing numbers for join of the tripartite graph with $nK_1$ and path, Int. J. Pure Appl. Math. 109(5) (2016), 13--22. Not read; cited after [CHN].
+\item[{[Sch]}] M. Schaefer, The graph crossing number and its variants: a survey, Electron. J. Combin., Dynamic Survey DS21.
+\item[{[SS]}] M. Schaefer, D. \v{S}tefankovi\v{c}, Crossing numbers of complete graphs: the independent odd crossing number, arXiv:2611.21516, version 1 (16 November 2026). Preprint.
+\item[{[Tut]}] W. T. Tutte, Toward a theory of crossing numbers, J. Combinatorial Theory 8 (1970), 45--53.
+\item[{[YLCY]}] X. Yang, N. Lu, X. Chen, Y. Yang, The crossing number of the complete 4-partite graph $K_{1,1,m,n}$, arXiv:2201.09465 (2022). Preprint.
+\item[{[YW]}] X. Yang, Y. Wang, The conjecture on the crossing number of $K_{1,m,n}$ is true if Zarankiewicz's conjecture holds, Graphs Combin. 37 (2021), 1083--1088. Not read; the inequality is quoted from [YLCY].
+\item[{[Zar]}] K. Zarankiewicz, On a problem of P. Tur\'an concerning graphs, Fund. Math. 41 (1954), 137--145.
+\end{itemize}
+
+\end{document}
