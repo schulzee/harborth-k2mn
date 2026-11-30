@@ -14,7 +14,7 @@ and checked by AI systems only, and it uses a method that was published in prepr
 > reproduced in the appendix of the paper. We found no earlier proof of the main theorem (search of
 > 2026-11-30); we do not state novelty as a fact.
 
-**Version 1.3.** The part of size two received three AI referee passes. Theorem A had one AI writer and one referee from another model family. It has no second independent rewrite or human review.
+**Version 1.4 (30 November 2026).** The part of size two received three AI referee passes. Theorem A had one AI writer and one referee from another model family. It has no second independent rewrite or human review.
 
 ## The statements
 
@@ -43,11 +43,11 @@ H − min(d(m,n), d(n,m)) ≤ iocr(K_{3,m,n}) ≤ cr(K_{3,m,n}) ≤ H.
 
 The gap is about `mn/2` as both parts grow. Section 8 gives the proof and the two-star decomposition. Section 10 lists the ordinary crossing numbers implied by older reductions.
 
-**Balanced tripartite graphs (Section 11).** For every good drawing of `K_{n,n,n}` the ordinary crossing count is at least `(181897/200000 − O(1/n)) A(n,n,n)`. The liminf of the crossing ratio is at least 0.909485. With the lower bound for `K_{n,2n}` it is at least 37193/40000 = 0.929825. Gethner et al. state 0.666 for topological drawings and 0.973 for rectilinear drawings for sufficiently large n. We found no earlier bound above 2/3 for topological drawings of `K_{n,n,n}` (search of 30 November 2026). The balanced conjecture stays open. The independent-odd bound `(19/27) A − O(n³)` uses the independent-odd bipartite theorem and a finite SAT input.
+**Balanced tripartite graphs (Section 11).** Theorem 11.5 strengthens the six-vertex bounds of Theorem 11.1. Every good drawing of `K_{n,n,n}` has at least `(c − O(1/n)) A(n,n,n)` crossings, and the liminf of the crossing ratio is at least `c`. Without a bipartite theorem, take `c = 1482136074654147829/1574640000000000000` (about 0.941254). With `cr(K_{n,2n}) ≥ Z(n,2n)` on the three global cuts, take `c = 1508740535953007471/1574640000000000000` (about 0.958150). The error constant is large. Gethner et al. state 0.666 for topological drawings and 0.973 for rectilinear drawings for sufficiently large n. We found no earlier bound above 2/3 for topological drawings of `K_{n,n,n}` (search of 30 November 2026). The balanced conjecture stays open. The independent-odd bound `(19/27) A − O(n³)` uses the independent-odd bipartite theorem and a finite SAT input.
 
 **A part of size four (Section 12).** For `m ≥ 1, n ≥ 5` the independent odd crossing number is at least `H(4,m,n) − δ₄(m,n)`, with `δ₄ = mn + 2m + 4n − 10 + 2[m even][n even] − [m odd][n odd]`. The proof extends the local detector to boxes with degree difference two.
 
-A Gemini-based AI agent found the flag bounds and the detector. GPT and Claude referees independently reproduced the six-vertex enumeration and exact certificates. No human reviewed the mathematics.
+A Gemini-based AI agent found the flag bounds and the detector. GPT and Claude referees independently reproduced the six-vertex enumeration and exact certificates. One GPT-based referee independently verified the seven-vertex enumeration and bounds. The [release programs](programs/flags7/README.md) replay all 164,909 rows. No human reviewed the mathematics.
 
 **Corollary 1.3.** For the graphs of Theorems 1.1 and 1.2 every crossing number variant between `iocr` and `cr` (odd, pair,
 algebraic crossing number and their variants) has the same value.

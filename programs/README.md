@@ -89,3 +89,7 @@ The first program enumerates all labelled solutions to the three axioms and exha
 The UTF-8 JSON atlas is an ordered list of pairs: sorted part sizes and the list of orbit representatives. A representative contains the six colours, six cyclic lists, and the sorted vertex indices of each marked two-colour four-set (zero-based). The files `pure.json` and `zar.json` store blocks in type order. Each block is a triple of an integer row matrix, nonnegative integer diagonal weights and a positive integer denominator. The fields `mu2` and `bound_exact` are rational strings. Within a type, flag indices start at zero in first-occurrence order as the verifier traverses the atlas. Partition minima and rooted products are recomputed; neither is trusted as input.
 
 For the separate COMPUTED independent-odd input, install Python package `python-sat` and put Kissat and CaDiCaL on PATH. Run `nice -n 15 python3 -I programs/flags/sat_333.py`. Each engine receives the same boosted CNF with a 180-second limit. The solver return codes do not constitute a checked proof trace. See [the recorded outputs](outputs/flags/).
+
+## Seven-vertex certificates (version 1.4)
+
+See the [complete replay instructions](flags7/README.md) and [recorded outputs](outputs/flags7/).

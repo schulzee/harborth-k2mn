@@ -1,10 +1,10 @@
 # The crossing number of $K_{2,m,n}$: Harborth's conjecture for a part of size two and asymptotic lower bounds for $K_{n,n,n}$
 
-AI-generated; not checked by a human mathematician; version 1.3; see Section 1.4. 2026-11-30.
+AI-generated; not checked by a human mathematician; version 1.4; see Section 1.4. 2026-11-30.
 
 ## Abstract
 
-Let $z(k)=\lfloor k/2\rfloor\lfloor (k-1)/2\rfloor$ and $Z(M,N)=z(M)z(N)$. We prove that the crossing number of the complete tripartite graph $K_{2,m,n}$ is $Z(m+2,n+2)-mn$ for all $m,n\ge 1$. This is the value that Harborth conjectured in 1971. The same value holds for the independent odd crossing number, and thus for all crossing number variants between the two. We also prove that the independent odd crossing number of $K_{1,m,n}$ is $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. The proof adapts the polynomial method of the 2026 proofs of the Harary–Hill and Zarankiewicz conjectures, in the form given by Schaefer and Štefankovič (arXiv:2611.21516). We use a labelling of the edges of $K_{l,m,n}$ by the cells of an $(m+l)\times(n+l)$ grid, together with a space of polynomials that vanish on prescribed planes. For $K_{3,m,n}$ we obtain a lower bound within an additive error asymptotic to $mn/2$ of Harborth's bound as both outer parts grow. For balanced tripartite graphs a six-vertex certificate gives $\liminf_{n\to\infty}\operatorname{cr}(K_{n,n,n})/A(n,n,n)\ge0.909485$, or $0.929825$ with the bipartite lower bound. For a part of size four we bound the additive deficit by $mn+O(m+n)$. **Status.** The proof was found and written by AI agents and checked by AI referees only. It depends on two statements of the unrefereed preprint arXiv:2611.21516; complete proofs of both statements are reproduced in the appendix. We found no earlier proof of the main theorem (search of 2026-11-30).
+Let $z(k)=\lfloor k/2\rfloor\lfloor (k-1)/2\rfloor$ and $Z(M,N)=z(M)z(N)$. We prove that the crossing number of the complete tripartite graph $K_{2,m,n}$ is $Z(m+2,n+2)-mn$ for all $m,n\ge 1$. This is the value that Harborth conjectured in 1971. The same value holds for the independent odd crossing number, and thus for all crossing number variants between the two. We also prove that the independent odd crossing number of $K_{1,m,n}$ is $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. The proof adapts the polynomial method of the 2026 proofs of the Harary–Hill and Zarankiewicz conjectures, in the form given by Schaefer and Štefankovič (arXiv:2611.21516). We use a labelling of the edges of $K_{l,m,n}$ by the cells of an $(m+l)\times(n+l)$ grid, together with a space of polynomials that vanish on prescribed planes. For $K_{3,m,n}$ we obtain a lower bound within an additive error asymptotic to $mn/2$ of Harborth's bound as both outer parts grow. For balanced tripartite graphs seven-vertex certificates give $\liminf_{n\to\infty}\operatorname{cr}(K_{n,n,n})/A(n,n,n)\ge c_0$, or $\ge c_1$ with the global bipartite lower bound for $K_{n,2n}$, where $c_0\approx0.941254$ and $c_1\approx0.958150$ (Theorem 11.5). For a part of size four we bound the additive deficit by $mn+O(m+n)$. **Status.** The proof was found and written by AI agents and checked by AI referees only. It depends on two statements of the unrefereed preprint arXiv:2611.21516; complete proofs of both statements are reproduced in the appendix. We found no earlier proof of the main theorem (search of 2026-11-30).
 
 ## 1. Introduction
 
@@ -543,7 +543,7 @@ In each case $\liminf_{n\to\infty}\operatorname{cr}(K_{n,n,n})/A(n,n,n)\ge c$.
 
 The constants are below one. These are asymptotic bounds, with no useful estimate here for small $n$. Gethner et al. [GHLPRY, Theorems 1.2 and 1.3] state $0.666A$ for topological drawings and $0.973A$ for rectilinear drawings for sufficiently large $n$. Their counting argument gives the asymptotic coefficient $2/3$. We found no earlier bound above $2/3$ for topological drawings of $K_{n,n,n}$ (search of 30 November 2026). For the different family $K_{n,n}$, Balogh et al. use flag algebras to obtain $0.96936 Z(n,n)+o(n^4)$ [BLLPS].
 
-A Gemini-based AI agent found the flag bounds and the unbalanced detector of Section 12. Two AI referees (GPT and Claude) independently reproduced the six-vertex enumeration and the rational certificates. There has been no human review.
+A Gemini-based AI agent found the flag bounds and the unbalanced detector of Section 12. Two AI referees (GPT and Claude) independently reproduced the six-vertex enumeration and the rational certificates. One GPT-based referee independently verified the seven-vertex bounds. There has been no human review.
 
 ### 11.1 Reduced configurations and three necessary conditions
 
@@ -605,6 +605,94 @@ Given the COMPUTED input $\operatorname{iocr}(K_{3,3,3})\ge15$ and [SS, Theorem 
 The boosted SAT check at weight 14 uses the switch space described in Section 8. Deletion bounds of seven use Theorem 1.2; cut and two-part bounds of six and one use the independent-odd Zarankiewicz formula on $K_{3,6}$ and $K_{3,3}$. A total cap gives a cap on the weight outside each lower-bounded subgraph. It is legitimate to sort the incident odd-pair weights within each colour and then sort the three minima by permuting colours. Two solver engines returned UNSAT on the boosted encoding. A referee's plain runs returned UNKNOWN within their time limits. There is no independently checked UNSAT proof trace.
 
 **Remark 11.4 (COMPUTED).** Exact segment tests in the drawings program give a $15$-crossing drawing of $K_{3,3,3}$ with deletion counts $(8,9,8)$ in each part. Every copy of $K_{2,3,3}$ is a vertex deletion: each of the three guest parts must occupy a distinct host part since different guest parts are completely joined. None has the optimum seven. Another $15$-crossing drawing has counts $(7,7,11)$ in each part. The optimality of these parent drawings uses $\operatorname{cr}(K_{3,3,3})\ge15$ (Section 8), separately from the coordinate checks. For $K_{3,3,4}$ and $K_{3,4,4}$ there are drawings attaining $A=25,40$, respectively. Deleting from a part of size three gives at least $13,23$ crossings respectively, above $12,20$. This gives existence at the construction value.
+
+### 11.4 Seven-vertex strengthening
+
+**Theorem 11.5 (ordinary crossings; PROVED with a finite computation).**
+For every good drawing $D$ of $K_{n,n,n}$ we have $\operatorname{cr}(D)\ge(c-O(1/n))A(n,n,n)$. Without a bipartite crossing theorem, take $c=c_0$. With $\operatorname{cr}(K_{n,2n})\ge Z(n,2n)$, take $c=c_1$, where
+```math
+c_0=\frac{1482136074654147829}{1574640000000000000},\qquad
+c_1=\frac{1508740535953007471}{1574640000000000000}.
+```
+In each case $\liminf_{n\to\infty}\operatorname{cr}(K_{n,n,n})/A(n,n,n)\ge c$. The constants round to $0.941254$ and $0.958150$, respectively.
+
+<!-- end -->
+
+**Lemma 11.6 (sphere exclusion; PROVED with a finite computation).**
+At least 41 of the 683 classes of Lemma 11.2 cannot occur as induced restrictions of a good drawing on the sphere.
+
+*Proof.* Here is the criterion for a connected class with an edge. For every four-set whose total is one, choose one of its two independent edge pairs. For each original edge, directed from its smaller label, permute all its chosen crossings. Subdivide the edges in these orders, identifying the two subdivision points for each chosen pair. Keep each original rotation. At each crossing with opposite arms $a,b$ and $u,v$, try both cyclic orders $(a,u,b,v)$ and $(a,v,b,u)$. In the resulting graph let $f$ count the cycles of the dart permutation that reverses a dart and takes the successor at its head. Accept if and only if some choice has $V-E+f=2$.
+
+A realization supplies exactly such data: Axioms 1 and 2 give the totals, transverse crossings give alternating arms, and reflection realizes either common orientation. Conversely, replace vertices by oriented disks and edges by untwisted bands in the prescribed rotations. The boundary components are the dart cycles. Capping each with a disk gives a closed connected orientable surface with Euler characteristic $V-E+f$. It is a sphere precisely at two. Smooth each crossing vertex along opposite arms in its own disk. Every chosen pair crosses once, every other pair is disjoint in its interior, and each edge is simple. This realizes the specified rotations and marks. For disconnected graphs one can apply the test componentwise and place the components in disjoint disks.
+
+**Finite calculation.** Number the fixed six-vertex atlas from zero in the partition and representative order of Lemma 11.2. The rejected rows used here are
+```math
+\begin{gathered}
+4,55,60,148,150,160,162,169,181,190,192,193,219,224,225,\\
+252,282,331,339,347,386,418,431,433,440,444,458,477,482,\\
+493,495,501,508,554,575,577,614,657,659,676,680 .
+\end{gathered}
+```
+Each has connected underlying graph. Exhausting the two choices on every positive four-set, the product of edge permutations and all crossing rotations gives no acceptance on any listed row. No time or genus cutoff enters a rejection. Keep all 642 other rows, including those of unknown realizability. ∎
+
+**Lemma 11.7 (seven-vertex universe; PROVED with a finite computation).**
+Use the reduced data and equivalence of Section 11.1 on seven vertices. Require each of the seven deletions to belong to the retained six-vertex list. Require one simultaneous choice of crossing pairs to satisfy Axioms 1 through 3 on all seven vertices. There are exactly 164,909 such classes. Every seven-vertex restriction of a good drawing belongs to this universe.
+
+*Proof.* Necessity follows by restriction and the sphere pairing. To enumerate the relaxation, label each sorted partition consecutively. Encode the cyclic order at a vertex by the orientation of each increasing neighbour triple. These signs determine the order: cut at its least neighbour and compare each other pair by its triple with that neighbour. Append the two-colour marks. Each bit has four-vertex support. For each deleted vertex, expand the retained six-vertex representatives to these coordinates by every bijection preserving the same-colour relation and both orientations. Join the seven lists by equality on every shared bit. For the first deletion one may keep one labelling per representative and assignment of parent colours to surviving colours: permutations within the parts and a simultaneous reflection extend over the omitted vertex. Include all assignments even when parent sizes tie. Every compatible word defines cyclic orders, since a failure of transitivity of the cut comparisons would already occur on at most five vertices. Its restrictions determine all its bits.
+
+Test the full cycle equations by the fundamental-cycle syndrome and span test of Lemma 11.2. It suffices to use the upper triangle of basis pairs: $R+R^T$ in characteristic two counts ordered distinct adjacent pairs. On two cycles this is the sum of products of their degrees at each vertex, less two contributions for each shared edge, hence zero. For each passing word keep the least image under permutations preserving the colour partition and simultaneous reflection. Remove the canonical image of each submitted row from this set, requiring every removal to succeed and the final set to be empty.
+
+| Shape | Joined words before the cycle and orbit tests | Distinct classes |
+|---|---:|---:|
+| 700 | 1 | 1 |
+| 610 | 5 | 1 |
+| 520 | 369 | 40 |
+| 511 | 625 | 45 |
+| 430 | 5433 | 846 |
+| 421 | 39992 | 9426 |
+| 331 | 176763 | 27481 |
+| 322 | 982657 | 127069 |
+
+The table records this exhaustive join. The original enumeration instead extended six-vertex parents by insertion in every cyclic gap, all rotations at the added vertex and all additional marks, then tested deletions, cycle equations and orbits. The GPT-based referee independently implemented the join and matched every orbit of that enumeration. Completeness concerns the stated relaxation; the list can include unrealizable classes. ∎
+
+*Proof of Theorem 11.5.* Let $F$ be a uniform seven-set, $t$ its sorted shape, and $x,y$ its two crossing counts. Section 11.2 gives $\mathbb E(x,y)=35(p,q)$ and $\operatorname{cr}(D)/A=\mathbb E o(F)+O(1/n)$, where $o(F)=6(x+y)/35$.
+
+Use three groups of flag matrices. First average the six root-size-four products of Section 11.2 over the seven deletions; their integer counts before lifting have denominator 8640. Next use root sizes $1,3,3,3$ with ordered colour strings $0,000,001,012$, respectively. Finally use every canonical five-vertex root type that occurs (23 types). For a five-root sort colour sizes, put equal colours consecutively and minimize the labelled rotation-and-mark encoding over the remaining labellings and common reversal. For each root use all ordered embeddings, colour permutations and common mirrors that give its fixed labelled type. With $s$ roots, split the other $7-s$ vertices into two unordered complementary sets of size $d=(7-s)/2$. Extend the ordered root on each side, identifying only permutations of its free labels. Add one to the unordered pair of resulting coordinates. For symmetric contraction count an off-diagonal pair once with its total multiplicity. Divide the counts in the four blocks by $280,2520,420,1260$, respectively, and in each five-root block by $30240=12(7)_5$.
+
+These divisors are fixed across all rows. Each matrix is a positive fixed multiple of the unconditional random-injection matrix: the unspecialized divisor is $12(7)_s\binom{7-s}{d}/2$ for unordered splits. Mismatched roots contribute zero. Fixing the symmetry and the ordered root in the full drawing, two independent extensions give $vv^T$ as in Section 11.2. Their collision probability is at most $d^2/(3n-s)$. Conditional on disjointness one obtains exactly the complementary split on the uniform restriction. Thus the expected contraction against each fixed positive semidefinite matrix is at least $-O(1/n)$, also for the lifted matrices since a uniform deletion is a uniform six-set.
+
+Write $S=10^{12}$, $B=60480S$. For each certificate the six lifted and four additional blocks have weights $R^TR/S$ for integer factors $R$. The first certificate uses no five-root terms. The second uses 370 terms in 20 of the 23 types, each of the form $wvv^T/S$ with a positive integer $w$ and integer column $v$. The quadratic forms are nonnegative sums of squares. Let $h(F)$ be the sum of all these contractions. Let
+```math
+L(t)=\sum_i\binom{t_i}{2}\binom{7-t_i}{2},\qquad
+g(F)=6\{4(2x+y)-L(t)\}.
+```
+The multiplier of $g$ is $b=0$ for the first certificate and $b=1588902923/S$ for the second. All other external multipliers are zero.
+
+**Exact row calculation (COMPUTED).** For each shape and certificate, use its integer partition coefficient $Y_t$ and compute
+```math
+m_t=\min_{F\text{ of shape }t}
+       \{B[o(F)-h(F)-b g(F)]+60480Y_t\}.
+```
+For each pair of flag indices form the integer dot product of the corresponding factor columns (weighted for the five-root terms). For a seven-row product of denominator $a$, multiply each count by $60480/a$ and the dot product. For a lifted block sum the integer products from all seven deletions directly, since $7\cdot8640=60480$. Their total is $Bh(F)$. Subtract it and $Bbg(F)$ from $6B(x+y)/35$, add $60480Y_t$ and take the minimum over every row, including those outside the numerical optimization. The columns below give all the partition corrections. The computation uses integers throughout.
+
+| Shape | $Y_t$ (first) | $m_t$ (first) | $Y_t$ (second) | $m_t$ (second) |
+|---|---:|---:|---:|---:|
+| 700 | 75850463 | 83668495680 | 50902621 | 33452435520 |
+| 610 | 1041451609623 | 12545729712 | 1019922282886 | 80297048520 |
+| 520 | -180515716980 | -35263706160 | 103228495864 | -1312992282488 |
+| 511 | 112285201243 | -18013102184 | -12707277243 | -1183391438568 |
+| 430 | -578896492034 | -12628212060 | -269239904609 | -1178191375816 |
+| 421 | -913505835335 | -12112469444562 | -983610018090 | -60582695255896 |
+| 331 | -1031034611116 | -15168248488 | -1050616554298 | -34622606524668 |
+| 322 | -1529653103049 | -2242892732 | -1641361255023 | -89751345220070 |
+
+Write $P_t=|\operatorname{Orb}(t)|7!/(3^7\prod_i t_i!)$, where the orbit consists of distinct orders of the three part sizes. The finite shape probability differs from $P_t$ by $O(1/n)$ by the hypergeometric formula. Each row satisfies
+```math
+o(F)\ge h(F)+bg(F)+\frac{\min(0,m_t)-60480Y_t}{B}.
+```
+For the second certificate only, apply the assumed bipartite lower bound to each global cut of one colour against the other two. As in Section 11.2, $2X+Y\ge3Z(n,2n)$ gives $2p+q\ge2/9-O(1/n)$. Each four-set contributes to $L$ once for each cut in which it splits two against two. In the independent equal-colour limit this gives $\mathbb E L=35\cdot3\binom42(1/3)^2(2/3)^2+O(1/n)=35\cdot8/9+O(1/n)$. Hence $\mathbb E g\ge-O(1/n)$. This expectation is the sole use of the bipartite theorem.
+
+Take expectations and use the collision bound. The resulting constant $\sum_t P_t[\min(0,m_t)-60480Y_t]/B$ is exactly $c_0$ or $c_1$ above. All coefficients are fixed, so the error is uniform in the drawing. Apply the finite inequality to minimizing good drawings and take the liminf. The error constant is large; the argument supplies no useful small-order estimate. Both constants are below one. The balanced case of Harborth's conjecture remains open, and the source of the remaining gap is unknown. ∎
 
 ## 12. An unbalanced detector and a part of size four
 
