@@ -16,11 +16,11 @@
 \newenvironment{note}{\par\medskip\noindent\begin{center}\begin{tabular}{|p{0.92\textwidth}|}\hline}{\\\hline\end{tabular}\end{center}\medskip}
 \begin{document}
 
-\title[The crossing number of $K_{2,m,n}$]{The crossing number of $K_{2,m,n}$: Harborth's conjecture for complete tripartite graphs with a part of size two}
-\author[AI-generated]{AI-generated (Claude, Anthropic); not checked by a human mathematician; version 1.2; see Section 1.4}
+\title[The crossing number of $K_{2,m,n}$]{The crossing number of $K_{2,m,n}$: Harborth's conjecture for a part of size two and asymptotic lower bounds for $K_{n,n,n}$}
+\author[AI-generated]{AI-generated; not checked by a human mathematician; version 1.3; see Section 1.4}
 \date{2026-11-30}
 \begin{abstract}
-Let $z(k)=\lfloor k/2\rfloor\lfloor (k-1)/2\rfloor$ and $Z(M,N)=z(M)z(N)$. We prove that the crossing number of the complete tripartite graph $K_{2,m,n}$ is $Z(m+2,n+2)-mn$ for all $m,n\ge 1$. This is the value that Harborth conjectured in 1971. The same value holds for the independent odd crossing number, and thus for all crossing number variants between the two. We also prove that the independent odd crossing number of $K_{1,m,n}$ is $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. The proof adapts the polynomial method of the 2026 proofs of the Harary--Hill and Zarankiewicz conjectures, in the form given by Schaefer and \v{S}tefankovi\v{c} (arXiv:2611.21516). The new step is a labelling of the edges of $K_{l,m,n}$ by the cells of an $(m+l)\times(n+l)$ grid, together with a space of polynomials that vanish on prescribed planes. For $K_{3,m,n}$ we obtain a lower bound within an additive error asymptotic to $mn/2$ of Harborth's bound as both outer parts grow. \textbf{Status.} The proof was found and written by AI agents and checked by AI referees only. It depends on two statements of the unrefereed preprint arXiv:2611.21516; complete proofs of both statements are reproduced in the appendix. We found no earlier proof of the main theorem (search of 2026-11-30).
+Let $z(k)=\lfloor k/2\rfloor\lfloor (k-1)/2\rfloor$ and $Z(M,N)=z(M)z(N)$. We prove that the crossing number of the complete tripartite graph $K_{2,m,n}$ is $Z(m+2,n+2)-mn$ for all $m,n\ge 1$. This is the value that Harborth conjectured in 1971. The same value holds for the independent odd crossing number, and thus for all crossing number variants between the two. We also prove that the independent odd crossing number of $K_{1,m,n}$ is $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. The proof adapts the polynomial method of the 2026 proofs of the Harary--Hill and Zarankiewicz conjectures, in the form given by Schaefer and \v{S}tefankovi\v{c} (arXiv:2611.21516). We use a labelling of the edges of $K_{l,m,n}$ by the cells of an $(m+l)\times(n+l)$ grid, together with a space of polynomials that vanish on prescribed planes. For $K_{3,m,n}$ we obtain a lower bound within an additive error asymptotic to $mn/2$ of Harborth's bound as both outer parts grow. For balanced tripartite graphs a six-vertex certificate gives $\liminf_{n\to\infty}\operatorname{cr}(K_{n,n,n})/A(n,n,n)\ge0.909485$, or $0.929825$ with the bipartite lower bound. For a part of size four we bound the additive deficit by $mn+O(m+n)$. \textbf{Status.} The proof was found and written by AI agents and checked by AI referees only. It depends on two statements of the unrefereed preprint arXiv:2611.21516; complete proofs of both statements are reproduced in the appendix. We found no earlier proof of the main theorem (search of 2026-11-30).
 
 \end{abstract}
 \maketitle
@@ -92,7 +92,7 @@ A search cannot exclude unpublished or unindexed work. We make no claim of prior
 
 \subsection{Origin and status of this text}
 
-\textbf{This paper is AI-generated.} The proof was found and written by AI agents (Claude, Anthropic). It was refereed by an AI agent of a different model family (GPT-6.2 Astra, OpenAI), which derived the argument again and reported three repairs. The repairs are applied in this text (the exact hypothesis of Lemma 2.2; the domain of the evaluation map in Section 6; the computation in Section 7.3). A second AI referee (Claude), which did not read the first report, wrote the proof again and found no error; its points on the presentation are applied (Lemma 3.1, the remark after the table in Section 3, Remarks 8.3 and 8.4). \textbf{No human mathematician has checked the proof.}
+\textbf{This paper is AI-generated.} The proof for a part of size two was found and written by AI agents (Claude, Anthropic). It was refereed by an AI agent of a different model family (GPT-6.2 Astra, OpenAI), which derived the argument again and reported three repairs. The repairs are applied in this text (the exact hypothesis of Lemma 2.2; the domain of the evaluation map in Section 6; the computation in Section 7.3). A second AI referee (Claude), which did not read the first report, wrote the proof again and found no error; its points on the presentation are applied (Lemma 3.1, the remark after the table in Section 3, Remarks 8.3 and 8.4). \textbf{No human mathematician has checked the proof.}
 
 The part of size two received three AI referee passes, including a final check of the revised text. Section 8 (Theorem A) had one AI writer and one AI referee from another model family. It has no second independent rewrite or human review.
 
@@ -103,9 +103,9 @@ The part of size two received three AI referee passes, including a final check o
 \item[(b)] the local detector, [SS, Theorem 3 and Corollary 4.1]; here Lemma 2.2.
 \end{itemize}
 
-Complete proofs of both statements are reproduced in Appendix A, with attribution. Statement (b) is new in [SS]. We use the full degree box of [SS, Theorem 3] for both parities of the node count $N$. The bipartite proof in [SS, Section 9] uses odd $N$. The complete-graph proof in [SS, Section 5] uses $N=2s$ at a vertex of $K_{2s+1}$, with degree at most $s-2$ in both variables of the polynomial to be detected. With Appendix A the proofs of Theorems 1.1 and 1.2 are self-contained, except for the upper bound, which is the published theorem [GHLPRY, Theorem 1.1] (and [Har]). The theorems do not depend on [OAIa], [OAIb], [Bal] or [Sal]. Corollary 1.4 has more hypotheses: an unrefereed preprint of 2022 and Zarankiewicz's formula.
+Complete proofs of both statements are reproduced in Appendix A, with attribution. We use the full degree box of [SS, Theorem 3] for both parities of the node count $N$. The bipartite proof in [SS, Section 9] uses odd $N$. The complete-graph proof in [SS, Section 5] uses $N=2s$ at a vertex of $K_{2s+1}$, with degree at most $s-2$ in both variables of the polynomial to be detected. With Appendix A the proofs of Theorems 1.1 and 1.2 are self-contained, except for the upper bound, which is the published theorem [GHLPRY, Theorem 1.1] (and [Har]). The theorems do not depend on [OAIa], [OAIb], [Bal] or [Sal]. Corollary 1.4 has more hypotheses: an unrefereed preprint of 2022 and Zarankiewicz's formula.
 
-Programs that test each step on explicit drawings are in the directory \texttt{programs/} of the repository (Section 9). The tests are not a part of the proof.
+Programs that test each step on explicit drawings are in the directory \texttt{programs/} of the repository (Section 9). These example tests are separate from the exhaustive computations in Section 11.
 
 \subsection{The method in brief}
 
@@ -619,6 +619,160 @@ In the last row the cited lower bound multiplies the Hill value $(k-1)^2(k-2)^2/
 
 \textbf{Ho's reduction for $K_{3,3,n}$ (CITED).} According to the contemporary review of [Ho04] (Zbl 1060.05026), the reduction assumes both the bipartite formula for $K_{7,k}$ and the tripartite formula for $K_{3,3,k}$ for every $1\le k\le20$. It then gives $\operatorname{cr}(K_{3,3,n})=6z(n)+2n+2\lfloor n/2\rfloor+1=H(3,3,n)$ for all $n$. We did not read the original paper. The 2026 bipartite theorem supplies only the first hypothesis; it does not settle this family through that reduction.
 
+\section{Balanced tripartite graphs}
+
+\begin{stmt}{Theorem 11.1 (ordinary crossings; computer-assisted).}
+For every good drawing $D$ of $K_{n,n,n}$,
+$\operatorname{cr}(D)\ge(c-O(1/n))A(n,n,n)$ with $c=181897/200000=0.909485$.
+With $\operatorname{cr}(K_{n,2n})\ge Z(n,2n)$ one may take $c=37193/40000=0.929825$.
+In each case $\liminf_{n\to\infty}\operatorname{cr}(K_{n,n,n})/A(n,n,n)\ge c$.
+
+\end{stmt}
+
+The constants are below one. These are asymptotic bounds, with no useful estimate here for small $n$. Gethner et al. [GHLPRY, Theorems 1.2 and 1.3] state $0.666A$ for topological drawings and $0.973A$ for rectilinear drawings for sufficiently large $n$. Their counting argument gives the asymptotic coefficient $2/3$. We found no earlier bound above $2/3$ for topological drawings of $K_{n,n,n}$ (search of 30 November 2026). For the different family $K_{n,n}$, Balogh et al. use flag algebras to obtain $0.96936 Z(n,n)+o(n^4)$ [BLLPS].
+
+A Gemini-based AI agent found the flag bounds and the unbalanced detector of Section 12. Two AI referees (GPT and Claude) independently reproduced the six-vertex enumeration and the rational certificates. There has been no human review.
+
+\subsection{Reduced configurations and three necessary conditions}
+
+Work on the oriented sphere. A good drawing has simple edges, transverse crossings of two edge interiors, no crossings of adjacent edges and at most one crossing per independent pair. An ordinary minimum admits such a drawing: remove loops, exchange initial arcs at an adjacent crossing, or exchange arcs between two crossings of the same pair. Smoothing at the exchange points removes crossings without increasing the total elsewhere. Use general position throughout. Restrictions of good drawings stay good.
+
+Keep the colour of each vertex, the counterclockwise cyclic list of all its neighbours, and one bit per four-set of colour multiplicities $(2,2,0)$ indicating a crossing. Restriction deletes omitted vertices from lists and discards bits outside the subset. Identify configurations under vertex and colour permutations and simultaneous reversal of all lists. Neither crossing order along edges nor the identity of the crossing matching on a marked set is retained. Write $r_v(i,j,k)$ for the sign of the oriented triple at $v$.
+
+\textbf{Axiom 1 (four-cycle).} At most one independent pair in a four-cycle crosses. Indeed, label the cycle $abcd$ and suppose $ab$ meets $cd$ at $p$. The arcs $ap,pd,da$ form a Jordan curve. The unused rays toward $b,c$ leave $p$ on the same side and cannot meet the curve again. Thus $bc$ has endpoints on the same side. Its only possible intersection with the curve is a single crossing of $da$, contrary to even intersection parity.
+
+\textbf{Axiom 2 (mixed four-set).} Let $i,j$ have one colour and $b,c$ have the other two. The total on the two independent pairs is $[r_b(i,j,c)=r_c(i,j,b)]$. Orient the triangle $bci$ with one complementary disk on its left. The ray $bj$ enters that disk when $r_b(i,j,c)$ is negative, and $cj$ enters it when $r_c(i,j,b)$ is positive, by the cyclic orders at the two corners. Both arcs end at $j$. Their total number of crossings with the triangle is odd exactly when the rays start on opposite sides. They can meet only the opposite sides $ci$ and $ib$. The four-cycle on the edges from $i,j$ to $b,c$ gives the upper bound one by Axiom 1.
+
+\textbf{Axiom 3 (cycle pairing).} There must exist crossing bits on the independent pairs with the integer totals just specified. Put those bits in both orders of the independent entries of $R$, set its diagonal to one, and at a common vertex put $R(e,f)=[e\prec_v f]$ for a linear cut of the cyclic order. For all binary cycles $z,z'$, $R(z,z')=0$. Indeed, take the drawing's actual crossing bits. Adjacent edges in a good drawing do not cross, so these entries are exactly those of Lemma 2.1. Its proof in Appendix A.1 evaluates two perturbed closed walks by their intersection parity on the sphere. Bilinearity gives the assertion for the whole cycle space. This identity uses no bipartite crossing-number bound.
+
+\begin{stmt}{Lemma 11.2 (complete list; COMPUTED).}
+There are 683 equivalence classes satisfying these three conditions on six vertices. Their counts in the order $600,510,420,411,330,321,222$ of sorted colour sizes are $1,1,13,13,18,311,326$. Every six-vertex restriction of a good drawing occurs in the list.
+
+\end{stmt}
+
+\begin{proof}
+Fix the sorted colour sizes and put like colours consecutively. At each vertex list all permutations of its neighbours up to cyclic shift, using the smallest neighbour first. Take their Cartesian product and all assignments of bits on two-colour four-sets. Axiom 2 fixes the other totals. To decide the existential condition, form a spanning forest and the fundamental cycle for every nonforest edge; these cycles form a basis by elimination of nonforest coordinates. Use a binary vector with one coordinate for every ordered pair of basis cycles. Start with the syndrome from the diagonal and adjacent entries. A zero total forces both independent entries to zero. For each total one add the syndrome of the first matching and admit as a generator the difference between the two matching syndromes. These choices are independent before the cycle equations, since each independent pair has exactly one endpoint set. Gaussian elimination tests whether the resulting vector belongs to the span of the generators. This tests exactly Axiom 3.
+
+The program first enumerates the labelled solutions. For every stored representative it forms the orbit under permutations preserving the same-colour relation and simultaneous reversal. These exhaust the allowed equivalences for a fixed partition. It checks that the entire orbit belongs to the remaining labelled solution set, subtracts it, and checks that the final remainder is empty. This checks disjointness and coverage. The recorded counts above are the output of this finite computation. Necessity of the axioms proves coverage of drawings. Extra, unrealizable configurations are harmless for the lower bound.
+\end{proof}
+
+\subsection{Rooted products and the two rational inequalities}
+
+For each class $F$ let $x_F,y_F$ count the crossing four-sets of the two-colour and mixed types. Write $X,Y$ for the corresponding counts in the full drawing. Each crossing has four endpoints, so $\operatorname{cr}(D)=X+Y$. Let $p=X/\binom{3n}{4}$ and $q=Y/\binom{3n}{4}$. For a uniform six-set, $\mathbb E(x_F,y_F)/15=(p,q)$ by sampling a four-subset. Since $\binom{3n}{4}=(27/8)n^4+O(n^3)$ and Section 1.1 gives $A=(9/16)n^4+O(n^3)$, the crossing ratio is $6(p+q)+O(1/n)$ uniformly.
+
+Use ordered roots of size $s=0,2,4$. A type specifies their colours, oriented rotations and marked four-sets. Use the canonical root representatives from the enumeration of rotations and bits on the root alone: sort colour multiplicities decreasingly, then take the least rotations up to relabelling preserving parts as a partition and simultaneous reversal. Once chosen, fix these labels, orientation and colour names. A rooted flag extends this type by $d=(6-s)/2$ vertices and identifies only permutations of the added vertices. Encode a flag by the lexicographically smallest triple of colour tuple, rotations (least cyclic shifts) and sorted marked four-sets over these permutations.
+
+For each type $t$ define the matrix $M_t(F)$ as follows. Choose a permutation of the three colours and a global mirror bit uniformly. Choose an ordered injection of the root and a uniform $d$-subset of the remaining labels, with its complement second. If the induced ordered root fails to match $t$, contribute zero. Otherwise contribute one to the entry indexed by the first and second flags. Average over all choices. The denominator is $12(6)_s\binom{6-s}{d}$, where $(6)_s=6!/(6-s)!$. In particular it includes the injections that fail to match.
+
+For any fixed positive semidefinite matrix $Q_t$, the expected contraction $\mathbb E\langle Q_t,M_t(F)\rangle$ is at least $-O(1/n)$, with $\langle Q,M\rangle=\sum_{ij}Q_{ij}M_{ij}$. Choose the symmetry once for the entire drawing and condition on it and the ordered root. Let $v$ be the probability vector for one uniform extension outside the root, or zero for a mismatch. Two independently sampled extensions have product expectation $vv^T$, whose contraction is $v^TQ_tv\ge0$. They overlap with probability at most $d^2/(3n-s)$. Conditioning on disjointness changes their bounded contraction by $O(1/n)$. Their union with the root is then a uniform six-set with exactly the ordered sampling rule above. Averaging removes the conditioning on the root and symmetry. The estimate is uniform in the drawing.
+
+\textbf{Certificate evaluation (COMPUTED).} The files in the flags directory give two lists of nine Gram blocks. Each block contains an integer matrix $U$, a nonnegative integer vector $h$ and a positive integer $D$, representing $Q=U\operatorname{diag}(h)U^T/D$. The block dimensions are $10,13,14,13,29,64,64,57,57$. For each sorted partition $\lambda$ compute the exact minimum over its stored rows
+
+\[
+m_\lambda=\min_{F\text{ of shape }\lambda}
+\left\{\frac{6(x_F+y_F)-b(2x_F+y_F)}{15}
+-\sum_t\langle Q_t,M_t(F)\rangle\right\}.
+\]
+Let $k_\lambda$ be the number of distinct orders of the three parts. A uniform six-set has shape $\lambda$ with probability $k_\lambda\prod_i\binom n{\lambda_i}/\binom{3n}6=P_\lambda+O(1/n)$, where $P_\lambda=k_\lambda6!/(3^6\prod_i\lambda_i!)$. Averaging the row inequalities and using positivity gives
+
+\[
+6(p+q)\ge b(2p+q)+\sum_\lambda P_\lambda m_\lambda-O(1/n).
+\]
+For the first certificate $b=0$. For the second $b=127429777/100000000$. Here and only here for Theorem 11.1, apply $\operatorname{cr}(K_{n,2n})\ge Z(n,2n)$ to each cut of one colour against the other two. Summing counts a two-colour crossing twice and a mixed crossing once, so $2X+Y\ge3Z(n,2n)$ and $2p+q\ge2/9-O(1/n)$. The verifier gives the following exact values of $\sum_\lambda P_\lambda m_\lambda+2b/9$, respectively:
+
+\[
+\frac{5967137247914586031579927267}{6561000000000000000000000000},
+\qquad
+\frac{21182579413422556877428921}{22781250000000000000000000}.
+\]
+Rounding down proves Theorem 11.1. For independent replay run the enumeration and then the certificate checker as specified in the programs README. The checker reconstructs every rooted product from the representatives, assigns each flag its index on first occurrence in the fixed file and loop order, and checks the exact rational minima and totals. No SDP solver is needed.
+
+\subsection{Independent odd pairs and vertex deletions}
+
+\begin{stmt}{Theorem 11.3 (conditional on a finite computation).}
+Given the COMPUTED input $\operatorname{iocr}(K_{3,3,3})\ge15$ and [SS, Theorem 2], $\operatorname{iocr}(K_{n,n,n})\ge(19/27)A(n,n,n)-O(n^3)$.
+
+\end{stmt}
+
+\begin{proof}
+In an arbitrary drawing now count independent edge pairs that cross oddly, of the two types $X,Y$. Restriction preserves the parity of each surviving pair. The three cuts and the independent-odd bipartite theorem of Schaefer and \v{S}tefankovi\v{c} give $2X+Y\ge3Z(n,2n)=3n^4/4-O(n^3)$. In a uniform sample of three vertices per part, the two survival probabilities are $36/(n^2(n-1)^2)$ and $54/(n^3(n-1))$: a prescribed pair from a part survives with probability $6/(n(n-1))$, a singleton with probability $3/n$. The expected number is at least 15. As $X,Y=O(n^4)$ this yields $36X+54Y\ge15n^4-O(n^3)$. Multiply the two inequalities by $1/4$ and $1/72$ and add. The left side is $X+Y$ and the leading term is $19n^4/48=(19/27)A+O(n^3)$.
+\end{proof}
+
+The boosted SAT check at weight 14 uses the switch space described in Section 8. Deletion bounds of seven use Theorem 1.2; cut and two-part bounds of six and one use the independent-odd Zarankiewicz formula on $K_{3,6}$ and $K_{3,3}$. A total cap gives a cap on the weight outside each lower-bounded subgraph. It is legitimate to sort the incident odd-pair weights within each colour and then sort the three minima by permuting colours. Two solver engines returned UNSAT on the boosted encoding. A referee's plain runs returned UNKNOWN within their time limits. There is no independently checked UNSAT proof trace.
+
+\textbf{Remark 11.4 (COMPUTED).} Exact segment tests in the drawings program give a $15$-crossing drawing of $K_{3,3,3}$ with deletion counts $(8,9,8)$ in each part. Every copy of $K_{2,3,3}$ is a vertex deletion: each of the three guest parts must occupy a distinct host part since different guest parts are completely joined. None has the optimum seven. Another $15$-crossing drawing has counts $(7,7,11)$ in each part. The optimality of these parent drawings uses $\operatorname{cr}(K_{3,3,3})\ge15$ (Section 8), separately from the coordinate checks. For $K_{3,3,4}$ and $K_{3,4,4}$ there are drawings attaining $A=25,40$, respectively. Deleting from a part of size three gives at least $13,23$ crossings respectively, above $12,20$. This gives existence at the construction value.
+
+\section{An unbalanced detector and a part of size four}
+
+\begin{stmt}{Theorem 12.1 (unbalanced local detector; PROVED).}
+Under the node, field and binary tournament hypotheses of Lemma 2.2, the same detector conclusion holds for $N=2k+3$, $k\ge1$, with $(e_1,e_2)=(k+1,k-1)$ or its transpose. Equivalently the form $\mathcal B$ of Appendix A.2 is nondegenerate on each of these boxes.
+
+\end{stmt}
+
+\begin{proof}
+Work first over $\mathbb F=\mathbb F_2(w_1,\ldots,w_N)$ on $V=\mathcal P_{k+1,k-1}$. Use the forms $\mathcal B,\mathcal A$ and the Lagrange identities (M1),(M2) of Appendix A.2. Write $f^T(X,Y)=f(Y,X)$. For $f,g\in V$ each degree of $fg^T$ is at most $2k=N-3$. Thus exchanging $p,q$ in the sum for $\mathcal B(g,f)$ gives symmetry by (M1) for $(X+Y)fg^T$. The diagonal identity of Lemma A.2 also holds: group $p,q$ and $q,p$ for the symmetric product $ff^T$, then apply (M1) to $Xff^T$. This gives
+
+\[
+\mathcal B(f,f)=\sum_p w_p\bigl(\lambda_p f(w_p,w_p)\bigr)^2 .
+\]
+If zero, differentiate in $w_j$: derivatives of all squares vanish, even when coefficients depend on the nodes. Thus $f(w_j,w_j)=0$ for every $j$. The degree of $f(X,X)$ is at most $2k<N$, so $X+Y$ divides $f$.
+
+Set $U$ equal to the symmetric subspace of $\mathcal P_{k-1,k-1}$. Both $U$ and $XU$ lie in $V$. The form $\mathcal A(f,g)=\mathcal B((X+Y)f,g)$ is symmetric on $V$: in $(X^2+Y^2)fg^T$ each summand has one degree at most $2k$, so (M1) applies to both. For two elements of $U$ their product $h$ is symmetric of degree at most $2k-2$ in each variable. As in Lemma A.3, grouping opposite orders and applying (M1) to $X^2h$ reduces their pairing under $\mathcal A$ to $\sum_p\lambda_p^2 w_p^2 h(w_p,w_p)$. This is zero by (M2) for $XYh$.
+
+For $g\in U$ let $\Phi(g)=\mathcal A(g,Xg)$ and $G_{pq}=(w_p+w_q)g(w_p,w_q)$. Suppose some nonzero $g$ has $\Phi(g)=0$, and choose one of minimum $X$-degree. Then
+
+\[
+0=\sum_{p\ne q} L_{pq}\lambda_p\lambda_q w_q G_{pq}^2 .
+\]
+Apply the derivation $\mathcal D_{2i}$ of Lemma A.5 for $0\le i\le k+1$. The maximal index $2k+2=N-1$ is allowed: the corresponding Lagrange moment is the constant one. Only $w_q$ differentiates, giving $\sum_p\lambda_p(\sum_{q\ne p}L_{pq}\lambda_q w_q^i G_{pq})^2=0$, since $L_{pq}^2=L_{pq}$. Next apply $\mathcal D_{2j+1}$ for $0\le j\le k-1$; its index is at most $N-4$. Only the outside weight differentiates, giving $\mathcal B(g,X^iY^j)^2=0$. Thus $g$ annihilates $V$, in particular itself. Divide by $X+Y$ to get $g=(X+Y)u$ with $u\in U$ nonzero of smaller degree. Testing against $Xu$ gives $\Phi(u)=0$, a contradiction.
+
+Finally a kernel element $f$ is $(X+Y)h$ with $h\in\mathcal P_{k,k-2}$; for $k=1$ this box is zero. Otherwise put $h_1=(h+h^T)/(X+Y)$ and $h_0=h+Xh_1$. The first is symmetric with degrees at most $k-1$. The second is symmetric by substitution and its $Y$-degree is at most $k-1$. Thus both belong to $U$. Since $\mathcal A(h,V)=0$, testing against $h_1$ gives $\Phi(h_1)=0$ by symmetry and vanishing on $U\times U$. Then $h_1=0$; testing against $Xh_0$ gives $\Phi(h_0)=0$, so $f=0$. Transpose variables and tournament to obtain the reverse box. The determinant remains nonzero under field extension, and the unswapped test polynomial in Lemma 2.2 ranges over the transposed box.
+\end{proof}
+
+\begin{stmt}{Theorem 12.2 (additive deficit; PROVED).}
+For $m\ge1,n\ge5$,
+
+\[
+\begin{aligned}
+\operatorname{iocr}(K_{4,m,n})&\ge H(4,m,n)-\delta_4(m,n),\\
+\delta_4(m,n)&=mn+2m+4n-10+2[m\text{ even}][n\text{ even}]
+-[m\text{ odd}][n\text{ odd}].
+\end{aligned}
+\]
+The transposed estimate applies whenever $n\ge1,m\ge5$.
+
+\end{stmt}
+
+\begin{proof}
+Use the grid and cycle identity from the proof of Theorem A (Section 8). Take $A=\{1,2,3,4\}$, $I=\{1,2\}$, $J=\{3,4\}$, $M=m+4$, $N=n+4$. Write $X,Y$ for the ceiling and floor of $(m+1)/2$, and $U,V$ for those of $(n+1)/2$. Use the box of separate degrees $(X,U,Y,V)$ in $(x,u,y,v)$. For $i\in I$ require the slice at $y=s_i$ to be divisible by $D_i=(u+t_i)\prod_{b\ne i}(v+t_b)$; for $j\in J$ require the slice at $x=s_j$ to be divisible by $D_j=(v+t_j)\prod_{b\ne j}(u+t_b)$. Products here run over $A$. Call this space $S$.
+
+The cycle identity applies to any polynomial of row degrees at most $M-2$ and column degrees at most $N-2$ vanishing at the twelve off-diagonal phantom cells in either slot. Indeed full row and column sums vanish by interpolation, and at a doubled vertex its two added loop terms cancel. The remaining tensor lies in the cycle space in both slots, so Lemma 2.1 kills it. Apply this to $P(e,f)P'(f,e)(x+y)(u+v)$ for $P,P'\in S$. Degree bounds follow from $X+Y=M-3$, $U+V=N-3$. At a first-slot phantom the forward polynomial vanishes on $J$, the reversed one on $I$; reverse slots for a second-slot phantom. Equal rows and columns vanish. At a mixed adjacent pair with row $a$ first and column $a$ second, $x=s_a,v=t_a$ kills the forward factor on $J$ and the reversed factor on $I$. Reversal handles the opposite order. This gives exactly the isotropy identity of Section 8 on $T_D$ with nonzero diagonal weights $g(e,f)$.
+
+For the dimension interpolate the row variables at $X+1,Y+1$ nodes including $s_3,s_4$ in the first and $s_1,s_2$ in the second; $X,Y\ge1$ even for $m=1$. Each grid entry is an independent copy of the column box $W$ of degrees $(U,V)$. In it, the multiples $W_a$ of $D_a$ have dimensions $U(V-2)$ on $I$ and $(U-2)V$ on $J$, as $U,V\ge3$. The codimensions are $c_1=3U+V+1$ and $c_2=U+3V+1$. At each of the four intersections $(j,i)$, counting both line constraints separately overcounts by $\operatorname{codim}(W_i+W_j)$. Factor $(u+t_i)(v+t_j)$ from this sum. The residual polynomials vanish at the four points with both coordinates drawn from the two remaining column nodes: one summand contains both residual $u$ factors and the other both $v$ factors. These evaluations are independent on the box $(U-1,V-1)$ by bilinear interpolation. Hence $\dim(W_i+W_j)\le UV-4$ and the overcount is at least $U+V+5=n+6$. The intersections are distinct entries. Therefore
+
+\[
+\begin{aligned}
+\operatorname{codim}S&\le2(X+1)c_1+2(Y+1)c_2-4(n+6)\\
+&=4mn+6m+8n-6+2[m\text{ even}][n\text{ even}].
+\end{aligned}
+\]
+The full dimension is $Z(M,N)$. Substituting $z(m+4)=z(m)+2m+2$ and its column counterpart in Section 1.1 gives $Z(M,N)-H(4,m,n)=3mn+4m+4n+4+[m\text{ odd}][n\text{ odd}]$. Subtraction yields $\dim S\ge H-\delta_4$.
+
+For injectivity suppose $P\in S$ vanishes on $T_D$. For a target ordinary row $r$, split the other rows into sets of sizes $Y+1,X+1$ containing $I,J$ respectively. Let $L(x),L'(y)$ be their root products normalized to one at $r$. Apply the cycle identity to $PLL'(u+v)Q(u,v)$ for arbitrary $Q$ in the transposed box $(V,U)$. Degrees satisfy the bounds. At $I$ the first root product and the slice divisor kill first- and second-slot phantoms respectively; at $J$ the divisor and second root product do so. At $I$ they also kill row-first and column-first mixed adjacent pairs respectively, and at $J$ the same is true in exchanged roles. Equal columns vanish. Independent pairs have $P=0$ or $R_D=0$. All other equal rows vanish by the root products. What remains, after division by the squared row weight, is the detector of Lemma 2.2 on all $N$ columns for $F=P(r,u,r,v)$ with tournament $R_D(rc,rd)$ on distinct column indices. Hence $F=0$.
+
+For a target $a\in J$ instead, put $I$ in the first set and $J\setminus\{a\}$ in the second. The eliminations off the target are unchanged. Use
+
+\[
+Q=(u+t_a)\prod_{b\ne a}(v+t_b)Q_0,\qquad
+\deg_{u,v}Q_0\le(V-1,U-3).
+\]
+At the target $D_a$ kills first-slot phantoms and row-first mixed pairs, and $Q$ kills second-slot phantoms and column-first mixed pairs. The sum now runs only over the $n$ ordinary columns. Write $F=P(s_a,u,s_a,v)=D_aF_0$. The product $FQ$ contains $\prod_{b\in A}(u+t_b)(v+t_b)$, cancelling the extra four denominators in each full column weight. Thus the remaining sum tests $F_0$ of bidegree $(U-3,V-1)$ against all $Q_0$ in its transpose with the ordinary-column Lagrange weights. For even $n=2q$ the box is $(q-2,q-1)$ and Lemma 2.2 applies. For odd $n=2k+3$ it is $(k-1,k+1)$ and Theorem 12.1 applies. Hence both target slices vanish.
+
+Now $P(x,u,x,v)$ has degree at most $m+1$ in $x$ and $m+2$ distinct roots. Division by $x+y$ preserves all four slice divisors by coprimality and preserves vanishing on $T_D$ because independent pairs have different rows. A nonzero kernel element of least $x$-degree is impossible. Reversal permutes $T_D$, so the two evaluation images have dimension $\dim S$ each. Isotropy for the invertible diagonal form gives $2\dim S\le |T_D|=2\operatorname{iocr}(D)$. This proves the bound.
+\end{proof}
+
+The content is the deficit $mn+O(m+n)$. The contained $K_{m,n}$ and the independent-odd bipartite formula already give a ratio tending to one when both large parts grow, with an error of order $mn(m+n)$.
+
 \appendix
 \section{The two imported statements, with proofs}
 
@@ -797,6 +951,7 @@ By Lemma A.6, $h_1=0$. So $h=h_0\in\mathcal U$, and $0=\mathcal A(h_0,Xh_0)=\Phi
 \item[{[YLCY]}] X. Yang, N. Lu, X. Chen, Y. Yang, The crossing number of the complete 4-partite graph $K_{1,1,m,n}$, arXiv:2201.09465 (2022). Preprint.
 \item[{[YW]}] X. Yang, Y. Wang, The conjecture on the crossing number of $K_{1,m,n}$ is true if Zarankiewicz's conjecture holds, Graphs Combin. 37 (2021), 1083--1088. Not read; the inequality is quoted from [YLCY].
 \item[{[Zar]}] K. Zarankiewicz, On a problem of P. Tur\'an concerning graphs, Fund. Math. 41 (1954), 137--145.
+\item[{[BLLPS]}] J. Balogh et al., Crossing numbers of complete bipartite graphs, arXiv:2610.25204 (2026), \url{https://arxiv.org/abs/2610.25204}.
 \item[{[Base]}] Published ordinary crossing number of $K_{3,3,3}$, Bull. Malays. Math. Sci. Soc. (2025), \url{https://doi.org/10.1007/s40840-025-01868-8} (abstract).
 \item[{[Fel]}] S. Felsner, Theorem 9, \url{https://page.math.tu-berlin.de/~felsner/Paper/antipodal.pdf}.
 \item[{[Ho04]}] P. T. Ho, The crossing number of $K_{1,5,n}$, $K_{2,4,n}$ and $K_{3,3,n}$, Int. J. Pure Appl. Math. 17 (2004), 491--515. Cited from the review \url{https://zbmath.org/1060.05026}.

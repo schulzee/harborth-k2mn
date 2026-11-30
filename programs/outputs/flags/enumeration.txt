@@ -1,0 +1,7 @@
+(6, 0, 0) labelled 1 orbits 1
+(5, 1, 0) labelled 24 orbits 1
+(4, 2, 0) labelled 288 orbits 13
+(4, 1, 1) labelled 576 orbits 13
+(3, 3, 0) labelled 1024 orbits 18
+(3, 2, 1) labelled 6900 orbits 311
+(2, 2, 2) labelled 23060 orbits 326

@@ -1,4 +1,4 @@
-# The crossing number of K_{2,m,n}: Harborth's conjecture for complete tripartite graphs with a part of size two
+# The crossing number of K_{2,m,n}: Harborth's conjecture for a part of size two and asymptotic lower bounds for K_{n,n,n}
 
 **In three sentences.** Take three groups of points with 2, `m` and `n` points, and join each two points from
 different groups by a curve; this repository contains a proof that the curves must cross at least
@@ -14,7 +14,7 @@ and checked by AI systems only, and it uses a method that was published in prepr
 > reproduced in the appendix of the paper. We found no earlier proof of the main theorem (search of
 > 2026-11-30); we do not state novelty as a fact.
 
-**Version 1.2.** The part of size two received three AI referee passes. Theorem A had one AI writer and one referee from another model family. It has no second independent rewrite or human review.
+**Version 1.3.** The part of size two received three AI referee passes. Theorem A had one AI writer and one referee from another model family. It has no second independent rewrite or human review.
 
 ## The statements
 
@@ -43,6 +43,12 @@ H − min(d(m,n), d(n,m)) ≤ iocr(K_{3,m,n}) ≤ cr(K_{3,m,n}) ≤ H.
 
 The gap is about `mn/2` as both parts grow. Section 8 gives the proof and the two-star decomposition. Section 10 lists the ordinary crossing numbers implied by older reductions.
 
+**Balanced tripartite graphs (Section 11).** For every good drawing of `K_{n,n,n}` the ordinary crossing count is at least `(181897/200000 − O(1/n)) A(n,n,n)`. The liminf of the crossing ratio is at least 0.909485. With the lower bound for `K_{n,2n}` it is at least 37193/40000 = 0.929825. Gethner et al. state 0.666 for topological drawings and 0.973 for rectilinear drawings for sufficiently large n. We found no earlier bound above 2/3 for topological drawings of `K_{n,n,n}` (search of 30 November 2026). The balanced conjecture stays open. The independent-odd bound `(19/27) A − O(n³)` uses the independent-odd bipartite theorem and a finite SAT input.
+
+**A part of size four (Section 12).** For `m ≥ 1, n ≥ 5` the independent odd crossing number is at least `H(4,m,n) − δ₄(m,n)`, with `δ₄ = mn + 2m + 4n − 10 + 2[m even][n even] − [m odd][n odd]`. The proof extends the local detector to boxes with degree difference two.
+
+A Gemini-based AI agent found the flag bounds and the detector. GPT and Claude referees independently reproduced the six-vertex enumeration and exact certificates. No human reviewed the mathematics.
+
 **Corollary 1.3.** For the graphs of Theorems 1.1 and 1.2 every crossing number variant between `iocr` and `cr` (odd, pair,
 algebraic crossing number and their variants) has the same value.
 
@@ -50,7 +56,7 @@ algebraic crossing number and their variants) has the same value.
 Theorems 1 to 3; an unrefereed preprint, not checked by us), Harborth's upper bound and Zarankiewicz's formula
 `cr(K_{p,q}) = Z(p,q)` hold, then `cr(K_{1,1,m,n}) = Z(m+2,n+2) − m·n + ⌊m/2⌋·⌊n/2⌋` for all `m, n ≥ 1`.
 
-The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (19 pages),
+The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (24 pages),
 [`paper/harborth_k2mn.md`](paper/harborth_k2mn.md) (reference text),
 [`paper/harborth_k2mn.tex`](paper/harborth_k2mn.tex) (made from the reference text by a program).
 
@@ -76,11 +82,11 @@ complete graphs: the independent odd crossing number*, arXiv:2611.21516v1 (16 No
 1. the intersection pairing of a drawing and its cycle identity (their Lemma 3.1 and Corollary 3.1; the idea
    goes back to Tutte 1970);
 2. the "local detector" (their Theorem 3 and Corollary 4.1), a statement on the non-degeneracy of a bilinear
-   form over `F_2(w_1,…,w_N)`. This statement is new in that preprint.
+   form over `F_2(w_1,…,w_N)`.
 
 Appendix A of the paper reproduces complete proofs of both, with attribution; both referees derived them
-again. So the paper is self-contained except for the upper bound, which is a published theorem (Gethner,
-Hogben, Lidický, Pfender, Ruiz, Young, J. Graph Theory 84 (2017); Harborth 1971). The theorems do **not**
+again. So the proof for a part of size two is self-contained except for the upper bound, which is a published theorem (Gethner,
+Hogben, Lidický, Pfender, Ruiz, Young, J. Graph Theory 84 (2017); Harborth 1971). Theorems 1.1 and 1.2 do **not**
 depend on the OpenAI preprints or on Zarankiewicz's conjecture. Corollary 1.4 does.
 
 ## Status and risks
@@ -109,7 +115,7 @@ python3 explore_l3.py            # the dimension deficit for l = 3 (a computatio
 ```
 
 Recorded outputs are in [`programs/outputs/`](programs/outputs/); [`programs/README.md`](programs/README.md)
-gives the separate dependencies and commands for the part-three checks. The programs test the statements on examples. They are not a part of the proof.
+gives the separate dependencies and commands for the part-three checks. The original checks test examples. Section 11 uses the exhaustive enumeration and rational certificates in [programs/flags](programs/flags/), with [replay instructions](programs/README.md).
 
 **Rebuild the paper.** `python3 tools/md2tex.py`, then `python3 tools/compare_md_tex.py` (compares the
 mathematics and the words of the two files), then `cd paper && tectonic harborth_k2mn.tex`.
@@ -127,7 +133,7 @@ mathematics and the words of the two files), then `cd paper && tectonic harborth
 
 ## How this work was produced
 
-The proof, the text and the programs were produced by AI agents (Claude, Anthropic) under the direction of
+The original proof, text and programs were produced by AI agents (Claude, Anthropic) under the direction of
 the owner of this repository (GitHub user `schulzee`), who selected the problem area and directed the work:
 an agent that found and wrote the proof, two referee agents (one of them GPT-6.2 Astra, OpenAI), and an agent
 that wrote the paper again from the sources, derived each formula again and prepared this repository. No

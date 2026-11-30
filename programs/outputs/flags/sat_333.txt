@@ -1,0 +1,3 @@
+variables 12455 clauses 37929
+kissat s UNSATISFIABLE
+cadical s UNSATISFIABLE
