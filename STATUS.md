@@ -9,7 +9,7 @@ Date: 2026-11-30. This file lists what is established and what can still be wron
 | What is claimed? | `iocr(K_{2,m,n}) = cr(K_{2,m,n}) = Z(m+2,n+2) − mn` for all `m, n ≥ 1` (Harborth's conjecture **for `K_{2,m,n}`**), and `iocr(K_{1,m,n}) = cr(K_{1,m,n}) = Z(m+1,n+1) − ⌊m/2⌋⌊n/2⌋`. A conditional corollary for `K_{1,1,m,n}`. |
 | What is not claimed? | Harborth's conjecture for `K_{3,m,n}` or for general complete multipartite graphs. Novelty as a fact. The value of `cr(K_{1,m,n})` as a new result. |
 | Did a human mathematician check the proof? | **No.** |
-| Who checked it? | Two AI referees: one of a different model family (GPT-6.2 Astra, OpenAI), one Claude agent that did not read the first report. The agent that wrote the paper derived each formula again. |
+| Who checked it? | Three AI referee passes: the first write-up by GPT-6.2 Astra (OpenAI, a different model family); an independent rewrite of the proof by a Claude agent that did not read the first report; the final text (commit `ecf2153`) by GPT-6.2 Astra, whose 18 text corrections are applied. The agent that wrote the paper derived each formula again. No human review. |
 | Is the proof machine-checked? | No. There is no formalization. |
 | Does the proof depend on unrefereed work? | Yes: on two statements of arXiv:2611.21516v1 (16 November 2026): Lemma 3.1 with Corollary 3.1 (pairing), and Theorem 3 with Corollary 4.1 (local detector). Proofs of both are reproduced in Appendix A of the paper. |
 | Does it depend on the OpenAI preprints or on Zarankiewicz's conjecture? | Theorems 1.1 and 1.2: no. Corollary 1.4: yes. |
@@ -21,13 +21,13 @@ Date: 2026-11-30. This file lists what is established and what can still be wron
 | Part | Checked by | Result |
 |---|---|---|
 | Sections 3 to 6 of the paper (model, cycle identity, dimension, injectivity, lower bound) | Referee 1 (GPT-6.2 Astra): derivation of each step again. Referee 2 (Claude): the proof written again from the idea, with own programs. The writer of the paper: each formula derived again before it was written. | Referee 1: "correct after minor repairs"; its estimate that the text proves Theorem 1.2: 98 % (a reading judgment). Referee 2: "no error and no mathematical gap"; its estimates: 98 % for the tripartite argument given the two imported statements, about 93 % for Theorem 1.2 (the limit is the local detector). |
-| Lemma 2.1 (pairing; Appendix A.1) | Both referees derived the content again; referee 2 tested the cycle identity on more than 300 drawings with crossings of adjacent edges; `check_identities.py` tests it on 217 drawings. | No gap found. The content is classical (Tutte 1970). The appendix proof is a sketch at the level of general position (disks, corridors); it was written by the writer of the paper and has **no referee pass in this form**. |
-| Lemma 2.2 (local detector; Appendix A.2) | Referee 1 derived Sections 6 to 8 of arXiv:2611.21516 again and found the hypothesis "entries in `F_2`". Referee 2 read the proof once and tested all tournaments for `N ≤ 6` and samples to `N = 10`. The writer derived each step of Appendix A.2 again. `check_detector.py`: all tournaments for `N ≤ 5`, samples to `N = 10`. | No gap found. **This is the part with the least history**: the statement is two weeks old, and it is used here for even `N` also, where its source does not apply it. Appendix A.2 has no referee pass in this form. |
+| Lemma 2.1 (pairing; Appendix A.1) | Both referees derived the content again; referee 2 tested the cycle identity on more than 300 drawings with crossings of adjacent edges; `check_identities.py` tests it on 217 drawings. | No gap found. The content is classical (Tutte 1970). The appendix proof is a sketch at the level of general position (disks, corridors); it was written by the writer of the paper and the final AI referee checked this version at ecf2153. |
+| Lemma 2.2 (local detector; Appendix A.2) | Referee 1 derived Sections 6 to 8 of arXiv:2611.21516 again and found the hypothesis "entries in `F_2`". Referee 2 read the proof once and tested all tournaments for `N ≤ 6` and samples to `N = 10`. The writer derived each step of Appendix A.2 again. `check_detector.py`: all tournaments for `N ≤ 5`, samples to `N = 10`. | No gap found. **This is the part with the least history**: the statement is two weeks old, and this proof uses the full even degree box. The final AI referee checked Appendix A.2 at ecf2153. |
 | Lemma 4.2 (dimension) | Referee 1 (the count of the monomials; own program, `m, n ≤ 7`); referee 2 (another argument; own program); `check_dimension.py` (`m, n ≤ 30` exact; `m, n ≤ 7` by linear algebra). | Equal in all cases. |
 | Lemma 7.1 (upper bound) | The published theorem of Gethner et al. (2017). Formula identities: by hand (both referees, the writer) and `check_formulas.py` (`m, n ≤ 60`). Explicit drawings with exact crossing counts: referee 2 (81 graphs), `check_upper_bound.py` (`l ≤ 2`, `m, n ≤ 12`: 288 drawings). | Equal in all cases. Harborth's paper of 1971 was not read. |
 | Corollary 1.4 (`K_{1,1,m,n}`) | Referee 1 and the writer: the algebra from the three stated lower bounds of arXiv:2201.09465. `check_formulas.py`. | The algebra is correct with the corrected intermediate value. **The proofs of the three lower bounds in arXiv:2201.09465 were not checked by anybody here.** |
 | Exact small values | Referee 2: `iocr` by SAT for some small graphs (for example `iocr(K_{2,3,4}) = 12`); the proof agent: `iocr(K_{2,3,3}) = 7`. | Agree with the theorems. No case with `m, n ≥ 5` could be decided. These computations are not in this repository. |
-| Markdown and LaTeX versions of the paper | `tools/compare_md_tex.py` | The mathematics and the words are the same in both files. The 15 pages of the PDF were looked at as images. |
+| Markdown and LaTeX versions of the paper | `tools/compare_md_tex.py` | The mathematics and the words are the same in both files. The PDF has 16 pages. The pages of the version at `ecf2153` (15 pages) were looked at as images; the pages of the corrected version were not looked at again. |
 | Novelty | Searches by four AI agents on 2026-11-30 (see below). | No earlier proof found. |
 | Human review | — | none |
 
@@ -54,6 +54,14 @@ is a labelling and no drawing is contracted (Section 3); the incidence lemma wit
 over the larger field (Section 2.1); the case `d_y = 0` of the descent; "at most" in the theorem of Gethner et
 al. and points with three edges (proof of Lemma 7.1); self-crossings (Section 2.1); the use of the detector
 for even `N` (Section 1.4, Remark 8.3); the remark that `cr` needs transitive tournaments only (Remark 8.4).
+
+**Final referee (GPT-6.2 Astra, on the complete text at commit `ecf2153`).** Verdict: "publish after these
+exact text changes"; no change alters a theorem or a value. All 18 text replacements are applied (10 in the
+paper, 2 in the README, 6 in this file): the exact description of how arXiv:2611.21516 uses the detector; the
+drawing convention and the repair of self-crossings; the deleted grid cells; the order in which mixed pairs
+vanish; the upper bound as "at most"; the scope of the `l = 3` computation; the exception `m = n = 1`; the
+description of the localization tests; the review status. The referee also ran the six programs and found
+the outputs equal to the recorded files.
 
 ## Novelty search
 
@@ -88,15 +96,13 @@ papers in ten weeks). **A parallel proof by other people is possible.**
    formalization.
 2. **The local detector (Lemma 2.2).** A new statement of a preprint of 16 November 2026, with a proof by
    derivations in characteristic 2. The whole lower bound stands on it. It is used for both parities of `N`;
-   its source applies it for odd `N` only. Appendix A.2 reproduces the proof; numerical tests cover all
+   the bipartite argument of its source uses odd node counts, and its complete-graph argument uses even node counts with smaller degrees for the detected polynomial. Appendix A.2 reproduces the proof; numerical tests cover all
    tournaments for `N ≤ 6` (referee 2) and samples to `N = 10`.
 3. **The base method is ten weeks old.** The proofs of the Harary–Hill and Zarankiewicz conjectures are
    preprints (23 September 2026) with three expositions by experts, none refereed. We found no error report.
    Our theorems use only the two statements named above, but an error in the common ideas would be an error
    here.
-4. **Appendix A in its present form has no referee pass.** The referees checked the statements against the
-   source; the text of the appendix was written after their reports. The pairing proof (A.1) is written at
-   the usual level of detail for general position arguments, not with all details.
+4. **Appendix A received a final AI referee pass at ecf2153.** The pairing uses general position for finitely many piecewise linear arcs. Human review remains open.
 5. **Novelty is checked by search only** (limits above). An earlier project of the same owner was a
    rediscovery that a first search did not find.
 6. **The upper bound is cited.** Lemma 7.1 uses the published theorem of Gethner et al. (the arXiv version was
@@ -105,12 +111,8 @@ papers in ten weeks). **A parallel proof by other people is possible.**
    arXiv:2201.09465, and `check_formulas.py` confirms it for the formula as printed in the survey.
 7. **Corollary 1.4 is conditional** on an unrefereed preprint of 2022 whose drawing arguments nobody here
    checked, on Harborth's upper bound for four classes, and on Zarankiewicz's formula.
-8. **The paper text of version 1.0 has no referee pass as a whole.** The referees read the first write-up of
-   the proof agent. The paper was written again from the sources; every repair is applied, but a new sentence
-   can be wrong. The programs were written again also; their outputs agree with those of the proof agent and
-   of the referees where they overlap.
-9. **Remarks 8.1 and 8.2 are computations** with random field values. They show that the direct analogues of
-   our space are too small for `l = 3`. They do not show that the method cannot be adapted.
+8. **The final AI referee reviewed the complete text at ecf2153.** The report requests text corrections and records byte-for-byte agreement for all six programs at the documented settings.
+9. **Remarks 8.1 and 8.2 are computations** with random field values. They report dimensions for the tested graphs and field specializations. They do not show that the method cannot be adapted.
 
 ## What could not be verified
 

@@ -40,7 +40,7 @@ algebraic crossing number and their variants) has the same value.
 Theorems 1 to 3; an unrefereed preprint, not checked by us), Harborth's upper bound and Zarankiewicz's formula
 `cr(K_{p,q}) = Z(p,q)` hold, then `cr(K_{1,1,m,n}) = Z(m+2,n+2) − m·n + ⌊m/2⌋·⌊n/2⌋` for all `m, n ≥ 1`.
 
-The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (15 pages),
+The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (16 pages),
 [`paper/harborth_k2mn.md`](paper/harborth_k2mn.md) (reference text),
 [`paper/harborth_k2mn.tex`](paper/harborth_k2mn.tex) (made from the reference text by a program).
 
@@ -48,12 +48,12 @@ The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (15 pages),
 
 | Statement | Status |
 |---|---|
-| `cr(K_{2,m,n})` and `iocr(K_{2,m,n})` for all `m, n` (Theorem 1.2) | **We found no earlier proof** (search of 2026-11-30). Published before: `min(m,n) ≤ 4` (Ho 2008; Klešč–Schrötter 2011; Asano 1986; Ho 2013). The first value that we did not find in the literature is `cr(K_{2,5,5}) = 56`. |
+| `cr(K_{2,m,n})` and `iocr(K_{2,m,n})` for all `m, n` (Theorem 1.2) | **We found no earlier proof** (search of 2026-11-30). Published before for the ordinary crossing number: `min(m,n) ≤ 4` (Ho 2008; Klešč–Schrötter 2011; Asano 1986; Ho 2013). The first value that we did not find in the literature is `cr(K_{2,5,5}) = 56`. |
 | `iocr(K_{1,m,n})` (Theorem 1.1) | We found no earlier proof. |
 | `cr(K_{1,m,n})` (Theorem 1.1) | **Not new.** It follows from Zarankiewicz's formula by the inequalities of Ho (2008) and Yang–Wang (2021). Zarankiewicz's formula is the result of the OpenAI preprint of 23 September 2026 and of arXiv:2611.21516, Theorem 2. Our proof is direct and does not use these results. |
 | `cr(K_{1,1,m,n})` (Corollary 1.4) | Conditional. The reduction is that of arXiv:2201.09465; we supply the hypothesis on `K_{2,m,n}` and correct one intermediate value of that preprint (a factor of two, found by the first referee). The same value is stated by Shanthini and Babujee (2016) in a journal that the survey of Clancy, Haythorpe and Newcombe marks as not reliably refereed. |
 | The method | **Not ours.** The polynomial method over a field of characteristic 2 is that of the OpenAI preprints on the Harary–Hill and Zarankiewicz conjectures, in the form of Schaefer and Štefankovič (arXiv:2611.21516), who ask in their list of open questions whether the approach can be adapted to Harborth's conjecture. New here: a labelling of the edges of `K_{l,m,n}` by the cells of an `(m+l) × (n+l)` grid, and a space of polynomials that vanish on prescribed planes, with exactly Harborth's number as its dimension for `l ≤ 2`. |
-| `K_{3,m,n}` and larger | **Open.** The method does not reach it (paper, Section 8): for `K_{3,4,4}` the direct analogues of our space have dimension at most 30, and Harborth's number is 40. |
+| `K_{3,m,n}` and larger | **Open.** The method does not reach it (paper, Section 8): for `K_{3,4,4}` the largest dimension in the reported finite-field computation is 30, and Harborth's number is 40. |
 
 We never say that Harborth's conjecture is solved without the qualifier "for `K_{2,m,n}`". The conjecture for
 general complete multipartite graphs is open.
