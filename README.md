@@ -56,7 +56,7 @@ algebraic crossing number and their variants) has the same value.
 Theorems 1 to 3; an unrefereed preprint, not checked by us), Harborth's upper bound and Zarankiewicz's formula
 `cr(K_{p,q}) = Z(p,q)` hold, then `cr(K_{1,1,m,n}) = Z(m+2,n+2) − m·n + ⌊m/2⌋·⌊n/2⌋` for all `m, n ≥ 1`.
 
-The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (24 pages),
+The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (27 pages),
 [`paper/harborth_k2mn.md`](paper/harborth_k2mn.md) (reference text),
 [`paper/harborth_k2mn.tex`](paper/harborth_k2mn.tex) (made from the reference text by a program).
 
