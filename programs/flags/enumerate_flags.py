@@ -1,5 +1,12 @@
 """All labelled rotations, all C4 totals, independent cycle-equation solver."""
 
+from pathlib import Path
+import sys
+
+# Isolated mode omits the script directory. Load the sibling verifier from this checkout.
+if sys.flags.isolated:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from certificates import atlas, comb, perms, product, cycle, cache
 from operator import xor
 from functools import reduce
