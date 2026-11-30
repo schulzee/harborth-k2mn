@@ -1,6 +1,6 @@
 # Check programs
 
-Pure Python (3.9 or later; the recorded outputs were made with Python 3.12.12). No dependencies: the
+The original six checks use pure Python (3.9 or later; the recorded outputs were made with Python 3.12.12). No dependencies: the
 arithmetic of the field GF(2^16), the linear algebra and the geometry with exact rational numbers are in
 `common.py`.
 
@@ -19,7 +19,7 @@ checks passed. The numbering of lemmas is that of `paper/harborth_k2mn.pdf`.
 | `check_dimension.py` | Lemma 4.2. (a) The count of the monomials (the proof as a program), `m, n ≤ 30`. (b) The null space of the conditions as stated, over GF(2^16), `m, n ≤ 7`. | `outputs/check_dimension.txt` | 3 s |
 | `check_detector.py` | Lemma 2.2 / Theorem A.1: the matrix of the bilinear form is nonsingular for all tournaments with `N = 3, 4, 5` and for the transitive and seven random tournaments with `N = 6, …, 10`. Remark A.7: an example with entries outside `F_2` for which the matrix is singular. | `outputs/check_detector.txt` | 1 s |
 | `check_identities.py [quick\|long]` | For each graph and each of seven drawings (the optimal drawing; two random straight-line drawings; four drawings after 3, 10, 40, 200 random moves of an edge over a vertex, so that adjacent edges cross and pairs cross several times): the cycle identity of Lemma 2.1; `dim S` (Lemma 4.2); the rank of the evaluation of `S` on `T_D` is `dim S` (Lemma 5.1); the orthogonality of Lemma 6.1; and, for the first two drawings, the identity of Lemma 3.2 for the localization polynomial at each vertex of `B`, with the vanishing of every term that the proof of Lemma 5.1 says is zero. Default: 21 tripartite graphs and 4 bipartite graphs (the case `l = 0` of Remark 8.3). `long`: 6 more graphs, up to `K_{2,6,6}` and `K_{2,5,7}`. | `outputs/check_identities.txt` (`long`) | 10 s; `long` 2 min |
-| `explore_l3.py` | Remarks 8.1 and 8.2: the dimensions of the analogous spaces for `l = 3`, and of the symmetric variant for `l = 2`. A computation, not a proof. | `outputs/explore_l3.txt` | 1 s |
+| `explore_l3.py` | Section 8: sample dimensions of the analogous spaces for `l = 3`, and of the symmetric variant for `l = 2`. A computation, not a proof. | `outputs/explore_l3.txt` | 1 s |
 
 How to read `outputs/check_identities.txt`: each line is one graph; the pairs are (number of pairs of
 independent edges that cross an odd number of times in the drawing, rank of the evaluation of `S` on these
@@ -29,3 +29,47 @@ value of the theorem, so the bound is attained. In the other drawings the rank s
 The drawings with moves of edges over vertices are given by their crossing parities only (the matrix `R` of
 Lemma 2.1). Such a move changes the parity of the crossings of the edge with every edge at the vertex; each
 matrix that is obtained in this way is the matrix of a drawing.
+
+## Part of size three (version 1.2)
+
+Run these commands from `programs/part3` with Python, a C compiler, and the
+`cadical` and `kissat` executables on PATH. The recorded package versions
+were NumPy 2.5.5, SciPy 1.18.1, galois 0.4.11 and python-sat 1.9.dev25.
+
+```sh
+export NUMBA_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 verify_thmA.py 2 5
+python3 scheme3.py 3 5
+PLAIN_SECONDS=110 SAT_SECONDS=45 ./reproduce.sh
+python3 iocr_exact.py 3,3,3 14 --sym --sub --solver kissat --time 110
+cc -O2 anneal.c -lm -o anneal
+for graph in 3,3,4 3,3,5 3,4,4 3,4,5 3,5,5; do
+    python3 gen_coset.py "$graph" model.txt
+    ./anneal model.txt 200 400000 1 3 0.05 > best.txt
+done
+```
+
+- `verify_thmA.py` tests the two formula identities up to 59 in each part,
+  the dimension and slice divisors for 16 ordered sizes, and rank and
+  isotropy for five drawings per size. `scheme3.py` also compares the four
+  degree orientations and the possible assignments of slice constraints.
+- `reproduce.sh` runs the referee's GF(256) check on 32 drawings, the rational
+  counting certificates, the plain SAT encoder, an audit of its switch space
+  and CNF, a separate necessary-condition encoding, and their combination.
+  It regenerates the DIMACS inputs in this directory. The audit compares the
+  plain CNF's SHA-256 digest with the writer's original. The default time
+  limits are 240 seconds for CaDiCaL and 150 and 500 seconds for the two
+  Kissat checks. The commands above use the version 1.2 rerun limits.
+- For the writer's constrained (3,3,3) instance, the supplied deletion
+  value seven comes independently from Theorem 1.2. The plain instance
+  uses no deletion values. The earlier (3,3,4) constrained instances in
+  the recorded logs also used the values 12 for (2,3,4) and 15 for (3,3,3).
+- The annealer prints the histogram to standard error and a best vector to
+  standard output. The 200 restarts per graph are evidence only.
+
+[Recorded output](outputs/part3/) distinguishes the writer's solver records
+(`sat_333_*` and `sat_334_*`) and the referee's original UNKNOWN records
+(`sat_plain.txt`, `sat_local.txt`, `combined.txt`) from the version 1.2 runs.
+`reproduction.txt` records the referee script rerun. `counting.txt` includes
+the separate ordinary crossing intervals obtained from the published base
+case. `kissat.txt` records the bounded rerun of the writer's constrained instance.

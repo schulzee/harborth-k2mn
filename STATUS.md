@@ -1,4 +1,4 @@
-# Status and open risks (version 1.0)
+# Status and open risks (version 1.2)
 
 Date: 2026-11-30. This file lists what is established and what can still be wrong.
 
@@ -6,15 +6,17 @@ Date: 2026-11-30. This file lists what is established and what can still be wron
 
 | Question | Answer |
 |---|---|
-| What is claimed? | `iocr(K_{2,m,n}) = cr(K_{2,m,n}) = Z(m+2,n+2) − mn` for all `m, n ≥ 1` (Harborth's conjecture **for `K_{2,m,n}`**), and `iocr(K_{1,m,n}) = cr(K_{1,m,n}) = Z(m+1,n+1) − ⌊m/2⌋⌊n/2⌋`. A conditional corollary for `K_{1,1,m,n}`. |
+| What is claimed? | `iocr(K_{2,m,n}) = cr(K_{2,m,n}) = Z(m+2,n+2) − mn` for all `m, n ≥ 1` (Harborth's conjecture **for `K_{2,m,n}`**), and `iocr(K_{1,m,n}) = cr(K_{1,m,n}) = Z(m+1,n+1) − ⌊m/2⌋⌊n/2⌋`. Theorem A gives an additive lower bound for `K_{3,m,n}`. A conditional corollary for `K_{1,1,m,n}`. |
 | What is not claimed? | Harborth's conjecture for `K_{3,m,n}` or for general complete multipartite graphs. Novelty as a fact. The value of `cr(K_{1,m,n})` as a new result. |
 | Did a human mathematician check the proof? | **No.** |
-| Who checked it? | Three AI referee passes: the first write-up by GPT-6.2 Astra (OpenAI, a different model family); an independent rewrite of the proof by a Claude agent that did not read the first report; the final text (commit `ecf2153`) by GPT-6.2 Astra, whose 18 text corrections are applied. The agent that wrote the paper derived each formula again. No human review. |
+| Who checked the part of size two? | Three AI referee passes: the first write-up by GPT-6.2 Astra (OpenAI, a different model family); an independent rewrite of the proof by a Claude agent that did not read the first report; the final text (commit `ecf2153`) by GPT-6.2 Astra, whose 18 text corrections are applied. The agent that wrote the paper derived each formula again. No human review. |
 | Is the proof machine-checked? | No. There is no formalization. |
 | Does the proof depend on unrefereed work? | Yes: on two statements of arXiv:2611.21516v1 (16 November 2026): Lemma 3.1 with Corollary 3.1 (pairing), and Theorem 3 with Corollary 4.1 (local detector). Proofs of both are reproduced in Appendix A of the paper. |
 | Does it depend on the OpenAI preprints or on Zarankiewicz's conjecture? | Theorems 1.1 and 1.2: no. Corollary 1.4: yes. |
 | Is the result known to be new? | No. Searches on 2026-11-30 found no earlier proof of Theorem 1.2 and of the `iocr` statement of Theorem 1.1. A search cannot exclude unpublished work. |
 | Was anything published or was anybody contacted? | No. This repository was prepared locally. No expert was asked. |
+
+Theorem A had one writer and one AI referee from another model family. The referee derived the proof again and checked the boundary cases, dimension and rank. No second independent rewrite or human review took place. The writer reported UNSAT on two encodings for (3,3,3); the referee and the version 1.2 reruns returned UNKNOWN. No UNSAT proof trace was checked. The ordinary crossing intervals in Section 8 use the published ordinary base case.
 
 ## Verification table
 
@@ -26,8 +28,8 @@ Date: 2026-11-30. This file lists what is established and what can still be wron
 | Lemma 4.2 (dimension) | Referee 1 (the count of the monomials; own program, `m, n ≤ 7`); referee 2 (another argument; own program); `check_dimension.py` (`m, n ≤ 30` exact; `m, n ≤ 7` by linear algebra). | Equal in all cases. |
 | Lemma 7.1 (upper bound) | The published theorem of Gethner et al. (2017). Formula identities: by hand (both referees, the writer) and `check_formulas.py` (`m, n ≤ 60`). Explicit drawings with exact crossing counts: referee 2 (81 graphs), `check_upper_bound.py` (`l ≤ 2`, `m, n ≤ 12`: 288 drawings). | Equal in all cases. Harborth's paper of 1971 was not read. |
 | Corollary 1.4 (`K_{1,1,m,n}`) | Referee 1 and the writer: the algebra from the three stated lower bounds of arXiv:2201.09465. `check_formulas.py`. | The algebra is correct with the corrected intermediate value. **The proofs of the three lower bounds in arXiv:2201.09465 were not checked by anybody here.** |
-| Exact small values | Referee 2: `iocr` by SAT for some small graphs (for example `iocr(K_{2,3,4}) = 12`); the proof agent: `iocr(K_{2,3,3}) = 7`. | Agree with the theorems. No case with `m, n ≥ 5` could be decided. These computations are not in this repository. |
-| Markdown and LaTeX versions of the paper | `tools/compare_md_tex.py` | The mathematics and the words are the same in both files. The PDF has 16 pages. The pages of the version at `ecf2153` (15 pages) were looked at as images; the pages of the corrected version were not looked at again. |
+| Exact small values | Referee 2: explicit drawings and SAT lower bounds, or a zero-crossing drawing for planar cases. | All 25 entries match. See the table below. |
+| Markdown, LaTeX and PDF | `tools/compare_md_tex.py` and visual inspection of all 19 rendered pages of version 1.2. | The mathematics and words agree. |
 | Novelty | Searches by four AI agents on 2026-11-30 (see below). | No earlier proof found. |
 | Human review | — | none |
 
@@ -48,12 +50,23 @@ Date: 2026-11-30. This file lists what is established and what can still be wron
 4. *The ordinary crossing number of `K_{1,m,n}` follows from earlier theorems and Zarankiewicz; "known only
    for `m ≤ 4`" was too broad.* Applied: Sections 1.1, 1.3 and 7.4; README table.
 
-**Referee 2 (Claude).** Verdict: no error. Its report was complete except for a table of exact small values
-that its solver runs had not filled when this repository was made. Presentation points, all applied: the model
+**Referee 2 (Claude).** Verdict: no error. Its final report and solver records contain 17 tripartite values and eight bipartite controls. Presentation points, all applied: the model
 is a labelling and no drawing is contracted (Section 3); the incidence lemma with proof (Lemma 3.1); cycles
 over the larger field (Section 2.1); the case `d_y = 0` of the descent; "at most" in the theorem of Gethner et
 al. and points with three edges (proof of Lemma 7.1); self-crossings (Section 2.1); the use of the detector
 for even `N` (Section 1.4, Remark 8.3); the remark that `cr` needs transitive tournaments only (Remark 8.4).
+
+**COMPUTED. Referee 2's exact independent odd crossing numbers.** Each row lists values in ascending order of the last part size. For positive values the referee combined a drawing at the stated value with UNSAT one below it. The larger annealing runs supply no exact lower bound.
+
+| Parts | Last part sizes | Exact values |
+|---|---|---|
+| 1,2,n | 3–7 | 1, 2, 4, 6, 9 |
+| 1,3,n | 3–6 | 3, 6, 10, 15 |
+| 1,4,n | 4 | 12 |
+| 2,2,n | 2–6 | 0, 2, 4, 8, 12 |
+| 2,3,n | 3–4 | 7, 12 |
+| 3,n (control) | 3–7 | 1, 2, 4, 6, 9 |
+| 4,n (control) | 4–6 | 4, 8, 12 |
 
 **Final referee (GPT-6.2 Astra, on the complete text at commit `ecf2153`).** Verdict: "publish after these
 exact text changes"; no change alters a theorem or a value. All 18 text replacements are applied (10 in the
@@ -81,12 +94,14 @@ Earlier searches of the same day: by the proof agent (arXiv, `openai/math`, GitH
 the end of its session) and by referee 1 (arXiv API for September to November 2026, indexed web search,
 MathOverflow, hexagonmath.org, GitHub, `openai/math`, an index of AI results). Both found no competing result.
 
-**Limits.** Google Scholar, MathSciNet and zbMATH were not available. arXiv full text cannot be searched.
+**Limits of the part-two search.** Google Scholar, MathSciNet and zbMATH were not available for that search. arXiv full text cannot be searched.
 hexagonmath.org was searched by referee 1 only. Conference talks, Zulip and private communication cannot be
 searched. Harborth's paper and the papers of Ho, Huang–Zhao, Klešč–Schrötter, Yang–Wang and Shanthini–Babujee
 were not read; their statements are taken from arXiv:2201.09465, arXiv:1410.0720 and the survey
 arXiv:1901.05155. The question is stated as open in arXiv:2611.21516 two weeks ago, in an active area (four
 papers in ten weeks). **A parallel proof by other people is possible.**
+
+**Part of size three.** On 2026-11-30 the referee searched indexed arXiv for “crossing number K3,m,n independent odd tripartite” and indexed GitHub and MathOverflow for “Harborth tripartite crossing number K3mn”. The referee found no matching all-parameter additive bound. This search does not establish priority.
 
 ## Open risks
 
@@ -112,11 +127,12 @@ papers in ten weeks). **A parallel proof by other people is possible.**
 7. **Corollary 1.4 is conditional** on an unrefereed preprint of 2022 whose drawing arguments nobody here
    checked, on Harborth's upper bound for four classes, and on Zarankiewicz's formula.
 8. **The final AI referee reviewed the complete text at ecf2153.** The report requests text corrections and records byte-for-byte agreement for all six programs at the documented settings.
-9. **Remarks 8.1 and 8.2 are computations** with random field values. They report dimensions for the tested graphs and field specializations. They do not show that the method cannot be adapted.
+9. **The earlier slice-orientation experiments are computations** with random field values. They report dimensions for the tested graphs and field specializations. They do not show that the method cannot be adapted.
 
 ## What could not be verified
 
-* The proofs of Theorems 1 to 3 of arXiv:2201.09465 (used in Corollary 1.4 only).
+* The proofs of Theorems 1 to 3 of arXiv:2201.09465, used for the four-partite formula in Corollary 1.4 and Section 10.
+* The original text of Ho (2004). Section 10 states the finite tripartite hypotheses as reported in Zbl 1060.05026.
 * Harborth's paper (1971) and the other papers that the reference list marks "not read".
 * The OpenAI preprints and their Lean files (not used in the proofs of Theorems 1.1 and 1.2).
 * Whether the transitive case of the detector, with the degree bounds for even `N`, is in the earlier

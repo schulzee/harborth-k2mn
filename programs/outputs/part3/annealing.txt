@@ -1,0 +1,10 @@
+(3, 3, 4) pairs 342 moves 264 weight r0 25 H 25
+weight r0=25 best=25 histogram of best per restart: 25:200
+(3, 3, 5) pairs 498 moves 351 weight r0 39 H 39
+weight r0=39 best=39 histogram of best per restart: 39:200
+(3, 4, 4) pairs 528 moves 360 weight r0 40 H 40
+weight r0=40 best=40 histogram of best per restart: 40:200
+(3, 4, 5) pairs 756 moves 470 weight r0 62 H 62
+weight r0=62 best=62 histogram of best per restart: 62:200
+(3, 5, 5) pairs 1070 moves 605 weight r0 92 H 92
+weight r0=92 best=92 histogram of best per restart: 92:200

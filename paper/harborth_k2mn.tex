@@ -17,10 +17,10 @@
 \begin{document}
 
 \title[The crossing number of $K_{2,m,n}$]{The crossing number of $K_{2,m,n}$: Harborth's conjecture for complete tripartite graphs with a part of size two}
-\author[AI-generated]{AI-generated (Claude, Anthropic); not checked by a human mathematician; see Section 1.4}
+\author[AI-generated]{AI-generated (Claude, Anthropic); not checked by a human mathematician; version 1.2; see Section 1.4}
 \date{2026-11-30}
 \begin{abstract}
-Let $z(k)=\lfloor k/2\rfloor\lfloor (k-1)/2\rfloor$ and $Z(M,N)=z(M)z(N)$. We prove that the crossing number of the complete tripartite graph $K_{2,m,n}$ is $Z(m+2,n+2)-mn$ for all $m,n\ge 1$. This is the value that Harborth conjectured in 1971. The same value holds for the independent odd crossing number, and thus for all crossing number variants between the two. We also prove that the independent odd crossing number of $K_{1,m,n}$ is $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. The proof adapts the polynomial method of the 2026 proofs of the Harary--Hill and Zarankiewicz conjectures, in the form given by Schaefer and \v{S}tefankovi\v{c} (arXiv:2611.21516). The new step is a labelling of the edges of $K_{l,m,n}$ by the cells of an $(m+l)\times(n+l)$ grid, together with a space of polynomials that vanish on prescribed planes. The method does not reach $K_{3,m,n}$. \textbf{Status.} The proof was found and written by AI agents and checked by AI referees only. It depends on two statements of the unrefereed preprint arXiv:2611.21516; complete proofs of both statements are reproduced in the appendix. We found no earlier proof of the main theorem (search of 2026-11-30).
+Let $z(k)=\lfloor k/2\rfloor\lfloor (k-1)/2\rfloor$ and $Z(M,N)=z(M)z(N)$. We prove that the crossing number of the complete tripartite graph $K_{2,m,n}$ is $Z(m+2,n+2)-mn$ for all $m,n\ge 1$. This is the value that Harborth conjectured in 1971. The same value holds for the independent odd crossing number, and thus for all crossing number variants between the two. We also prove that the independent odd crossing number of $K_{1,m,n}$ is $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$. The proof adapts the polynomial method of the 2026 proofs of the Harary--Hill and Zarankiewicz conjectures, in the form given by Schaefer and \v{S}tefankovi\v{c} (arXiv:2611.21516). The new step is a labelling of the edges of $K_{l,m,n}$ by the cells of an $(m+l)\times(n+l)$ grid, together with a space of polynomials that vanish on prescribed planes. For $K_{3,m,n}$ we obtain a lower bound within an additive error asymptotic to $mn/2$ of Harborth's bound as both outer parts grow. \textbf{Status.} The proof was found and written by AI agents and checked by AI referees only. It depends on two statements of the unrefereed preprint arXiv:2611.21516; complete proofs of both statements are reproduced in the appendix. We found no earlier proof of the main theorem (search of 2026-11-30).
 
 \end{abstract}
 \maketitle
@@ -93,6 +93,8 @@ A search cannot exclude unpublished or unindexed work. We make no claim of prior
 \subsection{Origin and status of this text}
 
 \textbf{This paper is AI-generated.} The proof was found and written by AI agents (Claude, Anthropic). It was refereed by an AI agent of a different model family (GPT-6.2 Astra, OpenAI), which derived the argument again and reported three repairs. The repairs are applied in this text (the exact hypothesis of Lemma 2.2; the domain of the evaluation map in Section 6; the computation in Section 7.3). A second AI referee (Claude), which did not read the first report, wrote the proof again and found no error; its points on the presentation are applied (Lemma 3.1, the remark after the table in Section 3, Remarks 8.3 and 8.4). \textbf{No human mathematician has checked the proof.}
+
+The part of size two received three AI referee passes, including a final check of the revised text. Section 8 (Theorem A) had one AI writer and one AI referee from another model family. It has no second independent rewrite or human review.
 
 \textbf{Dependence on unrefereed work of 2026.} The proofs of Theorems 1.1 and 1.2 use two statements of the preprint [SS] (arXiv:2611.21516, version 1 of 16 November 2026), which is not refereed:
 
@@ -462,15 +464,112 @@ We checked the algebra above, and not the proofs of the three bounds in [YLCY]; 
 
 For the record we write the computation that Section 1.3 refers to. Ho [Ho08] proved $\operatorname{cr}(K_{1,m,n})\ge\operatorname{cr}(K_{m+1,n+1})-\lfloor\tfrac nm\lfloor\tfrac m2\rfloor\lfloor\tfrac{m+1}2\rfloor\rfloor$ for all $m,n$, and $\operatorname{cr}(K_{1,m,n})\ge\tfrac12\bigl(\operatorname{cr}(K_{m+1,n+2})+\operatorname{cr}(K_{m+1,n})-\tfrac m2(\tfrac m2+n-1)\bigr)$ for even $m$. Yang and Wang [YW] proved $\operatorname{cr}(K_{1,m,n})\ge\tfrac12\bigl(\operatorname{cr}(K_{m+2,n})+\operatorname{cr}(K_{m,n+2})-\lfloor\tfrac m2\rfloor^2-\lfloor\tfrac n2\rfloor^2\bigr)$ for odd $m,n$. (We quote the three inequalities from [YLCY, Section 1].) With $\operatorname{cr}(K_{p,q})=Z(p,q)$, the first inequality gives $r^2s^2-rs$ for $m=2r$, $n=2s$; the second gives $r^2s(s+1)-rs$ for $m=2r$, $n=2s+1$; the third gives $rs(rs+r+s)$ for $m=2r+1$, $n=2s+1$. These are the values of Theorem 1.1.
 
-\section{Where the method stops}
+\section{A lower bound for $K_{3,m,n}$}
 
-\textbf{Remark 8.1 (the case $l=3$).} The scheme of Sections 3 to 6 has a direct analogue for every $l$. Split $A=A_1\sqcup A_2$. For $a\in A_1$ require $P(x,t_a,s_a,v)=0$ and $P(x,u,s_a,t_b)=0$ for all $b\in A$, $b\ne a$. For $a\in A_2$ require $P(s_a,u,y,t_a)=0$ and $P(s_a,t_b,y,v)=0$ for all $b\in A$, $b\ne a$. In the localization put $A_1$ into $J_1$ and $A_2$ into $J_2$. For $l=1$ and $l=2$ these are the spaces of Definition 4.1. Two things fail for $l\ge 3$.
+Write $H(l,m,n)=A(l,m,n)$ for the tripartite drawing bound of Section 1.1.
 
-First, the descent of Lemma 5.1 needs $m+l-3\le m-1$, that is $l\le 2$.
+\textbf{Theorem A (PROVED).} For $m,n\ge2$ put $d(m,n)=\lfloor mn/2\rfloor+n-2+[n\text{ odd}]\lceil m/2\rceil$ and $\delta(m,n)=\min\{d(m,n),d(n,m)\}$. Then
 
-Second, the dimension is too small. This is a computation, not a theorem (program \texttt{explore\_l3.py}, field $\mathbb F_{2^{16}}$, random values of the variables). For $K_{3,4,4}$, Harborth's number is $A(3,4,4)=40$ and $Z(7,7)=81$; the space has the dimension $18$, $30$, $30$, $18$ for $\lvert A_1\rvert=0,1,2,3$. The largest computed dimension is $30$, below the target $40$. Injectivity for these spaces has not been established. For $K_{3,3,3}$ the numbers are $A=15$ and dimensions $0$, $7$, $4$, $0$. A possible reason: Harborth's drawing of $K_{l,m,n}$ has $z(l)\lfloor mn/2\rfloor$ crossings between an edge from $A$ to $B$ and an edge from $A$ to $C$ with different end vertices in $A$. For $mn\ge 2$ this term is $0$ exactly for $l\le 2$. Our conditions kill all pairs that involve a phantom cell, and for $l\ge 3$ this is too much. We do not claim that no space of polynomials works for $l=3$. The case $K_{3,m,n}$ is open.
+\[
+H(3,m,n)-\delta(m,n)\le\operatorname{iocr}(K_{3,m,n})
+\le\operatorname{cr}(K_{3,m,n})\le H(3,m,n).
+\]
+The additive gap between these bounds is asymptotic to $mn/2$ as $\min(m,n)\to\infty$. Harborth's conjecture for $K_{3,m,n}$ remains open.
 
-\textbf{Remark 8.2 (the asymmetry for $l=2$).} If both vertices of $A$ are treated in the same way ($A_1=\emptyset$ in Remark 8.1), the space is smaller: the program finds the dimension $4$ for $K_{2,3,3}$ and $51$ for $K_{2,5,5}$, where the values of Theorem 1.2 are $7$ and $56$.
+\begin{proof}
+Use the grid of Section 3 with $A=\{1,2,3\}$, $M=m+3$ rows and $N=n+3$ columns. All labels are algebraically independent over $\mathbb F_2$. Write $s_a,t_a$ for the row and column labels of $a\in A$. Every cell outside $A\times A$ represents one edge. Give it the product of its full row and column Lagrange weights, $\mathrm{wt}(e)=\beta_{\rho(e)}\gamma_{\kappa(e)}$. The six off-diagonal cells of the deleted corner are the phantoms.
+
+\emph{Cycle identity.} Let $h(x,u,y,v)$ have separate row degrees at most $M-2$ and column degrees at most $N-2$. Suppose it vanishes identically with either slot at any phantom. Then
+
+\[
+\sum_{e,f}\mathrm{wt}(e)\mathrm{wt}(f)h(e,f)R_D(e,f)=0.
+\]
+Indeed, fix one slot. At a vertex of $B$ or $C$ the weighted sum over the incident edges vanishes by Lemma 2.3 on the opposite set of nodes. At $a\in A$ complete its row and column separately to full sums. The added phantom terms vanish, and the two loop-cell terms have the same weight and cancel in characteristic two. Thus the tensor is a cycle in each slot. In an edge-chain basis extending a cycle basis its only nonzero block is the cycle-by-cycle block; Lemma 2.1 kills this block.
+
+\emph{Space and dimension.} Use the box of separate degree bounds $(X,U,Y,V)$ in $(x,u,y,v)$, where $X=\lceil m/2\rceil$, $Y=\lfloor m/2\rfloor$, $U=\lceil n/2\rceil$, $V=\lfloor n/2\rfloor$. Its dimension is $(X+1)(Y+1)(U+1)(V+1)=Z(M,N)$. Define $S$ by the following slice divisors:
+
+\[
+\begin{aligned}
+D_1&=(u+t_1)(v+t_2)(v+t_3) &&\text{at }y=s_1,\\
+D_a&=(v+t_a)\prod_{b\in A,\ b\ne a}(u+t_b) &&\text{at }x=s_a,\quad a=2,3.
+\end{aligned}
+\]
+Let $I_a$ be the multiples of $D_a$ in the column box $W$ of bidegree $(U,V)$. Removing the factors gives dimensions $U(V-1)$ and $(U-1)V$ for $I_1$ and $I_a$ ($a=2,3$), respectively. These counts include $U=1$ or $V=1$. The codimensions are $c_1=2U+V+1$ and $c_2=c_3=U+2V+1$. Interpolate in $x$ at $X+1$ nodes including $s_2,s_3$, and in $y$ at $Y+1$ nodes including $s_1$. Before imposing the divisors the array entries are independent elements of $W$. One line takes values in $I_1$ and two perpendicular lines in $I_2,I_3$. At either intersection the least common multiple of the divisors has bidegree $(2,2)$, so $\dim(I_1\cap I_a)=(U-1)(V-1)$. Hence $\dim(I_1+I_a)=UV-1$. Counting both line constraints separately overcounts their codimension there by $\operatorname{codim}(I_1+I_a)=n+2$. The two intersections are distinct. Thus
+
+\[
+\dim S=Z(M,N)-(X+1)c_1-2(Y+1)c_2+2(n+2).
+\]
+\emph{Isotropy.} Let $T_D$ contain both orders of each independent pair that crosses oddly. Apply the cycle identity to $h=P(e,f)P'(f,e)(x+y)(u+v)$ for $P,P'\in S$, where each edge denotes its two variables. The row degree is at most $X+Y+1=M-2$, the column degree at most $U+V+1=N-2$. At a first-slot phantom the forward polynomial vanishes on rows 2 and 3, the reversed polynomial on row 1; interchanging them handles the second slot. Equal rows and equal columns disappear by the last two factors. The remaining adjacent pairs are mixed at a doubled vertex $a$. With its row first and column second, $x=s_a,v=t_a$ kills the forward factor for $a=2,3$ and the reversed factor for $a=1$. Exchanging slots gives the other order. We obtain
+
+\[
+\sum_{(e,f)\in T_D}g(e,f)P(e,f)P'(f,e)=0,\qquad
+g(e,f)=\mathrm{wt}(e)\mathrm{wt}(f)(U_e+U_f)(W_e+W_f).
+\]
+All these weights are nonzero since independent edges have different rows and columns.
+
+\emph{Localization at an ordinary row.} Suppose $P\in S$ vanishes on $T_D$. Fix $j\in B$. Partition the other rows into sets of sizes $Y+1,X+1$ with row 1 in the first set and rows 2 and 3 in the second. Their sizes sum to $M-1$ and $X+1\ge2$. Take the products $L(x),L'(y)$ of the corresponding linear root factors, each normalized to one at $U_j$. Use
+
+\[
+h=P(x,u,y,v)L(x)L'(y)(u+v)Q(u,v)
+\]
+for arbitrary $Q$ in the transposed box $(V,U)$. The degrees meet the cycle bounds. At row 1 the first root product kills first-slot phantoms and row-first mixed pairs; $D_1$ kills second-slot phantoms and column-first mixed pairs. At rows 2 and 3 the first-slot and row-first terms vanish by $D_a$, the others by $L'$. Equal columns vanish by $u+v$. On equal rows other than $j$ one root product vanishes. On independent pairs either $R_D$ or $P$ vanishes. The remaining sum, divided by $\beta_j^2$, is
+
+\[
+\sum_{c\ne d}R_D(jc,jd)\gamma_c\gamma_d(W_c+W_d)
+ F(W_c,W_d)Q(W_c,W_d)=0,\quad F(u,v)=P(U_j,u,U_j,v).
+\]
+Here $c,d$ range over all $N$ columns. The entries on distinct edges at $j$ form a binary tournament by Lemma 2.1. The degrees $(U,V)$ are the balanced box for $N$ nodes. Lemma 2.2 gives $F=0$.
+
+\emph{Localization at a doubled row.} Fix $a=2$ or $3$. At $n=2$ the divisor $D_a$ has $u$-degree two while $U=1$, so the entire $x=s_a$ slice is zero. Otherwise make the same partition off the target row $a$, with row 1 in the first set and the other of rows 2 and 3 in the second. Normalize at $s_a$ and use
+
+\[
+Q=(u+t_a)\prod_{b\in A,\ b\ne a}(v+t_b)\,Q_0,\qquad
+\deg_{u,v} Q_0\le(V-1,U-2).
+\]
+The eliminations off the target row are unchanged. At the target, $D_a$ kills first-slot phantoms and row-first mixed pairs. The $v$ factors of $Q$ kill second-slot phantoms; its $u$ factor kills column-first mixed pairs. Only pairs of edges from $a$ to $C$ remain. On this diagonal slice $F=P(s_a,u,s_a,v)=D_aF_0$ with bidegree of $F_0$ at most $(U-2,V-1)$. Now $FQ=F_0Q_0\prod_{b\in A}(u+t_b)(v+t_b)$. At each ordinary column $c$ the three factors cancel exactly the three extra denominators in $\gamma_c$, giving the Lagrange weight on $C$ alone. Thus the remaining sum is the detector on the $n$ nodes in $C$ for $F_0$ against every $Q_0$ of transposed bidegree. Its tournament is $R_D(ac,ad)$. For $n=2q\ge4$ the box is $(q-2,q-1)$; for $n=2q+1\ge3$ it is $(q-1,q-1)$. Lemma 2.2 applies also to the constant box at $n=3$. Hence $F_0=0$.
+
+\emph{Injectivity and rank.} The polynomial $P(x,u,x,v)$ has degree at most $m$ in $x$ and vanishes at the $m$ ordinary rows and at $s_2,s_3$. It is identically zero, so $x+y$ divides $P$. Its quotient stays in the box and retains each required divisor: on the three slices the specialized factor is $x+s_1$ or $s_a+y$, coprime to the column divisor. The quotient still vanishes on $T_D$, since its two row labels differ there. A nonzero kernel element of least $x$-degree would therefore give one of smaller degree. Evaluation is injective. Reversing ordered pairs permutes $T_D$, so the reversed image also has dimension $\dim S$. The isotropy identity makes these two images orthogonal for an invertible diagonal form. Hence $2\dim S\le |T_D|=2\operatorname{iocr}(D)$.
+
+\emph{Parity arithmetic.} Put $m=2p+e$, $n=2q+f$ for bits $e,f$. Substitute $X=p+e$, $Y=p$, $U=q+f$, $V=q$ in the dimension formula. In $H$, use $z(m)=p(p-1+e)$, $z(m+3)=(p+1)(p+1+e)$ and their column counterparts, with $\lfloor mn/2\rfloor=2pq+pf+qe$, $\lfloor3m/2\rfloor=3p+e$, $\lfloor3n/2\rfloor=3q+f$. Subtraction gives
+
+{\small
+\begin{longtable}{|l|l|l|}
+\hline
+$e$ & $f$ & $H(3,m,n)-\dim S$ \\
+\hline\endhead
+0 & 0 & $2pq+2q-2$ \\
+1 & 0 & $2pq+3q-2$ \\
+0 & 1 & $2pq+2p+2q-1$ \\
+1 & 1 & $2pq+2p+3q$ \\
+\hline
+\end{longtable}
+}
+
+These are the four values of $d(m,n)$. Interchanging $B,C$ gives the bound with $d(n,m)$. Minimize over drawings and use $\operatorname{iocr}\le\operatorname{cr}$ and [GHLPRY, Theorem 1.1] for the upper bound.
+\end{proof}
+
+\textbf{Remark 8.1 (the three stars; PROVED).} The star of a part consists of all edges from it to its complement. Substitution of $a=2p+e,b=2q+f$ into $z$ gives $z(a+b)-z(a)-z(b)=\lfloor ab/2\rfloor$. Expand each star by this identity: every pair product occurs twice and each mixed floor term once. Hence
+
+\[
+H(l,m,n)=Z(l,m+n)+Z(m,l+n)+Z(n,l+m)-Z(l,m)-Z(l,n)-Z(m,n).
+\]
+For $l=2$, in the translated coordinates of Lemma 4.2 each surviving monomial contains both row variables or both column variables. Write $r=(x+s')(y+s)$ and $c=(u+t)(v+t')$ before translation. Within the original box the space is the sum of the multiples of $r$ and the multiples of $c$, with intersection the multiples of $rc$. Dividing by $r$ lowers both row bounds by one, giving the box for $(m,n+2)$; dividing by $c$ gives the box for $(m+2,n)$, and dividing by $rc$ gives that for $(m,n)$. Negative bounds mean the zero space. Multiplication back gives explicit polynomial copies of the two star spaces and their common box. Their dimensions combine to $Z(m,n+2)+Z(n,m+2)-Z(m,n)=H(2,m,n)$. For $l=3$ the corresponding two outer star numbers less their overlap fall short of $H$ by $z(m+n)-z(m)-z(n)=\lfloor mn/2\rfloor$. This is the contribution missing from the middle star; the identity gives a dimension target only.
+
+\textbf{Small cases (COMPUTED and CITED).} The writer found $\operatorname{iocr}(K_{3,3,3})=15$ by SAT. Relative to one drawing, each parity vector belongs to the affine space generated by edge-vertex switches: during a generic deformation tangencies change a count by two, and a passage through a nonincident vertex adds one switch. The encoding bounds the weight of the 216 independent-pair coordinates by 14, uses a basis of 134 switch columns, and admits a lexicographic minimum under relabelling. CaDiCaL reported UNSAT with symmetry alone. Kissat reported UNSAT with the additional lower bound seven on each vertex deletion (Theorem 1.2). A drawing with 15 crossings supplies the other inequality. The referee checked the encoding but its reruns returned UNKNOWN; the computation has no independently checked UNSAT trace.
+
+For ordinary crossings the published value $\operatorname{cr}(K_{3,3,3})=15$ [Base] is sufficient. In a good optimal drawing each crossing survives exactly $v-4$ of the $v$ vertex deletions, since it uses four distinct vertices. By Theorem 1.2 the values for $K_{2,3,4}$ and $K_{2,4,4}$ are 12 and 20. The exact deletion certificates are
+
+\[
+\begin{aligned}
+\operatorname{cr}(K_{3,3,4})&\ge\lceil(6\cdot12+4\cdot15)/6\rceil=22,\\
+\operatorname{cr}(K_{3,4,4})&\ge\lceil(3\cdot20+8\cdot22)/7\rceil=34.
+\end{aligned}
+\]
+Thus the certified intervals are $[22,25]$ and $[34,40]$, using $H$ for the upper ends. For $(m,n)=(3,4),(3,5),(4,4),(4,5),(5,5)$ the writer's 200 annealing restarts per graph reached minimum weights $25,39,40,62,92$, respectively. These are search results only. The SAT attempt at weight 24 for $K_{3,3,4}$ returned UNKNOWN.
+
+\textbf{Parity of the total (PROVED).} Switch an edge past a nonincident vertex in $B$. For an $AB$ edge this toggles $l+n-1$ independent pairs; for an $AC$ edge it toggles $l+n-2$, since both endpoints have incident edges at that vertex. When all part sizes are at least two, either switch is available and one count is odd. Thus the total number of odd independent pairs has no invariant parity. Subgraph restrictions still apply: in a fixed $K_{3,3}$ an internal switch toggles two coordinates, an external switch none. In the convex drawing with the classes grouped, nine pairs cross, so the parity on that subgraph is always odd.
+
+\textbf{Remark 8.2 (the asymmetry for $l=2$).} If both vertices of $A$ are treated in the same way (both use the same slice orientation), the space is smaller: the program finds the dimension $4$ for $K_{2,3,3}$ and $51$ for $K_{2,5,5}$, where the values of Theorem 1.2 are $7$ and $56$.
 
 \textbf{Remark 8.3 (the case $l=0$).} For $l=0$ there are no conditions, $S=\mathcal P$, and Sections 3 to 6 are the proof of $\operatorname{iocr}(K_{M,N})\ge Z(M,N)$ of [SS, Section 9]. There the proof is written for odd $M,N$, and the other cases are reduced to it by a counting argument. With the unequal degree bounds of Section 4, and with Lemma 2.2 for both parities of $N$, no reduction is necessary.
 
@@ -478,7 +577,7 @@ Second, the dimension is too small. This is a computation, not a theorem (progra
 
 \section{Computer checks}
 
-The directory \texttt{programs/} of the repository has programs in Python without dependencies. Their recorded outputs are in \texttt{programs/outputs/}. They test the statements on examples; they are not a part of the proof.
+The directory \texttt{programs/} of the repository contains six original checks in Python without dependencies. Their recorded outputs are in \texttt{programs/outputs/}. They test the statements on examples; they are not a part of the proof.
 
 {\small
 \begin{longtable}{|l|>{\raggedright\arraybackslash}p{0.68\textwidth}|}
@@ -490,12 +589,35 @@ Program & What it checks \\
 \texttt{check\_dimension.py} & Lemma 4.2: by the count of the monomials for $m,n\le 30$, and by linear algebra over $\mathbb F_{2^{16}}$ with the conditions as stated, for $m,n\le 7$. \\\hline
 \texttt{check\_identities.py} & For 27 graphs up to $K_{2,6,6}$ and $K_{2,5,7}$, each with seven drawings (the optimal one, two random straight-line drawings, four with random moves of edges over vertices, so that adjacent edges cross): the cycle identity of Lemma 2.1; injectivity (Lemma 5.1): the rank of the evaluation of $S$ on $T_D$ is $\dim S$; orthogonality (Lemma 6.1); for the first two drawings of each graph with nonzero $S$, the localization identity and the vanishing terms tested by the program. \\\hline
 \texttt{check\_detector.py} & Lemma 2.2: the matrix of Theorem A.1 is nonsingular for all tournaments with $N\le 5$ and for samples with $N\le 10$; the example of Remark A.7. \\\hline
-\texttt{explore\_l3.py} & The numbers of Remarks 8.1 and 8.2. \\
+\texttt{explore\_l3.py} & Sample dimensions for different slice orientations, including Remark 8.2. \\
 \hline
 \end{longtable}
 }
 
 The program \texttt{check\_identities.py} also runs the case $l=0$ of Remark 8.3 for four complete bipartite graphs.
+
+For Theorem A the writer tested 80 drawings over a field of order $2^{16}$; the referee tested 32 over a field of order 256. Both checked the evaluation rank and the full orthogonality matrix. Scripts, dependencies and recorded results accompany the paper.
+
+\section{Consequences of the 2026 theorems via older conditional results}
+
+\textbf{CITED.} Each row concerns the ordinary crossing number and follows from cited results; the cited proofs were not checked by us. Use the 2026 Zarankiewicz formula in the first two rows and the Harary--Hill formula at $2k-1$ in the last two. The reduction in the second row is an unrefereed preprint.
+
+{\small
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.30\textwidth}|>{\raggedright\arraybackslash}p{0.39\textwidth}|}
+\hline
+Family & Ordinary crossing number & Reduction and hypotheses \\
+\hline\endhead
+$K_{1,m,n}$, $m,n\ge1$ & $Z(m+1,n+1)-\lfloor m/2\rfloor\lfloor n/2\rfloor$ & [Ho08] for an even part; [YW, Corollary 2] completes the odd/odd case. Section 7.4 gives the substitutions. \\\hline
+$K_{1,1,m,n}$, $m,n\ge1$ & $Z(m+2,n+2)-mn+\lfloor m/2\rfloor\lfloor n/2\rfloor$ & [YLCY, Corollary 1] if both are even. For at least one odd part, [YLCY, Corollary 3] also needs Theorem 1.2 here. See Section 7.3 for the corrected substitution. \\\hline
+$k$ parts of size two, $k\ge2$ & $6\binom{k}{4}$ & [Fel, Theorem 9], applied to a complete graph with a perfect matching removed; also [Bal, Corollary 7]. \\\hline
+One part of size two, $2k-2$ singleton parts, $k\ge2$ & $(k^2-1)(k-2)^2/4$ & [OWH, Theorem 3.2 and Lemma 2.3] for $K_{2k}-e$; also [Bal, Corollary 8]. \\
+\hline
+\end{longtable}
+}
+
+In the last row the cited lower bound multiplies the Hill value $(k-1)^2(k-2)^2/4$ at $2k-1$ by $(2k+2)/(2k-2)$, giving the stated upper bound.
+
+\textbf{Ho's reduction for $K_{3,3,n}$ (CITED).} According to the contemporary review of [Ho04] (Zbl 1060.05026), the reduction assumes both the bipartite formula for $K_{7,k}$ and the tripartite formula for $K_{3,3,k}$ for every $1\le k\le20$. It then gives $\operatorname{cr}(K_{3,3,n})=6z(n)+2n+2\lfloor n/2\rfloor+1=H(3,3,n)$ for all $n$. We did not read the original paper. The 2026 bipartite theorem supplies only the first hypothesis; it does not settle this family through that reduction.
 
 \appendix
 \section{The two imported statements, with proofs}
@@ -675,6 +797,10 @@ By Lemma A.6, $h_1=0$. So $h=h_0\in\mathcal U$, and $0=\mathcal A(h_0,Xh_0)=\Phi
 \item[{[YLCY]}] X. Yang, N. Lu, X. Chen, Y. Yang, The crossing number of the complete 4-partite graph $K_{1,1,m,n}$, arXiv:2201.09465 (2022). Preprint.
 \item[{[YW]}] X. Yang, Y. Wang, The conjecture on the crossing number of $K_{1,m,n}$ is true if Zarankiewicz's conjecture holds, Graphs Combin. 37 (2021), 1083--1088. Not read; the inequality is quoted from [YLCY].
 \item[{[Zar]}] K. Zarankiewicz, On a problem of P. Tur\'an concerning graphs, Fund. Math. 41 (1954), 137--145.
+\item[{[Base]}] Published ordinary crossing number of $K_{3,3,3}$, Bull. Malays. Math. Sci. Soc. (2025), \url{https://doi.org/10.1007/s40840-025-01868-8} (abstract).
+\item[{[Fel]}] S. Felsner, Theorem 9, \url{https://page.math.tu-berlin.de/~felsner/Paper/antipodal.pdf}.
+\item[{[Ho04]}] P. T. Ho, The crossing number of $K_{1,5,n}$, $K_{2,4,n}$ and $K_{3,3,n}$, Int. J. Pure Appl. Math. 17 (2004), 491--515. Cited from the review \url{https://zbmath.org/1060.05026}.
+\item[{[OWH]}] Ouyang, Wang and Huang, Theorem 3.2 and Lemma 2.3, \url{https://doi.org/10.1016/j.disc.2014.03.011}.
 \end{itemize}
 
 \end{document}

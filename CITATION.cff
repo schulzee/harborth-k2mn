@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below. It is not peer reviewed."
 title: "The crossing number of K_{2,m,n}: Harborth's conjecture for complete tripartite graphs with a part of size two"
-version: "1.0"
+version: "1.2"
 authors:
   - alias: schulzee
     name: "schulzee"
@@ -24,7 +24,7 @@ abstract: >-
   Schaefer and Stefankovic (arXiv:2611.21516). It was found and written by AI agents (Claude, Anthropic)
   and checked by AI referees only; no human mathematician has checked it. It depends on two statements of
   the unrefereed preprint arXiv:2611.21516, whose proofs are reproduced in the appendix. We found no
-  earlier proof (search of 2026-11-30); novelty is not stated as a fact. The case K_{3,m,n} is open.
+  earlier proof (search of 2026-11-30); novelty is not stated as a fact. For K_{3,m,n}, a new lower bound differs from Harborth’s upper bound by about mn/2 as both m and n grow. The conjecture remains open for this family.
 references:
   - type: article
     title: "Crossing numbers of complete graphs: the independent odd crossing number"

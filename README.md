@@ -7,12 +7,14 @@ given by Harborth in 1971, who conjectured that it is the best possible; so the 
 these graphs (one group of size two), and it stays open for three larger groups. The proof was found, written
 and checked by AI systems only, and it uses a method that was published in preprints in the autumn of 2026.
 
-> **Status.** The proof was found and written by AI agents (Claude, Anthropic). It was refereed by an AI agent
+> **Status of the part of size two.** The proof was found and written by AI agents (Claude, Anthropic). It was refereed by an AI agent
 > of a different model family (GPT-6.2 Astra, OpenAI) and by a second, independent AI referee (Claude).
 > **No human mathematician has checked it.** It depends on two statements of the unrefereed preprint
 > arXiv:2611.21516 (Schaefer and Štefankovič, 16 November 2026); complete proofs of both statements are
 > reproduced in the appendix of the paper. We found no earlier proof of the main theorem (search of
 > 2026-11-30); we do not state novelty as a fact.
+
+**Version 1.2.** The part of size two received three AI referee passes. Theorem A had one AI writer and one referee from another model family. It has no second independent rewrite or human review.
 
 ## The statements
 
@@ -33,14 +35,22 @@ iocr(K_{1,m,n}) = cr(K_{1,m,n}) = Z(m+1, n+1) − ⌊m/2⌋·⌊n/2⌋ .
 iocr(K_{2,m,n}) = cr(K_{2,m,n}) = Z(m+2, n+2) − m·n .
 ```
 
-**Corollary 1.3.** For these graphs every crossing number variant between `iocr` and `cr` (odd, pair,
+**Theorem A (part of size three).** For `m,n ≥ 2`, let `H` be Harborth’s drawing bound and let `d(m,n) = ⌊mn/2⌋ + n − 2 + [n odd]⌈m/2⌉`. Then
+
+```
+H − min(d(m,n), d(n,m)) ≤ iocr(K_{3,m,n}) ≤ cr(K_{3,m,n}) ≤ H.
+```
+
+The gap is about `mn/2` as both parts grow. Section 8 gives the proof and the two-star decomposition. Section 10 lists the ordinary crossing numbers implied by older reductions.
+
+**Corollary 1.3.** For the graphs of Theorems 1.1 and 1.2 every crossing number variant between `iocr` and `cr` (odd, pair,
 algebraic crossing number and their variants) has the same value.
 
 **Corollary 1.4 (conditional).** If the three lower bounds of Yang, Lu, Chen and Yang (arXiv:2201.09465,
 Theorems 1 to 3; an unrefereed preprint, not checked by us), Harborth's upper bound and Zarankiewicz's formula
 `cr(K_{p,q}) = Z(p,q)` hold, then `cr(K_{1,1,m,n}) = Z(m+2,n+2) − m·n + ⌊m/2⌋·⌊n/2⌋` for all `m, n ≥ 1`.
 
-The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (16 pages),
+The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (19 pages),
 [`paper/harborth_k2mn.md`](paper/harborth_k2mn.md) (reference text),
 [`paper/harborth_k2mn.tex`](paper/harborth_k2mn.tex) (made from the reference text by a program).
 
@@ -53,7 +63,7 @@ The paper: [`paper/harborth_k2mn.pdf`](paper/harborth_k2mn.pdf) (16 pages),
 | `cr(K_{1,m,n})` (Theorem 1.1) | **Not new.** It follows from Zarankiewicz's formula by the inequalities of Ho (2008) and Yang–Wang (2021). Zarankiewicz's formula is the result of the OpenAI preprint of 23 September 2026 and of arXiv:2611.21516, Theorem 2. Our proof is direct and does not use these results. |
 | `cr(K_{1,1,m,n})` (Corollary 1.4) | Conditional. The reduction is that of arXiv:2201.09465; we supply the hypothesis on `K_{2,m,n}` and correct one intermediate value of that preprint (a factor of two, found by the first referee). The same value is stated by Shanthini and Babujee (2016) in a journal that the survey of Clancy, Haythorpe and Newcombe marks as not reliably refereed. |
 | The method | **Not ours.** The polynomial method over a field of characteristic 2 is that of the OpenAI preprints on the Harary–Hill and Zarankiewicz conjectures, in the form of Schaefer and Štefankovič (arXiv:2611.21516), who ask in their list of open questions whether the approach can be adapted to Harborth's conjecture. New here: a labelling of the edges of `K_{l,m,n}` by the cells of an `(m+l) × (n+l)` grid, and a space of polynomials that vanish on prescribed planes, with exactly Harborth's number as its dimension for `l ≤ 2`. |
-| `K_{3,m,n}` and larger | **Open.** The method does not reach it (paper, Section 8): for `K_{3,4,4}` the largest dimension in the reported finite-field computation is 30, and Harborth's number is 40. |
+| `K_{3,m,n}` and larger | **Open in general.** Theorem A gives an additive bound. Vertex deletions give ordinary crossing numbers in [22,25] for (3,3,4) and [34,40] for (3,4,4). Two SAT runs gave `iocr(K_{3,3,3}) = 15`; the referee’s reruns returned UNKNOWN. |
 
 We never say that Harborth's conjecture is solved without the qualifier "for `K_{2,m,n}`". The conjecture for
 general complete multipartite graphs is open.
@@ -85,7 +95,7 @@ checked by search only; the authors of arXiv:2611.21516 or others can have the s
 Lemma 4.2 (dimension), Lemma 5.1 (injectivity), Lemma 6.1 and Proposition 6.2 (lower bound). Appendix A.2 (the
 local detector, two pages) is the part with the least review.
 
-**Run.** Python 3.9 or later (tested with 3.12), no dependencies:
+**Run the six original checks.** Python 3.9 or later (tested with 3.12), no dependencies:
 
 ```
 cd programs
@@ -99,7 +109,7 @@ python3 explore_l3.py            # the dimension deficit for l = 3 (a computatio
 ```
 
 Recorded outputs are in [`programs/outputs/`](programs/outputs/); [`programs/README.md`](programs/README.md)
-explains each program. The programs test the statements on examples. They are not a part of the proof.
+gives the separate dependencies and commands for the part-three checks. The programs test the statements on examples. They are not a part of the proof.
 
 **Rebuild the paper.** `python3 tools/md2tex.py`, then `python3 tools/compare_md_tex.py` (compares the
 mathematics and the words of the two files), then `cd paper && tectonic harborth_k2mn.tex`.
@@ -110,7 +120,7 @@ mathematics and the words of the two files), then `cd paper && tectonic harborth
 |---|---|
 | `paper/harborth_k2mn.md` | The paper (reference text; mathematics in TeX notation). |
 | `paper/harborth_k2mn.tex`, `.pdf` | LaTeX version made by `tools/md2tex.py`, and its PDF (compiled with tectonic). |
-| `programs/` | Check programs in pure Python and their recorded outputs. |
+| `programs/` | Original checks, part-three reproduction programs and recorded outputs. |
 | `tools/` | The converter from Markdown to LaTeX and the comparison program. |
 | `STATUS.md` | Verification table, novelty search, open risks. |
 | `CITATION.cff` | Citation data. |

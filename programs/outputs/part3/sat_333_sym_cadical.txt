@@ -1,0 +1,2 @@
+{"sizes": [3, 3, 3], "k": 14, "status": "UNSAT", "solver": "cadical", "k33": false, "sub": false, "sym": true, "vars": 3010, "clauses": 29873, "seconds": 30.7, "V": 9, "E": 27, "pairs": 216, "weight_r0": 15, "xvars_all": 189, "xvars_free": 134, "k33_clauses": 0, "sub_constraints": [], "sym_transpositions": 6}
+{"sizes": [3, 3, 3], "iocr": 15}
