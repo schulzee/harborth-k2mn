@@ -6,11 +6,9 @@ authors:
   - family-names: Schulze
     given-names: Thomas
 repository-code: "https://github.com/schulzee/harborth-k2mn"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-08"
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT
 keywords:
   - crossing number
   - independent odd crossing number
