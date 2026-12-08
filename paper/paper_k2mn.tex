@@ -42,80 +42,188 @@
 \maketitle
 
 \begin{abstract}
-Assuming Lemma~3.1, Corollary~3.1, and Theorem~3 of the 2026 preprint of Schaefer and \v{S}tefankovi\v{c}~\cite{SS26}, we prove Harborth's conjecture for the entire two-parameter family $K_{2,m,n}$: for all integers $m, n \ge 1$,
+We give a short, computer-free proof of Harborth's conjecture for the entire two-parameter complete tripartite family $K_{2,m,n}$: for all integers $m, n \ge 1$,
 \[
-  \iocr(K_{2,m,n}) = \crnum(K_{2,m,n}) = \rcrnum(K_{2,m,n}) = H(2,m,n) = z(m)z(n) + n\,z(m) + m\,z(n),
+  \crnum(K_{2,m,n}) = \rcrnum(K_{2,m,n}) = H(2,m,n) = z(m)z(n) + n\,z(m) + m\,z(n),
 \]
 where $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$.
-Viewing the edges of $K_{2,m,n}$ inside an $(m+2)\times(n+2)$ grid obtained by placing the two-vertex part $A = \{a_1, a_2\}$ along both axes, we carve out a subspace $S(2,m,n)$ of four-variable polynomials over a characteristic-$2$ rational function field using a single shared bidegree-$(1,1)$ divisor $\Delta(u,v) = (u+t_{a_1})(v+t_{a_2})$ on two coordinate slices and prove by fiberwise interpolation that $\dim_{\K} S(2,m,n) = Z(m+2, n+2) - mn = H(2,m,n)$.
-Characteristic-$2$ cancellation of the diagonal corner entries $(a_1, a_1)$ and $(a_2, a_2)$, combined with slice divisibility by $\Delta(u,v)$, yields an isotropic evaluation image of $S(2,m,n)$ in the crossing space of any generic drawing $D$.
-Because the $m$ rows indexed by the $m$-vertex part alone exceed the diagonal degree bound $m - 1$, injectivity of the evaluation map follows directly from the balanced tournament detector of~\cite[Theorem~3]{SS26} without auxiliary unbalanced detectors or computer assistance.
+Our lower-bound proof of this classical and rectilinear equality is self-contained (combined with the published straight-line upper bound~\cite{Har71,GHLPRY17}) and requires no unrefereed external dependencies: on any simple drawing, an elementary Jordan-curve ribbon perturbation produces a characteristic-$2$ crossing-parity pairing whose local tournaments are transitive, and a short elementary cyclic-invariance argument proves non-degeneracy of the transitive tournament detector over every field and any distinct nodes (allowing the entire proof to run over any finite field $\F_{2^k}$ with $2^k \ge \max(m+2, n+2)$).
+Embedding $E(K_{2,m,n})$ into an $(m+2)\times(n+2)$ grid and imposing a single shared bidegree-$(1,1)$ slice divisor $\Delta(u,v) = (u+t_{a_1})(v+t_{a_2})$ carves out an isotropic subspace $S(2,m,n)$ of exact dimension $Z(m+2,n+2) - mn = H(2,m,n)$ whose evaluation map is injective from ordinary rows alone.
+Assuming Lemma~3.1, Corollary~3.1, and Theorem~3 of Schaefer and \v{S}tefankovi\v{c}~\cite{SS26}, the same subspace also establishes the stronger independent odd crossing equality $\iocr(K_{2,m,n}) = H(2,m,n)$ for all $m, n \ge 1$.
+We conclude with immediate consequences: a self-contained lower-bound proof of Zarankiewicz's conjecture $\crnum(K_{m,n}) = \rcrnum(K_{m,n}) = Z(m,n)$, corollaries for $K_{1,m,n}$ and $K_{1,1,m,n}$, and a short purely combinatorial rectilinear bridge $\rcrnum(K_{2,m,n}) \ge \crnum(K_{m+2,n+2}) - mn$.
 \end{abstract}
 
 %=============================================================================
-\section{Introduction and Main Result}
+\section{Introduction, Main Result, and Attribution}
 \label{sec:intro}
 %=============================================================================
 
-For a finite simple graph $G$, let $\crnum(G)$ denote its classical topological crossing number in the plane, $\rcrnum(G)$ its rectilinear (straight-line) crossing number, and $\iocr(G)$ its independent odd crossing number (the minimum number of pairs of vertex-disjoint edges crossing an odd number of times over all generic drawings of $G$). Clearly $\iocr(G) \le \crnum(G) \le \rcrnum(G)$. Define the Zarankiewicz functions $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$, $Z(a,b) := z(a)\,z(b)$, and Harborth's six-term conjectured crossing number for complete tripartite graphs~\cite{Har71,GHLPRY17}:
+For a finite simple graph $G$, let $\crnum(G)$ denote its classical topological crossing number in the plane, $\rcrnum(G)$ its rectilinear (straight-line) crossing number, and $\iocr(G)$ its independent odd crossing number (the minimum number of unordered pairs of vertex-disjoint edges crossing an odd number of times over all generic drawings of $G$). Always $\iocr(G) \le \crnum(G) \le \rcrnum(G)$. Define the Zarankiewicz functions $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$, $Z(a,b) := z(a)\,z(b)$, and Harborth's six-term conjectured crossing number for complete tripartite graphs~\cite{Har71,GHLPRY17}:
 \begin{equation}\label{eq:harborth}
   H(l,m,n) := z(l)z(m) + z(m)z(n) + z(n)z(l)
               + z(l)\left\lfloor \frac{mn}{2} \right\rfloor
               + z(m)\left\lfloor \frac{nl}{2} \right\rfloor
               + z(n)\left\lfloor \frac{lm}{2} \right\rfloor.
 \end{equation}
-Harborth~\cite{Har71} gave a straight-line construction establishing $\crnum(K_{l,m,n}) \le H(l,m,n)$, and Gethner, Hogben, Lidick\'{y}, Pfender, Ruiz, and Young~\cite[Theorem~1.1]{GHLPRY17} proved explicitly that $\rcrnum(K_{l,m,n}) \le H(l,m,n)$ with the exact six-term formula~\eqref{eq:harborth} for all $l, m, n \ge 1$.
+Harborth~\cite{Har71} constructed straight-line drawings establishing $\crnum(K_{l,m,n}) \le H(l,m,n)$ (and analogously for complete $k$-partite graphs), and Gethner, Hogben, Lidick\'{y}, Pfender, Ruiz, and Young~\cite[Theorem~1.1]{GHLPRY17} proved explicitly that $\rcrnum(K_{l,m,n}) \le H(l,m,n)$ with the exact six-term formula~\eqref{eq:harborth} for all $l, m, n \ge 1$.
 
 When $l = 2$, we have $z(2) = 0$ and $\lfloor 2k/2 \rfloor = k$, so~\eqref{eq:harborth} simplifies for all $m, n \ge 1$ to
 \begin{equation}\label{eq:H2mn}
   H(2,m,n) = z(m)z(n) + n\,z(m) + m\,z(n) = Z(m+2, n+2) - mn,
 \end{equation}
-using the elementary identity $z(k+2) = z(k) + k$ for every integer $k \ge 0$. In the classical literature, $\crnum(K_{2,m,n}) = H(2,m,n)$ has been established unconditionally for $m = 1, 2$ (immediate from Kleitman's bipartite theorems $\crnum(K_{3,n}) = Z(3,n)$ and $\crnum(K_{4,n}) = Z(4,n)$~\cite{Kle70} together with Harborth's upper bound~\cite{Har71}), for $m = 3$ ($K_{2,3,n}$) by Asano~\cite{Asa86}, and for $m = 4$ ($K_{2,4,n}$) by Ho~\cite{Ho13}. For $m \ge 5$, unconditional classical proofs remain restricted to small values of $n$, while companion work~\cite{Sch26k25n} gives a classical reduction of $K_{2,5,n}$ to Zarankiewicz's conjecture for $K_{7,k}$ without invoking~\cite{SS26}.
+using the elementary identity $z(k+2) = z(k) + k$ for every integer $k \ge 0$. In the classical literature, $\crnum(K_{2,m,n}) = H(2,m,n)$ was proved for $m = 1, 2$ via Kleitman's bipartite theorems $\crnum(K_{3,n}) = Z(3,n)$ and $\crnum(K_{4,n}) = Z(4,n)$~\cite{Kle70} together with~\cite{Har71}, for $m = 3$ ($K_{2,3,n}$) by Asano~\cite{Asa86}, and for $m = 4$ ($K_{2,4,n}$) by Ho~\cite{Ho13}. For $m \ge 5$, unconditional classical proofs remained restricted to small values of $n$ (with a classical reduction of $K_{2,5,n}$ to Zarankiewicz's conjecture for $K_{7,k}$ in companion work~\cite{Sch26k25n}).
 
-In~\cite{SS26}, Schaefer and \v{S}tefankovi\v{c} introduced a characteristic-$2$ polynomial isotropy method for the independent odd crossing number of complete bipartite graphs. Specializing the tripartite polynomial framework of~\cite{Sch26conjd} to $l = 2$ reveals a striking structural collapse: at $l = 2$ the slice divisibility constraints reduce to a \emph{single} shared bidegree-$(1,1)$ divisor, the resulting subspace has exact dimension $H(2,m,n)$, and injectivity requires \emph{no} unbalanced tournament detectors---only the balanced detector of~\cite[Theorem~3]{SS26}.
+\paragraph{Methodological attribution.}
+The polynomial isotropy approach used in this paper builds directly on the polynomial / Lagrange-weight method for complete and complete bipartite crossing numbers originated by OpenAI~(2026), and on the characteristic-$2$ edge-chain formulation, red--blue resolution pairing, and local-detector architecture developed by Schaefer and \v{S}tefankovi\v{c}~\cite{SS26} (\texttt{arXiv:2611.21516v1}, November~2026), which in turn acknowledges the foundational edge-chain crossing theory of Tutte~\cite{Tut70}. Specializing the tripartite polynomial framework of~\cite{Sch26conjd} to $l = 2$ reveals a structural collapse: the slice divisibility constraints reduce to a \emph{single} shared bidegree-$(1,1)$ divisor, the resulting subspace has exact dimension $H(2,m,n)$, and injectivity needs only ordinary rows. Moreover, for classical simple drawings (where adjacent edges never cross), the local tournaments are \emph{transitive}, allowing us to give a self-contained lower-bound proof of Part~(a) below without relying on any unrefereed external theorem; this logical self-containment does not diminish the methodological credit due to OpenAI~(2026), Schaefer and \v{S}tefankovi\v{c}~\cite{SS26}, and Tutte~\cite{Tut70}.
 
 \begin{theorem}\label{thm:main}
-Assume Lemma~3.1, Corollary~3.1, and Theorem~3 of Schaefer and \v{S}tefankovi\v{c}~\cite{SS26}. Then for all integers $m, n \ge 1$,
-\[
-  \iocr(K_{2,m,n}) = \crnum(K_{2,m,n}) = \rcrnum(K_{2,m,n}) = H(2,m,n) = z(m)z(n) + n\,z(m) + m\,z(n).
-\]
+For all integers $m, n \ge 1$:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{(Classical and rectilinear equality; self-contained lower bound)}
+  \[
+    \crnum(K_{2,m,n}) = \rcrnum(K_{2,m,n}) = H(2,m,n) = z(m)z(n) + n\,z(m) + m\,z(n) = Z(m+2, n+2) - mn.
+  \]
+  The lower-bound proof of Part~\textup{(a)} is self-contained inside Sections~\ref{sec:foundations}--\ref{sec:proof} (combined with the published straight-line upper bound~\cite{Har71,GHLPRY17}), uses no computers, and works over any finite field $\F_{2^k}$ with $2^k \ge \max(m+2, n+2)$.
+  \item[\textup{(b)}] \emph{(Independent odd crossing equality, conditional on~\cite{SS26})} Assuming Lemma~3.1, Corollary~3.1, and Theorem~3 of Schaefer and \v{S}tefankovi\v{c}~\cite{SS26},
+  \[
+    \iocr(K_{2,m,n}) = \crnum(K_{2,m,n}) = \rcrnum(K_{2,m,n}) = H(2,m,n).
+  \]
+\end{enumerate}
 \end{theorem}
 
 \paragraph{Proof overview.}
-Given any finite generic drawing $D$ of $K_{2,m,n}$, Section~\ref{sec:proof} establishes the chain
+Given any $\crnum$-minimal (hence simple) drawing $D$ of $K_{2,m,n}$ for Part~(a) (or any finite generic drawing $D$ for Part~(b)), Sections~\ref{sec:foundations} and~\ref{sec:proof} establish
 \[
-  H(2, m, n) \;=\; \dim_{\K} S(2, m, n) \;=\; \dim_{\K} \ev_D\bigl(S(2, m, n)\bigr) \;\le\; \iocr(D)
+  H(2, m, n) \;=\; \dim_{\K} S(2, m, n) \;=\; \dim_{\K} \ev_D\bigl(S(2, m, n)\bigr) \;\le\; \crnum(D)
+  \quad\bigl(\text{resp.\ } \le \iocr(D)\bigr)
 \]
-in three short, computer-free steps:
+in two self-contained foundational lemmas plus three algebraic steps:
 \begin{enumerate}
+  \item \textbf{Foundations for simple drawings (Section~\ref{sec:foundations}):} Lemma~\ref{lem:ribbon} constructs the $\F_2$-valued crossing-parity pairing $R_D$ directly by Jordan-curve ribbon perturbation (with transitive local tournaments), and Theorem~\ref{thm:trans-detector} gives a short elementary proof of universal non-degeneracy of the transitive tournament detector over every field and any distinct nodes. (For Part~(b), these are replaced by facts~\textbf{(F1)}--\textbf{(F4)} from~\cite{SS26}.)
   \item \textbf{Dimension (Lemma~\ref{lem:dim}):} fiberwise interpolation shows that imposing the single shared divisor $\Delta(u, v)$ on two slices removes codimension $mn$ from the $Z(m+2, n+2)$-dimensional ambient polynomial box, yielding $\dim_{\K} S(2, m, n) = H(2, m, n)$.
-  \item \textbf{Isotropy (Lemma~\ref{lem:isotropy}):} characteristic-$2$ cancellation of diagonal corner cells and divisibility by $\Delta(u, v)$ place a quadratic kernel $\Phi_{P, P'}$ in $\Cyc \otimes_{\K} \Cyc$, forcing $\ev_D(S(2, m, n))$ to be isotropic for a non-degenerate hyperbolic form $\Omega_D$ of dimension $2\iocr(D)$.
-  \item \textbf{Injectivity (Lemma~\ref{lem:injectivity}):} testing each of the $m$ ordinary rows against the balanced tournament detector of~\cite[Theorem~3]{SS26} forces $P(x, u, x, v) \equiv 0$ and drives a minimal-degree division descent to contradiction.
+  \item \textbf{Isotropy and injectivity (Lemmas~\ref{lem:isotropy} and~\ref{lem:injectivity}):} characteristic-$2$ diagonal cancellation and divisibility by $\Delta(u, v)$ place a quadratic kernel $\Phi_{P, P'}$ in $\Cyc \otimes_{\K} \Cyc$, yielding an isotropic image for a non-degenerate hyperbolic form $\Omega_D$; testing each of the $m$ ordinary rows against Theorem~\ref{thm:trans-detector} (resp.~\textbf{(F4)}) forces $P(x, u, x, v) \equiv 0$ and drives minimal-degree division descent to contradiction.
 \end{enumerate}
 
 %=============================================================================
-\section{Self-Contained Proof of Theorem~\ref{thm:main}}
+\section{Self-Contained Foundations for Simple Drawings}
+\label{sec:foundations}
+%=============================================================================
+
+Every $\crnum$-minimal drawing $D$ of a finite simple graph $G = (V, E)$ in $\mathbb{R}^2$ is a \emph{simple drawing}: edges are simple Jordan arcs, adjacent edges never cross, and any two vertex-disjoint edges cross transversely at most once. Let $\Cyc(G; \K)$ denote the $\K$-vector space of $1$-cycles of $G$ (edge weightings with zero boundary at every vertex).
+
+\begin{lemma}[Simple-drawing ribbon-perturbation pairing]\label{lem:ribbon}
+Let $D$ be a finite simple drawing of a finite simple graph $G = (V, E)$ in $\mathbb{R}^2$. Around each vertex $v \in V$, choose a local ray segment $\rho_v$ from $v$ lying in one angular gap between incident edges, and let $\prec_v$ be the clockwise linear order on the neighborhood $N_G(v)$ starting from $\rho_v$. Define $R_D : E \times E \to \F_2$ by
+\[
+  R_D(e, f) :=
+  \begin{cases}
+    \mathbf{1}[e \mbox{\normalfont\ and } f \mbox{\normalfont\ cross in } D], & \mbox{\normalfont if } e \cap f = \emptyset, \\
+    \mathbf{1}[p \prec_v q], & \mbox{\normalfont if } e = vp,\; f = vq \mbox{\normalfont\ share a single vertex } v \; (p \ne q), \\
+    1, & \mbox{\normalfont if } e = f.
+  \end{cases}
+\]
+Then for all $1$-cycles $z, z' \in \Cyc(G; \F_2)$, $\sum_{e, f \in E} z(e)\, z'(f)\, R_D(e, f) = 0$ in $\F_2$. Consequently, over any characteristic-$2$ field $\K \supseteq \F_2$, every tensor $\Psi \in \Cyc(G; \K) \otimes_{\K} \Cyc(G; \K)$ satisfies $\sum_{e, f \in E} \Psi(e, f)\, R_D(e, f) = 0$.
+\end{lemma}
+
+\begin{proof}
+Construct a perturbed drawing $D'$ of $G$ in $\mathbb{R}^2$ as follows:
+\begin{enumerate}
+  \item Choose pairwise disjoint closed vertex disks $D_v$ around each $v \in V$, disjoint from all crossings and non-incident edges of $D$, inside which the edges of $D$ incident to $v$ are radial spokes. Interpret $\rho_v \subset D_v$ as a local ray segment from $v$ to $\partial D_v$ inside one angular gap between spokes, and place the displaced copy $v'$ on $\rho_v$ in the interior of $D_v$ (strictly inside that gap, crossing no spoke).
+  \item Choose pairwise disjoint small crossing neighborhoods $U_x$ around every original crossing $x$ of disjoint edges of $D$, disjoint from all vertex disks $D_v$ and from every edge of $D$ not participating in $x$.
+  \item For each edge $f = vp \in E$, draw its perturbed copy $f' = (vp)'$: inside $D_v$, route $f'$ clockwise from $v'$ around $v$ stopping just before the spoke $vp$ on the outward left side of $vp$ (looking from $v$ toward $p$), so $f'$ crosses every spoke $vq$ strictly clockwise between $\rho_v$ and $vp$ (i.e., $q \prec_v p$) and does not cross $vp$ inside $D_v$. Symmetrically, inside $D_p$, route $f'$ clockwise from $p'$ around $p$ to the outward left side of $pv$, which is the right side of $vp$ looking from $v$ toward $p$.
+  \item Outside $\bigcup_v D_v \cup \bigcup_x U_x$, route $f'$ inside a narrow tubular strip around $f$ avoiding every unrelated edge of $D$ (possible because $D$ is simple, so adjacent edges are disjoint outside $D_v$ and non-crossing disjoint edges have positive separation). Across each crossing neighborhood $U_x$ along $f$, route $f'$ parallel to $f$ on the same side so it preserves exactly one transverse intersection with the originally crossed disjoint edge. At a single chosen point along $f$ outside all $D_v$ and all $U_x$, perform one transverse side-switch of $f'$ across $f$ from the left side to the right side of $f$.
+\end{enumerate}
+Every intersection between $D$ and $D'$ is a transverse interior edge-edge crossing, and for every ordered pair $(e, f) \in E \times E$:
+\begin{itemize}
+  \item if $e \cap f = \emptyset$, then $\#(e \cap f') = \mathbf{1}[e \text{ crosses } f] = R_D(e, f)$;
+  \item if $e = vq$ and $f = vp$ ($q \ne p$), then $e$ and $f'$ are disjoint outside $D_v$ and cross inside $D_v$ iff $q \prec_v p$, so $\#(vq \cap (vp)') = \mathbf{1}[q \prec_v p] = R_D(vq, vp)$;
+  \item if $e = f = vp$, then $e'$ crosses $e$ only at the single external side-switch point, so $\#(e \cap e') = 1 = R_D(e, e)$.
+\end{itemize}
+Now let $z, z' \in \Cyc(G; \F_2)$. Their supports $\Gamma := \operatorname{supp}(z) \subset D$ and $\Gamma' := \operatorname{supp}(z') \subset D'$ are Eulerian subgraphs, hence finite unions of immersed closed curves in $\mathbb{R}^2$ meeting only at finitely many transverse interior edge-edge crossings (and sharing no vertices). Locally resolve every self-intersection of $\Gamma$ and every self-intersection of $\Gamma'$ inside tiny disks disjoint from $\Gamma \cap \Gamma'$ into non-crossing strands; this replaces $\Gamma$ and $\Gamma'$ by finite unions of pairwise disjoint simple closed Jordan curves without changing $\#(\Gamma \cap \Gamma')$. By the Jordan Curve Theorem, any two transversely intersecting simple closed curves in $\mathbb{R}^2$ cross an even number of times, so
+\[
+  \sum_{e, f \in E} z(e)\, z'(f)\, R_D(e, f) \equiv \#(\Gamma \cap \Gamma') \equiv 0 \pmod{2}.
+\]
+The extension to $\Psi \in \Cyc(G; \K) \otimes_{\K} \Cyc(G; \K)$ follows immediately by $\K$-bilinearity.
+\end{proof}
+
+Next we prove universal non-degeneracy of the transitive tournament bilinear form over \emph{every} field and \emph{every} choice of distinct nodes. For any finite set $W$ with pairwise distinct elements $\{w_q\}_{q \in W}$ in a field $\K$, write $\lambda_q^{(W)} := \prod_{r \in W \setminus \{q\}} (w_q - w_r)^{-1}$, and for integers $e_1, e_2 \ge 0$ write $\Pbox_{e_1, e_2} := \operatorname{span}_{\K}\{ u^j v^{j'} : 0 \le j \le e_1,\; 0 \le j' \le e_2 \}$.
+
+\begin{theorem}[Universal transitive local detector over every field]\label{thm:trans-detector}
+Let $\K$ be any field (arbitrary characteristic), let $N \ge 3$ be an integer, let $w_1, \dots, w_N \in \K$ be any $N$ pairwise distinct elements, and let $e_1, e_2 \ge 0$ be integers satisfying $e_1 + e_2 = N - 3$. Then the transitive tournament bilinear form $\Bform_{N, L_{\mathrm{trans}}} : \Pbox_{e_1, e_2} \times \Pbox_{e_1, e_2} \to \K$ defined by
+\[
+  \Bform_{N, L_{\mathrm{trans}}}(F, Q) := \sum_{1 \le p < q \le N} \lambda_p^{(V)} \lambda_q^{(V)} (w_p - w_q)\, F(w_p, w_q)\, Q(w_q, w_p)
+  \qquad (V := \{1, \dots, N\})
+\]
+is non-degenerate on $\Pbox_{e_1, e_2} \times \Pbox_{e_1, e_2}$.
+\end{theorem}
+
+\begin{proof}
+Without loss of generality assume $e_1 \ge e_2 \ge 0$ (simultaneously swapping the two variables of $F, Q$ and reversing $(w_1, \dots, w_N) \mapsto (w_N, \dots, w_1)$ negates $\Bform_{N, L_{\mathrm{trans}}}$ and exchanges $(e_1, e_2)$). Write $T(p, q) := \lambda_p^{(V)} \lambda_q^{(V)} (w_p - w_q)\, F(w_p, w_q)\, Q(w_q, w_p)$.
+
+\medskip\noindent\textit{Step 1 (Source/sink Lagrange vanishing, cyclic invariance, and corner reduction).}
+Set $R := \{2, \dots, N\}$ ($|R| = N - 1 \ge 2$). For every $q \in R$, $\lambda_q^{(V)}(w_1 - w_q) = \frac{\lambda_q^{(R)}}{w_q - w_1}(w_1 - w_q) = -\lambda_q^{(R)}$, so
+\[
+  \sum_{q = 2}^N T(1, q) = -\lambda_1^{(V)} \sum_{q \in R} \lambda_q^{(R)}\, F(w_1, w_q)\, Q(w_q, w_1) = 0
+\]
+by Lagrange interpolation on $R$, since $\deg_{w_q}(F(w_1, w_q) Q(w_q, w_1)) \le e_2 + e_1 = N - 3 = |R| - 2$. Symmetrically, on $R' := \{1, \dots, N - 1\}$, $\lambda_p^{(V)}(w_p - w_N) = +\lambda_p^{(R')}$, giving
+\[
+  \sum_{p = 1}^{N - 1} T(p, N) = \lambda_N^{(V)} \sum_{p \in R'} \lambda_p^{(R')}\, F(w_p, w_N)\, Q(w_N, w_p) = 0.
+\]
+Two immediate consequences hold identically for all $F, Q \in \Pbox_{e_1, e_2}$:
+\begin{enumerate}
+  \item \emph{Cyclic invariance:} let $\Bform^{\mathrm{rot}}$ be the form for the shifted tuple $(w_2, \dots, w_N, w_1)$. Because $\lambda_p^{(V)}$ is symmetric in $V$,
+  \[
+    \Bform^{\mathrm{rot}}(F, Q) - \Bform_{N, L_{\mathrm{trans}}}(F, Q) = \sum_{p = 2}^N T(p, 1) - \sum_{q = 2}^N T(1, q) = 0 - 0 = 0,
+  \]
+  where the first sum is the sink sum for $(w_2, \dots, w_N, w_1)$. Thus $\Bform_{N, L_{\mathrm{trans}}}$ (and hence its left kernel) is invariant under cyclic shifts of $(w_1, \dots, w_N)$.
+  \item \emph{Corner reduction:} adding and subtracting $T(1, N)$ yields
+  \begin{align*}
+    \Bform_{N, L_{\mathrm{trans}}}(F, Q)
+    &= \sum_{2 \le p < q \le N - 1} T(p, q) + \sum_{q = 2}^N T(1, q) + \sum_{p = 1}^{N - 1} T(p, N) - T(1, N) \\
+    &= \sum_{2 \le p < q \le N - 1} T(p, q) - T(1, N).
+  \end{align*}
+\end{enumerate}
+
+\medskip\noindent\textit{Step 2 (Killing $F(w_i, w_{i - 1 \bmod N})$).}
+Suppose $F \in \Pbox_{e_1, e_2}$ lies in the left kernel of $\Bform_{N, L_{\mathrm{trans}}}$. Set $k := e_2 + 2 \in \{2, \dots, N - 1\}$, $S_Y := \{2, \dots, e_2 + 1\}$ ($|S_Y| = e_2$), and $S_X^{(0)} := \{k + 1, \dots, N - 1\}$ ($|S_X^{(0)}| = (N - 1) - (e_2 + 2) = e_1$). Put $Q_0(u, v) := \prod_{r \in S_X^{(0)}} (u - w_r) \prod_{s \in S_Y} (v - w_s) \in \Pbox_{e_1, e_2}$ (empty products equal~$1$). For every $2 \le p < q \le N - 1$, either $p \le e_2 + 1$ ($p \in S_Y$) or $p \ge k$ whence $k + 1 \le q \le N - 1$ ($q \in S_X^{(0)}$); hence $Q_0(w_q, w_p) = 0$ on every pair in $\{2, \dots, N - 1\}$. By corner reduction,
+\[
+  0 = \Bform_{N, L_{\mathrm{trans}}}(F, Q_0) = -T(1, N) = -\lambda_1^{(V)} \lambda_N^{(V)} (w_1 - w_N)\, F(w_1, w_N)\, Q_0(w_N, w_1).
+\]
+Since $1 \notin S_Y$, $N \notin S_X^{(0)}$, and $w_1, \dots, w_N$ are distinct, this forces $F(w_1, w_N) = 0$. By cyclic invariance, $F(w_i, w_{i - 1 \bmod N}) = 0$ for all $i \in \mathbb{Z} / N\mathbb{Z}$.
+
+\medskip\noindent\textit{Step 3 (Forward induction on cyclic distance $d = 1, \dots, e_1$).}
+Fix $d \in \{1, \dots, e_1\}$ (vacuous when $e_1 = 0$; otherwise $k + 1 \le k + d \le k + e_1 = N - 1 < N$) and assume inductively that $F(w_p, w_q) = 0$ whenever $1 \le (q - p) \bmod N \le d - 1$. Define $S_X^{(d)} := \{k + 1, \dots, N\} \setminus \{k + d\}$ (size $e_1$, with $N \in S_X^{(d)}$) and $Q_d(u, v) := \prod_{r \in S_X^{(d)}} (u - w_r) \prod_{s \in S_Y} (v - w_s) \in \Pbox_{e_1, e_2}$. Then $N \in S_X^{(d)}$ kills $T(1, N) = 0$, while for $2 \le p < q \le N - 1$, $Q_d(w_q, w_p) \ne 0$ only if $p \ge k$ and $q = k + d$, i.e., $p \in \{k, k + 1, \dots, k + d - 1\}$. Every $p > k$ in this range satisfies $1 \le (k + d) - p \le d - 1$, so $F(w_p, w_{k+d}) = 0$ by the induction hypothesis. Only $(p, q) = (k, k + d)$ survives:
+\[
+  0 = \Bform_{N, L_{\mathrm{trans}}}(F, Q_d) = \lambda_k^{(V)} \lambda_{k+d}^{(V)} (w_k - w_{k+d})\, F(w_k, w_{k+d})\, Q_d(w_{k+d}, w_k).
+\]
+Since $k \notin S_Y$ and $k + d \notin S_X^{(d)}$, this forces $F(w_k, w_{k+d}) = 0$, and by cyclic invariance $F(w_i, w_{i + d \bmod N}) = 0$ for all $i \in \mathbb{Z} / N\mathbb{Z}$.
+
+\medskip\noindent\textit{Step 4 (Conclusion).}
+For each $i \in V$, the univariate polynomial $h_i(v) := F(w_i, v) \in \K[v]$ of degree at most $e_2$ vanishes at the $e_1 + 1$ distinct nodes $\{w_{i - 1}, w_{i + 1}, w_{i + 2}, \dots, w_{i + e_1}\}$ (indices mod~$N$; distinct because $e_1 \le N - 3 < N - 1$). Since $e_1 + 1 \ge e_2 + 1 > \deg h_i$, $h_i(v) \equiv 0$ for all $i \in V$. Hence each coefficient $[v^j] F(u, v)$ (degree $\le e_1$) vanishes at all $N = e_1 + e_2 + 3 > e_1$ distinct nodes $w_1, \dots, w_N$, forcing $F \equiv 0$. Because $\Pbox_{e_1, e_2}$ is finite-dimensional, vanishing of the left kernel implies non-degeneracy on both sides.
+\end{proof}
+
+\begin{remark}[Lean~4 verification and determinant structure]\label{rem:lean-trans}
+An independent proof of Theorem~\ref{thm:trans-detector} is machine-checked in Lean~4.33.1 with zero \texttt{sorryAx} and only standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) as \texttt{Harborth.Paper1.transitive\_detector\_nondegenerate} in our companion Lean formalization~\cite{Sch26conjd}. Moreover, viewing $w_1, \dots, w_N$ as indeterminates over $\mathbb{Z}$ and writing $d_{\mathrm{cyc}}(p, q) := \min(q - p, N - q + p)$ for $1 \le p < q \le N$, Theorem~\ref{thm:trans-detector} over $\mathbb{C}$ and every $\overline{\F}_p$ implies that the monomial-basis determinant satisfies $\det \Bform_{N, L_{\mathrm{trans}}}|_{\Pbox_{e_1, e_2}} = \varepsilon \prod_{1 \le p < q \le N}(w_p - w_q)^{a(d_{\mathrm{cyc}}(p,q))}$ with $\varepsilon \in \{\pm 1\}$ and $a(d) \in \mathbb{Z}$ satisfying $\sum_{1 \le p < q \le N} a(d_{\mathrm{cyc}}(p, q)) = -N(e_1+1)(e_2+1)$ (the proposed identity $a(d) = -\min(2d - 1, 2\min(e_1, e_2) + 2)$ passed $870$ parameter-box tests, one node tuple per $N \in \{3, \dots, 60\}$, in each of $\F_{2^{16}}$ and $\F_{10^9+7}$).
+\end{remark}
+
+\paragraph{Imported facts from~\cite{SS26} (used exclusively for Part~\textup{(b)} of Theorem~\ref{thm:main}).}
+In Part~(a), Lemma~\ref{lem:ribbon} and Theorem~\ref{thm:trans-detector} supply everything needed for simple drawings. For Part~(b) ($\iocr$, arbitrary generic drawings $D$ where adjacent edges may cross), let $T_D \subset E \times E$ be the set of ordered pairs $(e, f)$ of vertex-disjoint edges crossing an odd number of times in $D$ ($|T_D| = 2\iocr(D)$); we invoke four statements from~\cite{SS26}:
+\begin{enumerate}
+  \item[\textbf{(F1)}] \emph{Independent pairs} (\cite[Lemma~3.1]{SS26}): $D$ induces $R_D : E \times E \to \F_2$ with $R_D(e, f) = \mathbf{1}[(e, f) \in T_D]$ on vertex-disjoint edges.
+  \item[\textbf{(F2)}] \emph{Adjacent-edge tournaments} (\cite[Lemma~3.1]{SS26}): on distinct adjacent edges $vp, vq$ sharing $v$, $R_D(vp, vq) + R_D(vq, vp) = 1$, defining an arbitrary tournament $L_v(p, q) := R_D(vp, vq)$ on $N_G(v)$.
+  \item[\textbf{(F3)}] \emph{Cycle-tensor orthogonality} (\cite[Corollary~3.1]{SS26}): every $\Psi \in \Cyc(G; \K) \otimes_{\K} \Cyc(G; \K)$ satisfies $\sum_{e, f \in E} \Psi(e, f) R_D(e, f) = 0$ over any field $\K \supseteq \F_2$.
+  \item[\textbf{(F4)}] \emph{Balanced tournament detector} (\cite[Theorem~3]{SS26}): for $N \ge 3$, $d_u + d_v = N - 3$ with $|d_u - d_v| \le 1$, and any tournament $L$ on $W$ ($|W| = N$), the form $\Bform_{N, L}(F, Q) := \sum_{q \ne q' \in W} \lambda_q^{(W)} \lambda_{q'}^{(W)} (w_q + w_{q'}) L(q, q') F(w_q, w_{q'}) Q(w_{q'}, w_q)$ is non-degenerate over $\F_2(\{w_q\}_{q \in W})$ and hence over every extension $\K \supseteq \F_2(\{w_q\}_{q \in W})$.
+\end{enumerate}
+
+%=============================================================================
+\section{Proof of Theorem~\ref{thm:main}}
 \label{sec:proof}
 %=============================================================================
 
-Fix integers $m, n \ge 1$, and let $K_{2,m,n}$ have vertex parts $A = \{a_1, a_2\}$, $B = \{b_1, \dots, b_m\}$, and $C = \{c_1, \dots, c_n\}$, with edge set $E := E(K_{2,m,n})$. Since $\iocr(K_{2,m,n}) \le \crnum(K_{2,m,n}) \le \rcrnum(K_{2,m,n}) \le H(2,m,n)$ by~\cite{Har71,GHLPRY17}, it suffices to prove $\iocr(D) \ge H(2,m,n)$ for every finite generic drawing $D$ of $K_{2,m,n}$ in the plane.
-
-\paragraph{Imported facts from~\cite{SS26}.}
-Let $T_D \subset E \times E$ be the set of ordered pairs $(e, f)$ of vertex-disjoint (independent) edges that cross an odd number of times in $D$, so $|T_D| = 2\iocr(D)$. For any finite set $W$ with distinct indeterminates $\{w_q\}_{q \in W}$ over $\F_2$, write $\lambda_q^{(W)} := \prod_{r \in W \setminus \{q\}} (w_q + w_r)^{-1}$, and for integers $d_u, d_v \ge 0$ write $\Pbox_{d_u, d_v} := \operatorname{span}_{\K}\{ u^j v^{j'} : 0 \le j \le d_u,\; 0 \le j' \le d_v \}$ over a field $\K \supseteq \F_2$. The only external ingredients used in our proof are the following four statements from~\cite{SS26}:
-\begin{enumerate}
-  \item[\textbf{(F1)}] \emph{Independent pairs} (\cite[Lemma~3.1]{SS26}): $D$ induces an $\F_2$-valued pairing $R_D : E \times E \to \F_2$ such that $R_D(e, f) = \mathbf{1}[(e, f) \in T_D]$ whenever $e, f \in E$ are vertex-disjoint.
-  \item[\textbf{(F2)}] \emph{Adjacent-edge tournaments} (\cite[Lemma~3.1]{SS26}): on distinct adjacent edges $vp, vq \in E$ sharing a vertex $v$, $R_D(vp, vq) + R_D(vq, vp) = 1$, so $L_v(p, q) := R_D(vp, vq)$ defines a tournament on the neighborhood of $v$.
-  \item[\textbf{(F3)}] \emph{Cycle-tensor orthogonality} (\cite[Corollary~3.1]{SS26}): let $\Cyc := \Cyc(K_{2,m,n}; \K)$ be the $\K$-space of $1$-cycles (edge weightings with zero boundary at every vertex). For all $z, z' \in \Cyc(K_{2,m,n}; \F_2)$, $\sum_{e, f \in E} z(e) z'(f) R_D(e, f) = 0$; hence by bilinearity over any field extension $\K \supseteq \F_2$, every tensor $\Psi \in \Cyc \otimes_{\K} \Cyc$ satisfies $\sum_{e, f \in E} \Psi(e, f) R_D(e, f) = 0$.
-  \item[\textbf{(F4)}] \emph{Balanced tournament detector} (\cite[Theorem~3]{SS26}): for every integer $N \ge 3$, every pair of integers $d_u, d_v \ge 0$ with $d_u + d_v = N - 3$ and $|d_u - d_v| \le 1$, and every tournament $L$ on an $N$-element set $W$, the bilinear form $\Bform_{N, L} : \Pbox_{d_u, d_v} \times \Pbox_{d_u, d_v} \to \K$ defined by
-  \[
-    \Bform_{N, L}(F, Q) := \sum_{q \ne q' \in W} \lambda_q^{(W)} \lambda_{q'}^{(W)} (w_q + w_{q'})\, L(q, q')\, F(w_q, w_{q'})\, Q(w_{q'}, w_q)
-  \]
-  is non-degenerate over $\F_2(\{w_q\}_{q \in W})$, and hence (since non-vanishing of its determinant is preserved under field extension) over every extension $\K \supseteq \F_2(\{w_q\}_{q \in W})$.
-\end{enumerate}
+Fix integers $m, n \ge 1$, and let $K_{2,m,n}$ have vertex parts $A = \{a_1, a_2\}$, $B = \{b_1, \dots, b_m\}$, and $C = \{c_1, \dots, c_n\}$, with edge set $E := E(K_{2,m,n})$. Since $\iocr(K_{2,m,n}) \le \crnum(K_{2,m,n}) \le \rcrnum(K_{2,m,n}) \le H(2,m,n)$ by~\cite{Har71,GHLPRY17}, it suffices to prove $\crnum(D) \ge H(2,m,n)$ for every $\crnum$-minimal (hence simple) drawing $D$ in Part~(a), and $\iocr(D) \ge H(2,m,n)$ for every finite generic drawing $D$ in Part~(b).
 
 \subsection{Grid Embedding and the Single-Divisor Subspace \texorpdfstring{$S(2,m,n)$}{S(2,m,n)}}
 
-Set $M := m + 2 \ge 3$, $N := n + 2 \ge 3$, $B^+ := B \sqcup A$ ($|B^+| = M$), and $C^+ := C \sqcup A$ ($|C^+| = N$). Identify the edge set $E = (B \times C) \sqcup (A \times C) \sqcup (B \times A)$ with the non-phantom cells $(B^+ \times C^+) \setminus (A \times A)$ of the $M \times N$ grid $B^+ \times C^+$ (Figure~\ref{fig:grid}). The four cells of $A \times A$ are \emph{phantom cells}, splitting into two \emph{diagonal} phantom cells $(a_1, a_1), (a_2, a_2)$ and two \emph{off-diagonal} phantom cells $(a_1, a_2), (a_2, a_1)$.
+Set $M := m + 2 \ge 3$, $N := n + 2 \ge 3$, $B^+ := B \sqcup A$ ($|B^+| = M$), and $C^+ := C \sqcup A$ ($|C^+| = N$). Identify $E = (B \times C) \sqcup (A \times C) \sqcup (B \times A)$ with the non-phantom cells $(B^+ \times C^+) \setminus (A \times A)$ of the $M \times N$ grid $B^+ \times C^+$ (Figure~\ref{fig:grid}). The four cells of $A \times A$ are \emph{phantom cells}, splitting into two \emph{diagonal} phantom cells $(a_1, a_1), (a_2, a_2)$ and two \emph{off-diagonal} phantom cells $(a_1, a_2), (a_2, a_1)$.
 
 \begin{figure}[ht]
 \centering
@@ -181,11 +289,12 @@ Set $M := m + 2 \ge 3$, $N := n + 2 \ge 3$, $B^+ := B \sqcup A$ ($|B^+| = M$), a
 \label{fig:grid}
 \end{figure}
 
-Work over the characteristic-$2$ rational function field in $M + N$ algebraically independent indeterminates,
-\[
-  \K := \F_2\bigl(\{U_b\}_{b \in B},\, s_{a_1},\, s_{a_2},\, \{W_c\}_{c \in C},\, t_{a_1},\, t_{a_2}\bigr).
-\]
-Write $x_b := U_b$ ($b \in B$) and $x_a := s_a$ ($a \in A$) for the row nodes on $B^+$, and $w_c := W_c$ ($c \in C$) and $w_a := t_a$ ($a \in A$) for the column nodes on $C^+$. Using the Lagrange weights $\lambda_p^{(B^+)} := \prod_{r \in B^+ \setminus \{p\}} (x_p + x_r)^{-1}$ and $\lambda_q^{(C^+)} := \prod_{r \in C^+ \setminus \{q\}} (w_q + w_r)^{-1}$, Lagrange interpolation for polynomials of degree at most $|B^+| - 2$ (respectively $|C^+| - 2$) gives
+Choose the characteristic-$2$ coefficient field $\K$ and node families $\{x_p\}_{p \in B^+} \subset \K$ (pairwise distinct, writing $U_b := x_b$ for $b \in B$ and $s_a := x_a$ for $a \in A$) and $\{w_q\}_{q \in C^+} \subset \K$ (pairwise distinct, writing $W_c := w_c$ for $c \in C$ and $t_a := w_a$ for $a \in A$) as follows:
+\begin{itemize}
+  \item For Part~(a): let $\K$ be \emph{any} characteristic-$2$ field with $|\K| \ge \max(M, N)$ (e.g., $\F_{2^k}$ with $2^k \ge \max(M, N)$) and choose any $M$ distinct row nodes and any $N$ distinct column nodes in $\K$.
+  \item For Part~(b): let $\K := \F_2(\{U_b\}_{b \in B}, s_{a_1}, s_{a_2}, \{W_c\}_{c \in C}, t_{a_1}, t_{a_2})$ be the rational function field in $M + N$ algebraically independent indeterminates.
+\end{itemize}
+In characteristic~$2$, $- = +$, so $\lambda_p^{(B^+)} = \prod_{r \in B^+ \setminus \{p\}} (x_p + x_r)^{-1}$ and $\lambda_q^{(C^+)} = \prod_{r \in C^+ \setminus \{q\}} (w_q + w_r)^{-1}$. By Lagrange interpolation,
 \begin{equation}\label{eq:lagrange}
   \sum_{p \in B^+} \lambda_p^{(B^+)} f(x_p) = 0 \;\; (\deg f \le M - 2),
   \qquad
@@ -240,29 +349,29 @@ The constrained fibers in $X_0 \times Y_0$ consist of one row $\{a_2\} \times Y_
 \[
   \dim_{\K} S(2, m, n) = \dim_{\K} \Pbox - mn = Z(m + 2, n + 2) - mn = H(2, m, n)
 \]
-by~\eqref{eq:H2mn}. In particular, the boundary cases satisfy $H(2, 1, n) = z(n)$ and $H(2, 2, n) = 2z(n)$ (and symmetrically in $m$), with all four corners $m, n \in \{1, 2\}$ having dimension $0$.
+by~\eqref{eq:H2mn}. In particular, $H(2, 1, n) = z(n)$ and $H(2, 2, n) = 2z(n)$ (and symmetrically in $m$), with all four corners $m, n \in \{1, 2\}$ having dimension~$0$.
 \end{proof}
 
 \subsection{Cycle Closure and \texorpdfstring{$\Omega_D$}{Omega-D}-Isotropy}
 
-For any $P, P' \in S(2, m, n)$ and grid cells $e = (p, q), f = (p', q') \in B^+ \times C^+$, define the cycle kernel
+Write $\Cyc := \Cyc(K_{2,m,n}; \K)$. Let $T_D \subset E \times E$ be the set of ordered pairs $(e, f)$ of vertex-disjoint edges crossing in $D$ (so $|T_D| = 2\crnum(D)$ when $D$ is simple) or crossing an odd number of times in $D$ (so $|T_D| = 2\iocr(D)$ in Part~(b)). For any $P, P' \in S(2, m, n)$ and grid cells $e = (p, q), f = (p', q') \in B^+ \times C^+$, define the cycle kernel
 \[
   \Phi_{P, P'}(e, f) := \lambda_e \lambda_f (x_p + x_{p'})(w_q + w_{q'})\, P(e, f)\, P'(f, e).
 \]
-Define the evaluation map $\ev_D : S(2, m, n) \to \K^{T_D}$ by $\ev_D(P)_{(e, f)} := P(e, f)$ and the symmetric bilinear form $\Omega_D$ on $\K^{T_D}$ by
+Define $\ev_D : S(2, m, n) \to \K^{T_D}$ by $\ev_D(P)_{(e, f)} := P(e, f)$ and the symmetric bilinear form $\Omega_D$ on $\K^{T_D}$ by
 \[
   \Omega_D(\alpha, \beta) := \sum_{(e, f) \in T_D} \lambda_e \lambda_f (x_e + x_f)(w_e + w_f)\,\alpha_{(e, f)}\,\beta_{(f, e)}.
 \]
 
 \begin{lemma}[Cycle closure and isotropy]\label{lem:isotropy}
-Assuming~\textbf{(F1)}--\textbf{(F3)}, every $P, P' \in S(2, m, n)$ satisfies $\Phi_{P, P'}|_{E \times E} \in \Cyc \otimes_{\K} \Cyc$ and $\Omega_D(\ev_D(P), \ev_D(P')) = 0$. Consequently, $\dim_{\K} \ev_D(S(2, m, n)) \le \iocr(D)$.
+Let $D$ be a simple drawing of $K_{2,m,n}$ (in Part~\textup{(a)}, using Lemma~\ref{lem:ribbon}), or a finite generic drawing of $K_{2,m,n}$ (in Part~\textup{(b)}, assuming~\textbf{(F1)}--\textbf{(F3)}). Then every $P, P' \in S(2, m, n)$ satisfies $\Phi_{P, P'}|_{E \times E} \in \Cyc \otimes_{\K} \Cyc$ and $\Omega_D(\ev_D(P), \ev_D(P')) = 0$. Consequently, $\dim_{\K} \ev_D(S(2, m, n)) \le \frac{1}{2}|T_D|$.
 \end{lemma}
 
 \begin{proof}
 We proceed in three stages (summarized alongside Lemma~\ref{lem:injectivity} in Table~\ref{tab:vanishing}).
 
 \medskip\noindent\textit{Stage 1 (Cycle closure).}
-In the polynomial $(x + y)(u + v) P(x, u, y, v) P'(y, v, x, u)$, the separate degrees in $x$ and in $y$ are each at most $1 + d_x + d_y = M - 2$, while the separate degrees in $u$ and in $v$ are each at most $1 + d_u + d_v = N - 2$. By~\eqref{eq:lagrange}, for every fixed cell $f \in E$, every full row sum $\sum_{q \in C^+} \Phi_{P, P'}((p, q), f)$ and every full column sum $\sum_{p \in B^+} \Phi_{P, P'}((p, q), f)$ vanish identically.
+In $(x + y)(u + v) P(x, u, y, v) P'(y, v, x, u)$, the separate degrees in $x$ and in $y$ are each at most $1 + d_x + d_y = M - 2$, while the separate degrees in $u$ and in $v$ are each at most $1 + d_u + d_v = N - 2$. By~\eqref{eq:lagrange}, for every fixed cell $f \in E$, every full row sum $\sum_{q \in C^+} \Phi_{P, P'}((p, q), f)$ and every full column sum $\sum_{p \in B^+} \Phi_{P, P'}((p, q), f)$ vanish identically.
 
 For $b \in B$, row $b$ contains no phantom cells, so $\partial(\Phi_{P, P'}(\cdot, f)|_E)(b) = \sum_{q \in C^+} \Phi_{P, P'}((b, q), f) = 0$; symmetrically, $\partial(\Phi_{P, P'}(\cdot, f)|_E)(c) = 0$ for every $c \in C$. For $a \in A$, the edges incident to $a$ occupy row $a$ and column $a$ outside $A \times A$. Summing the vanishing full row-$a$ sum and full column-$a$ sum in characteristic~$2$ cancels the diagonal phantom cell $(a, a)$ identically ($2\Phi_{P, P'}((a, a), f) = 0$), leaving
 \[
@@ -271,16 +380,16 @@ For $b \in B$, row $b$ contains no phantom cells, so $\partial(\Phi_{P, P'}(\cdo
 By~\eqref{eq:S-def}, $(u + t_{a_1}) \mid \Delta(u, v) \mid P(s_{a_2}, u, y, v)$ kills $P((a_2, a_1), f) = 0$, while $(v + t_{a_2}) \mid \Delta(u, v) \mid P'(x, u, s_{a_1}, v)$ kills $P'(f, (a_1, a_2)) = 0$ (since the third and fourth coordinates of $(f, (a_1, a_2))$ are $s_{a_1}$ and $t_{a_2}$). Hence both off-diagonal phantom terms vanish, so $\Phi_{P, P'}(\cdot, f)|_E \in \Cyc$ for all $f \in E$. By symmetry, $\Phi_{P, P'}(e, \cdot)|_E \in \Cyc$ for all $e \in E$, establishing $\Phi_{P, P'}|_{E \times E} \in \Cyc \otimes_{\K} \Cyc$.
 
 \medskip\noindent\textit{Stage 2 (Adjacent-pair elimination).}
-By~\textbf{(F3)}, $\sum_{e, f \in E} \Phi_{P, P'}(e, f) R_D(e, f) = 0$. Every identical, same-row, or same-column pair $(e, f)$ (including pairs in $A \times C$ or $B \times A$ sharing $a \in A$) is killed by $(x_p + x_{p'})(w_q + w_{q'}) = 0$. The remaining adjacent pairs are \emph{mixed adjacent pairs} $((a, c), (b, a))$ and $((b, a), (a, c))$ ($a \in A, b \in B, c \in C$), which vanish in all four cases by~\eqref{eq:S-def}: at $a = a_1$, $(u + t_{a_1}) \mid \Delta(u, v) \mid P(x, u, s_{a_1}, v)$ kills $P((b, a_1), (a_1, c)) = 0$ and $P'((b, a_1), (a_1, c)) = 0$; at $a = a_2$, $(v + t_{a_2}) \mid \Delta(u, v) \mid P(s_{a_2}, u, y, v)$ kills $P((a_2, c), (b, a_2)) = 0$ and $P'((a_2, c), (b, a_2)) = 0$. By~\textbf{(F1)}, only independent pairs $(e, f) \in T_D$ survive, yielding $\Omega_D(\ev_D(P), \ev_D(P')) = 0$.
+By Lemma~\ref{lem:ribbon} (in Part~(a)) or~\textbf{(F3)} (in Part~(b)), $\sum_{e, f \in E} \Phi_{P, P'}(e, f) R_D(e, f) = 0$. Every identical, same-row, or same-column pair $(e, f)$ (including pairs in $A \times C$ or $B \times A$ sharing $a \in A$) is killed by $(x_p + x_{p'})(w_q + w_{q'}) = 0$. The remaining adjacent pairs are \emph{mixed adjacent pairs} $((a, c), (b, a))$ and $((b, a), (a, c))$ ($a \in A, b \in B, c \in C$), which vanish in all four cases by~\eqref{eq:S-def}: at $a = a_1$, $(u + t_{a_1}) \mid \Delta(u, v) \mid P(x, u, s_{a_1}, v)$ kills $P((b, a_1), (a_1, c)) = 0$ and $P'((b, a_1), (a_1, c)) = 0$; at $a = a_2$, $(v + t_{a_2}) \mid \Delta(u, v) \mid P(s_{a_2}, u, y, v)$ kills $P((a_2, c), (b, a_2)) = 0$ and $P'((a_2, c), (b, a_2)) = 0$. Only independent pairs $(e, f) \in T_D$ survive, yielding $\Omega_D(\ev_D(P), \ev_D(P')) = 0$.
 
 \medskip\noindent\textit{Stage 3 (Non-degeneracy and dimension bound).}
-For every $(e, f) \in T_D$, we have $(f, e) \in T_D$ and $x_e \ne x_f$, $w_e \ne w_f$, so $c_{e,f} := \lambda_e \lambda_f (x_e + x_f)(w_e + w_f) \ne 0$. Hence $\Omega_D$ is block-diagonal with $\iocr(D)$ invertible $2 \times 2$ hyperbolic blocks $\bigl(\begin{smallmatrix} 0 & c_{e,f} \\ c_{e,f} & 0 \end{smallmatrix}\bigr)$ and is therefore non-degenerate on $\K^{T_D}$. Any isotropic subspace of a non-degenerate bilinear space of dimension $2\iocr(D)$ has dimension at most $\iocr(D)$, giving $\dim_{\K} \ev_D(S(2, m, n)) \le \iocr(D)$.
+For every $(e, f) \in T_D$, we have $(f, e) \in T_D$ and $x_e \ne x_f$, $w_e \ne w_f$, so $c_{e,f} := \lambda_e \lambda_f (x_e + x_f)(w_e + w_f) \ne 0$. Hence $\Omega_D$ is block-diagonal with $\frac{1}{2}|T_D|$ invertible $2 \times 2$ hyperbolic blocks $\bigl(\begin{smallmatrix} 0 & c_{e,f} \\ c_{e,f} & 0 \end{smallmatrix}\bigr)$ and is therefore non-degenerate on $\K^{T_D}$. Any isotropic subspace of a non-degenerate bilinear space of dimension $|T_D|$ has dimension at most $\frac{1}{2}|T_D|$, giving $\dim_{\K} \ev_D(S(2, m, n)) \le \frac{1}{2}|T_D|$.
 \end{proof}
 
-\subsection{Ordinary-Row Injectivity Descent via \texorpdfstring{\textbf{(F4)}}{(F4)} Alone}
+\subsection{Ordinary-Row Injectivity Descent}
 
 \begin{lemma}[Injectivity of $\ev_D$]\label{lem:injectivity}
-Assuming~\textbf{(F1)}--\textbf{(F4)}, the evaluation map $\ev_D : S(2, m, n) \to \K^{T_D}$ is injective for every finite generic drawing $D$ of $K_{2,m,n}$.
+Let $D$ be a simple drawing of $K_{2,m,n}$ (in Part~\textup{(a)}, using Lemma~\ref{lem:ribbon} and Theorem~\ref{thm:trans-detector}), or a finite generic drawing of $K_{2,m,n}$ (in Part~\textup{(b)}, assuming~\textbf{(F1)}--\textbf{(F4)}). Then $\ev_D : S(2, m, n) \to \K^{T_D}$ is injective.
 \end{lemma}
 
 \begin{proof}
@@ -304,14 +413,19 @@ Its separate-variable degrees satisfy $\deg_x(P \cdot \ell_1(x)) \le d_x + (d_y 
   \item $e = (a_2, a_1)$ or $((a_2, c), (b, a_2))$: killed by $\Delta(u, v) \mid P(s_{a_2}, u, y, v)$;
   \item $f = (a_1, a_2)$ or $((b, a_1), (a_1, c))$: killed by $\Delta(u, v) \mid P(x, u, s_{a_1}, v)$.
 \end{itemize}
-Diagonal phantom cells cancel in characteristic~$2$ exactly as in Lemma~\ref{lem:isotropy}, so $G|_{E \times E} \in \Cyc \otimes_{\K} \Cyc$ and~\textbf{(F3)} yields $\sum_{e, f \in E} G(e, f) R_D(e, f) = 0$.
+Diagonal phantom cells cancel in characteristic~$2$ exactly as in Lemma~\ref{lem:isotropy}, so $G|_{E \times E} \in \Cyc \otimes_{\K} \Cyc$, and Lemma~\ref{lem:ribbon} (Part~(a)) or~\textbf{(F3)} (Part~(b)) yields $\sum_{e, f \in E} G(e, f) R_D(e, f) = 0$.
 
-\medskip\noindent\textit{Stage 2 (Balanced detector application).}
-In $\sum_{e, f \in E} G(e, f) R_D(e, f) = 0$, every independent pair vanishes by~\textbf{(F1)} and $P \in \ker \ev_D$, every same-column pair is killed by $(w_q + w_{q'}) = 0$, every mixed adjacent pair vanishes as above, and every same-row pair with $p = p' \ne j$ is killed by $\ell_1(x_p) \ell_2(x_p) = 0$ (since $B^+ \setminus \{j\} = J_1 \sqcup J_2$). Only same-row pairs at $p = p' = j$ with $q \ne q' \in C^+$ remain:
+\medskip\noindent\textit{Stage 2 (Local detector application).}
+In $\sum_{e, f \in E} G(e, f) R_D(e, f) = 0$, every independent pair vanishes ($P \in \ker \ev_D$ on $T_D$ and $R_D = 0$ outside $T_D$), every same-column pair is killed by $(w_q + w_{q'}) = 0$, every mixed adjacent pair vanishes as above, and among equal-row pairs ($p = p'$), $\ell_1(x_p) \ell_2(x_p) = 0$ kills every $p \ne j$ (since $B^+ \setminus \{j\} = J_1 \sqcup J_2$). Only same-row pairs at $p = p' = j$ with $q \ne q' \in C^+$ remain:
 \[
   \bigl(\lambda_j^{(B^+)}\bigr)^2 \ell_1(U_j)\, \ell_2(U_j) \cdot \Bform_{N, L_j}\bigl(P(U_j, \cdot, U_j, \cdot),\, Q\bigr) = 0 \qquad (\forall Q \in \Pbox_{d_u, d_v}),
 \]
-where $L_j(q, q') := R_D((j, q), (j, q'))$ is the tournament on $C^+$ ($|C^+| = N = n + 2 \ge 3$) guaranteed by~\textbf{(F2)}. Because the row nodes are distinct indeterminates, $(\lambda_j^{(B^+)})^2 \ell_1(U_j) \ell_2(U_j) \ne 0$. Dividing by this nonzero scalar and applying the balanced detector~\textbf{(F4)} forces $P(U_j, u, U_j, v) = 0$ for every $j \in B$.
+where $L_j(q, q') := R_D((j, q), (j, q'))$ is a tournament on $C^+$ ($|C^+| = N = n + 2 \ge 3$). Because the row nodes are pairwise distinct, $(\lambda_j^{(B^+)})^2 \ell_1(U_j) \ell_2(U_j) \ne 0$. Dividing by this nonzero scalar:
+\begin{itemize}
+  \item In Part~(a), $L_j(q, q') = \mathbf{1}[q \prec_j q']$ is a \emph{transitive} tournament on $C^+$, so Theorem~\ref{thm:trans-detector} forces $P(U_j, u, U_j, v) = 0$.
+  \item In Part~(b), the balanced detector~\textbf{(F4)} forces $P(U_j, u, U_j, v) = 0$.
+\end{itemize}
+Thus $P(U_j, u, U_j, v) = 0$ for every $j \in B$.
 
 \medskip\noindent\textit{Stage 3 (Diagonal vanishing).}
 View $P(x, u, x, v)$ as a polynomial in $x$ over $\K[u, v]$. Its $x$-degree is at most $d_x + d_y = m - 1$, yet it vanishes at the $m$ distinct ordinary-row nodes $\{U_b : b \in B\}$ (requiring no analysis of the special rows $a_1, a_2$). Therefore $P(x, u, x, v) \equiv 0$.
@@ -349,7 +463,7 @@ Independent ($e \cap f = \emptyset$) & \textbf{Survives on $T_D$ ($\to \Omega_D 
 \end{table}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Lemmas~\ref{lem:dim}, \ref{lem:isotropy}, and~\ref{lem:injectivity}, every generic drawing $D$ of $K_{2,m,n}$ satisfies $H(2, m, n) = \dim_{\K} S(2, m, n) = \dim_{\K} \ev_D(S(2, m, n)) \le \iocr(D)$. Together with $\iocr(K_{2,m,n}) \le \crnum(K_{2,m,n}) \le \rcrnum(K_{2,m,n}) \le H(2,m,n)$~\cite{Har71,GHLPRY17}, this completes the proof.
+By Lemmas~\ref{lem:dim}, \ref{lem:isotropy}, and~\ref{lem:injectivity}, every $\crnum$-minimal (simple) drawing $D$ of $K_{2,m,n}$ satisfies $H(2, m, n) = \dim_{\K} S(2, m, n) = \dim_{\K} \ev_D(S(2, m, n)) \le \crnum(D)$, and (under~\textbf{(F1)}--\textbf{(F4)}) every generic drawing $D$ satisfies $H(2, m, n) \le \iocr(D)$. Combined with $\iocr(K_{2,m,n}) \le \crnum(K_{2,m,n}) \le \rcrnum(K_{2,m,n}) \le H(2,m,n)$~\cite{Har71,GHLPRY17}, this proves both Parts~(a) and~(b).
 \end{proof}
 
 \begin{remark}[Redundant special rows are also balanced]
@@ -357,32 +471,105 @@ Even if one evaluates the special rows $a_1, a_2 \in A$ via the general recipe o
 \end{remark}
 
 %=============================================================================
-\section{Scope, Barrier at \texorpdfstring{$l = 3$}{l = 3}, and Optional Corroboration}
-\label{sec:scope}
+\section{Consequences, Combinatorial Bridge, and Scope}
+\label{sec:consequences}
 %=============================================================================
 
+\subsection{Immediate Classical Crossing-Number Corollaries}
+
+\begin{corollary}[Classical Zarankiewicz theorem; self-contained lower bound]\label{cor:zarankiewicz}
+For all integers $m, n \ge 1$,
+\[
+  \crnum(K_{m, n}) = \rcrnum(K_{m, n}) = Z(m, n) = z(m)\,z(n).
+\]
+\end{corollary}
+
+\begin{proof}
+When $\min(m, n) \le 2$, $K_{m, n}$ is planar and $Z(m, n) = 0$. For $m, n \ge 3$, set $A = \emptyset$ ($B^+ = B$, $C^+ = C$, $M = m \ge 3$, $N = n \ge 3$) in Section~\ref{sec:proof} over any finite field $\K = \F_{2^k}$ with $2^k \ge \max(m, n)$, with degree parameters $d_x := \lceil (m - 3)/2 \rceil = \lfloor (m - 2)/2 \rfloor$, $d_y := \lfloor (m - 3)/2 \rfloor$, $d_u := \lceil (n - 3)/2 \rceil = \lfloor (n - 2)/2 \rfloor$, and $d_v := \lfloor (n - 3)/2 \rfloor$ (so $d_x + d_y = m - 3$, $d_u + d_v = n - 3$, $(d_x + 1)(d_y + 1) = z(m)$, and $(d_u + 1)(d_v + 1) = z(n)$), and ambient box $S(0, m, n) := \Pbox$ of dimension $Z(m, n)$. There are no phantom cells and no mixed adjacent pairs, so Lemmas~\ref{lem:ribbon} and~\ref{lem:isotropy} give $\dim_{\K} \ev_D(\Pbox) \le \crnum(D)$ for every simple drawing $D$, while Lemma~\ref{lem:injectivity} (with $B$ of size $m > m - 3 = d_x + d_y$ and Theorem~\ref{thm:trans-detector} on $C$) gives $\ker \ev_D = \{0\}$ (noting $d_y = 0$ at $m \in \{3, 4\}$ directly forces $P \equiv 0$, and $m \ge 5$ divides by $x + y$). Hence $\crnum(K_{m, n}) \ge Z(m, n)$, matching the published Zarankiewicz straight-line upper bound $\rcrnum(K_{m, n}) \le Z(m, n)$~\cite{Kle70}.
+\end{proof}
+
+\begin{corollary}[Complete tripartite $K_{1,m,n}$ and four-partite $K_{1,1,m,n}$]\label{cor:k1mn-k11mn}
+For all integers $m, n \ge 1$:
+\begin{enumerate}
+  \item[\textup{(a)}] Combining Corollary~\ref{cor:zarankiewicz} with the theorem of Yang and Wang~\cite{YW21} (completing Ho~\cite{Ho08}) yields
+  \[
+    \crnum(K_{1, m, n}) = \rcrnum(K_{1, m, n}) = H(1, m, n) = Z(m + 1, n + 1) - \left\lfloor \frac{m}{2} \right\rfloor \left\lfloor \frac{n}{2} \right\rfloor.
+  \]
+  \item[\textup{(b)}] Assuming the three parity lower-bound reductions in the preprint of Yang, Lu, Chen, and Yang~\cite{YLCY22} (\texttt{arXiv:2201.09465}), combining Theorem~\ref{thm:main}\textup{(a)}, Corollary~\ref{cor:zarankiewicz}, Part~\textup{(a)} above, and Harborth's straight-line upper bound~\cite{Har71} yields
+  \[
+    \crnum(K_{1, 1, m, n}) = \rcrnum(K_{1, 1, m, n}) = H(1, 1, m, n) = H(2, m, n) + \left\lfloor \frac{m}{2} \right\rfloor \left\lfloor \frac{n}{2} \right\rfloor.
+  \]
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(a) is immediate from~\cite{YW21}, which proves that $\crnum(K_{m,n}) = Z(m,n)$ for all $m, n \ge 1$ implies $\crnum(K_{1, m, n}) = H(1, m, n)$ for all $m, n \ge 1$, together with $\rcrnum(K_{1, m, n}) \le H(1, m, n)$~\cite{Har71,GHLPRY17}. For Part~(b), Harborth's $k$-partite formula~\cite{Har71} specializes at $(1, 1, m, n)$ to $H(1, 1, m, n) = H(2, m, n) + \lfloor m/2 \rfloor \lfloor n/2 \rfloor$ with $\rcrnum(K_{1, 1, m, n}) \le H(1, 1, m, n)$, while~\cite{YLCY22} proves three parity inequalities:
+\begin{align*}
+  2\crnum(K_{1, 1, m, n}) &\ge \crnum(K_{m+1, n+3}) + \crnum(K_{m+3, n+1}) - mn - \tfrac{1}{4}(m^2 + n^2) && (m, n \text{ even}), \\
+  2\crnum(K_{1, 1, m, n}) &\ge \crnum(K_{1, m+1, n+1}) + \crnum(K_{2, m, n}) - \tfrac{1}{4}(m + 1)(n + 1) + 1 && (m, n \text{ odd}), \\
+  4\crnum(K_{1, 1, m, n}) &\ge \crnum(K_{m+1, n+2}) + \crnum(K_{m+3, n+2}) + 2\crnum(K_{2, m, n}) \\
+                          &\qquad - m(n + 1) - \tfrac{1}{4}(n + 1)^2 && (m \text{ even, } n \text{ odd}),
+\end{align*}
+and symmetrically for $m$ odd, $n$ even. Substituting Corollary~\ref{cor:zarankiewicz}, Part~(a), and Theorem~\ref{thm:main}(a) evaluates the displayed right-hand sides to $2H(1, 1, m, n)$, $2H(1, 1, m, n)$, and $4H(1, 1, m, n)$ respectively (where $H(1, 1, m, n) = H(2, m, n) + \lfloor m/2 \rfloor \lfloor n/2 \rfloor$), so dividing by the respective left-hand coefficients ($2$, $2$, and $4$) yields $\crnum(K_{1, 1, m, n}) \ge H(1, 1, m, n)$ in every parity class.
+\end{proof}
+
+\subsection{A Short Purely Combinatorial Rectilinear Bridge}
+
+While Theorem~\ref{thm:main}(a) establishes the stronger topological crossing number $\crnum(K_{2, m, n}) = H(2, m, n)$ via polynomial isotropy, the rectilinear bound $\rcrnum(K_{2, m, n}) \ge \crnum(K_{m + 2, n + 2}) - mn$ admits a short elementary combinatorial proof with no polynomials at all.
+
+\begin{proposition}[Combinatorial rectilinear bridge]\label{prop:rect-bridge}
+For all integers $m, n \ge 1$,
+\[
+  \rcrnum(K_{2, m, n}) \;\ge\; \crnum(K_{m + 2, n + 2}) - mn.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $D$ be a $\rcrnum$-minimal straight-line drawing of $K_{2, m, n}$ in $\mathbb{R}^2$, perturbed infinitesimally into general position (no three vertices collinear) without increasing crossings. Draw the straight line $\mathcal{L} := \overline{a_1 a_2}$ through $a_1$ and $a_2$, partitioning $\mathbb{R}^2 \setminus \mathcal{L}$ into open half-planes $H^+, H^-$, and partitioning $B = B^+_0 \sqcup B^-_0$ ($|B^+_0| = m_+, |B^-_0| = m_-$) and $C = C^+_0 \sqcup C^-_0$ ($|C^+_0| = n_+, |C^-_0| = n_-$). On the sphere $S^2 = \mathbb{R}^2 \cup \{\infty\}$, the circle $\overline{\mathcal{L}} := \mathcal{L} \cup \{\infty\}$ is divided by $a_1, a_2$ into two complementary closed arcs with endpoints $a_1, a_2$: the closed segment $\gamma_1 := [a_1, a_2]$ and the closed exterior arc $\gamma_2 := \overline{\mathcal{L} \setminus [a_1, a_2]} \cup \{\infty\}$. Because every edge of $D$ is a straight segment, no edge incident to $a_1$ or $a_2$ crosses $\gamma_1$ or $\gamma_2$ in its interior, while each edge $bc$ ($b \in B, c \in C$) crosses $\gamma_1 \cup \gamma_2$ exactly once if $b, c$ lie on opposite sides of $\mathcal{L}$ ($m_+ n_- + m_- n_+$ edges) and zero times if $b, c$ lie on the same side.
+
+Translate, rotate, and scale so $a_1 = (0, 0)$ and $a_2 = (1, 0)$ on $\mathcal{L} = \{y = 0\}$. Fix small disjoint closed disks $D_1, D_2$ of radius $\delta > 0$ centered at $a_1, a_2$, disjoint from all other vertices, all non-incident edges, and all crossings of $D$, and choose displacement $0 < \varepsilon \ll \delta$ so that moving $a_1, a_2$ by $\pm\varepsilon$ along $\mathcal{L}$ preserves every crossing and non-crossing outside $D_1 \cup D_2$. Replace $a_1, a_2$ by pairs $(a_1^B, a_1^C)$ and $(a_2^B, a_2^C)$ along $\mathcal{L}$ in two global orientations:
+\begin{itemize}
+  \item \emph{Orientation~I:} $a_1^B = (+\varepsilon, 0)$, $a_1^C = (-\varepsilon, 0)$, $a_2^C = (1 - \varepsilon, 0)$, $a_2^B = (1 + \varepsilon, 0)$; route $(a_1^B, a_2^C)$ along $\gamma_1$, $(a_2^B, a_1^C)$ along $\gamma_2$, and $(a_1^B, a_1^C), (a_2^B, a_2^C)$ along the tiny segments $[-\varepsilon, +\varepsilon]$ and $[1-\varepsilon, 1+\varepsilon]$ on $\mathcal{L}$.
+  \item \emph{Orientation~II:} swap $B \leftrightarrow C$ at both $a_1$ and $a_2$, routing $(a_2^B, a_1^C)$ along $\gamma_1$ and $(a_1^B, a_2^C)$ along $\gamma_2$.
+\end{itemize}
+In each orientation, reconnecting $a_i c \mapsto a_i^B c$ and $b a_i \mapsto b a_i^C$ by straight segments produces a drawing $D^+$ of $K_{m+2, n+2}$ on $S^2$ (hence in $\mathbb{R}^2$) whose four new edges on $\overline{\mathcal{L}}$ form a $4$-cycle of pairwise interior-disjoint arcs crossing $D$ exactly $m_+ n_- + m_- n_+$ times in total. Inside the $\delta$-disk $D_i$ around $a_i$ ($i \in \{1, 2\}$), a pair of displaced edges $a_i^B c$ and $b a_i^C$ crosses zero times in both orientations if $b, c$ lie on opposite sides of $\mathcal{L}$, and crosses in \emph{exactly one} of Orientations~I and~II if $b, c$ lie on the same side of $\mathcal{L}$ (with all crossings among displaced edges incident to $a_i$ occurring inside $D_i$ for $\varepsilon \ll \delta$). Thus the local crossing counts $L(\mathrm{I})$ and $L(\mathrm{II})$ at $a_1$ and $a_2$ satisfy $L(\mathrm{I}) + L(\mathrm{II}) = 2(m_+ n_+ + m_- n_-)$, so $\min(L(\mathrm{I}), L(\mathrm{II})) \le m_+ n_+ + m_- n_-$. Choosing the better orientation yields
+\[
+  \crnum(K_{m+2, n+2}) \le \crnum(D^+) \le \crnum(D) + (m_+ n_+ + m_- n_-) + (m_+ n_- + m_- n_+) = \rcrnum(K_{2, m, n}) + mn. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+For any pseudolinear drawing $D$ of $K_{2, m, n}$ (realized in a pseudoline arrangement in which every edge lies on a pseudoline), Levi's Enlargement Lemma furnishes an auxiliary pseudoline $\mathcal{L}$ passing through $a_1$ and $a_2$ (and avoiding all other vertices after infinitesimal perturbation) that meets every edge $bc$ at most once and every edge incident to $a_1, a_2$ only at its endpoint; hence the proof of Proposition~\ref{prop:rect-bridge} yields the same lower bound for pseudolinear drawings.
+\end{remark}
+
+\subsection{Scope, Barrier at \texorpdfstring{$l = 3$}{l = 3}, and Optional Corroboration}
+
 \begin{remark}[Why single-grid tightness stops at $l = 2$]
-In the general tripartite construction $S(l, m, n)$ on the $(m + l) \times (n + l)$ grid~\cite{Sch26conjd}, annihilating all $l(l - 1)$ off-diagonal phantom cells incurs a codimension penalty beyond $H(l, m, n)$ proportional to $z(l)\lfloor mn/2 \rfloor$:
+In the general tripartite construction $S(l, m, n)$ on the $(m + l) \times (n + l)$ grid~\cite{Sch26conjd}, combining Lemma~\ref{lem:ribbon} and Theorem~\ref{thm:trans-detector} removes all unbalanced detector bottlenecks for classical $\crnum$, establishing $\crnum(K_{l, m, n}) \ge \dim_{\K} S(l, m, n)$ for \emph{all} $l, m, n \ge 1$. However, annihilating all $l(l - 1)$ off-diagonal phantom cells still incurs a codimension penalty beyond $H(l, m, n)$ proportional to $z(l)\lfloor mn/2 \rfloor$:
 \[
   \dim_{\K} S(l, m, n) = H(l, m, n) - z(l)\left\lfloor \frac{mn}{2} \right\rfloor - O\bigl(l^3(m + n) + l^4\bigr).
 \]
-For $l = 1$, $\dim_{\K} S(1, m, n) = H(1, m, n)$ whenever $n$ is even (or $\min(m, n) = 1$), and falls short by $\lfloor m/2 \rfloor$ when $n \ge 3$ is odd and $m \ge 2$ (for instance, $\dim_{\K} S(1, 3, 3) = 2 < 3 = H(1, 3, 3)$). For $l = 2$, $z(2) = 0$ and the construction matches $H(2, m, n)$ identically for all $m, n \ge 1$. Starting at $l = 3$ ($z(3) = 1$), $\dim_{\K} S(3, m, n)$ falls short of $H(3, m, n)$ by $\lfloor mn/2 \rfloor + O(m + n)$ (for example, $H(3, 4, n) - \dim_{\K} S(3, 4, n) = 3n - 2 = mn/2 + (n - 2)$ for every even $n \ge 4$). Thus $l = 2$ is the exact sharpness boundary of this single-grid characteristic-$2$ polynomial construction.
+For $l = 1$, $\dim_{\K} S(1, m, n) = H(1, m, n)$ whenever $n$ is even (or $\min(m, n) = 1$), and falls short by $\lfloor m/2 \rfloor$ when $n \ge 3$ is odd and $m \ge 2$ (e.g., $\dim_{\K} S(1, 3, 3) = 2 < 3 = H(1, 3, 3)$). For $l = 2$, $z(2) = 0$ and the construction matches $H(2, m, n)$ identically for all $m, n \ge 1$. Starting at $l = 3$ ($z(3) = 1$), $\dim_{\K} S(3, m, n)$ falls short of $H(3, m, n)$ by $\lfloor mn/2 \rfloor + O(m + n)$ (for example, $H(3, 4, n) - \dim_{\K} S(3, 4, n) = 3n - 2 = mn/2 + (n - 2)$ for every even $n \ge 4$). Thus $l = 2$ is the exact sharpness boundary of this single-grid characteristic-$2$ polynomial construction.
 \end{remark}
 
-Because~\cite{SS26} is currently an unrefereed preprint, Theorem~\ref{thm:main} should be distinguished from classical reductions that do not invoke~\cite{SS26}, such as the Zarankiewicz-to-Harborth bridge for $\crnum(K_{2,5,n})$ in~\cite{Sch26k25n}.
-
-\paragraph{Optional finite-field sanity check.}
-Although the proof of Theorem~\ref{thm:main} requires no computer assistance, the companion repository includes a standalone, zero-float, zero-dependency Python~3 script (\texttt{verifiers/verify\_k2mn\_and\_alleven\_3axis.py}, runtime $\sim 2\text{ s}$) that checks $\dim_{\K} S(2, m, n) = H(2, m, n)$ for $1 \le m, n \le 60$ and constructs $S(2, m, n)$ explicitly over $\F_{2^{16}}$ on $21$ explicit general-position integer straight-line drawings (optimal Harborth, convex suboptimal, and random suboptimal) across $K_{2,1,3}$, $K_{2,2,3}$, $K_{2,3,3}$, $K_{2,3,4}$, $K_{2,4,4}$, $K_{2,4,5}$, and $K_{2,5,5}$ ($H = 1, 2, 7, 12, 20, 34, 56$). On every instance, $\Omega_D$-isotropy is verified exhaustively over all $(\dim S)^2$ ordered basis pairs and $\operatorname{rank}(\ev_D|_{S(2,m,n)}) = H(2, m, n)$ holds on all $21$ drawings; $\Cyc$ cycle-boundary vanishing is verified exhaustively over all $(\dim S)^2$ basis pairs for $\dim S \le 20$ and over a deterministic subset of $218$ (resp.\ $284$) basis pairs for $\dim S = 34$ (resp.\ $56$).
+\paragraph{Optional finite-field and combinatorial sanity checks.}
+Although every proof in this paper requires no computer assistance, the companion repository includes two standalone, zero-float, zero-dependency Python~3 scripts (total runtime $\sim 3\text{ s}$):
+\begin{itemize}
+  \item \texttt{verifiers/verify\_k2mn\_and\_alleven\_3axis.py} checks $\dim_{\K} S(2, m, n) = H(2, m, n)$ for $1 \le m, n \le 60$ and constructs $S(2, m, n)$ explicitly over $\F_{2^{16}}$ on $21$ general-position integer straight-line drawings (optimal Harborth, convex suboptimal, and random suboptimal) across $K_{2,1,3}$ through $K_{2,5,5}$ ($H = 1, 2, 7, 12, 20, 34, 56$), verifying $\Omega_D$-isotropy exhaustively over all $(\dim S)^2$ ordered basis pairs, $\operatorname{rank}(\ev_D|_{S(2,m,n)}) = H(2, m, n)$ on all $21$ drawings, and $\Cyc$ cycle-boundary vanishing exhaustively for $\dim S \le 20$ and over a deterministic subset of $218$ (resp.\ $284$) basis pairs for $\dim S = 34$ (resp.\ $56$).
+  \item \texttt{verifiers/verify\_selfcontained\_v2.py} corroborates Lemma~\ref{lem:ribbon} (exact integer cross-product angular sorting on straight-line drawings of $K_5$, $K_{3,3}$, and $K_{2,3,3}$), Theorem~\ref{thm:trans-detector} (all $42$ boxes $3 \le N \le 14$ over $\F_{2^{16}}$ and $\F_{10^9+7}$, plus Step~1--3 identities), Corollary~\ref{cor:k1mn-k11mn}(b) (all $900$ pairs $1 \le m, n \le 30$), and Proposition~\ref{prop:rect-bridge} ($120$ exact integer straight-line drawings across six $(m, n)$ families).
+\end{itemize}
 
 %=============================================================================
 \section{AI-Provenance and Review Status}
 \label{sec:provenance}
 %=============================================================================
 
-This note and its optional corroboration script were authored and audited with substantial AI assistance (automated AI referee audit completed; no human mathematician has yet refereed this manuscript). All claims are explicitly conditional on Lemma~3.1, Corollary~3.1, and Theorem~3 of~\cite{SS26} (\texttt{arXiv:2611.21516v1}). Independent human verification of both this short proof and its external hypotheses in~\cite{SS26} is warmly welcomed.
+This note and its optional corroboration scripts were authored and audited with substantial AI assistance (automated AI referee audit completed; no human mathematician has yet refereed this manuscript). The lower-bound proofs of Theorem~\ref{thm:main}(a) and Corollary~\ref{cor:zarankiewicz}, as well as Proposition~\ref{prop:rect-bridge}, are self-contained (combined with the published straight-line upper bounds~\cite{Kle70,Har71,GHLPRY17}); Corollary~\ref{cor:k1mn-k11mn}(a) additionally uses~\cite{YW21}; Theorem~\ref{thm:main}(b) is explicitly conditional on Lemma~3.1, Corollary~3.1, and Theorem~3 of~\cite{SS26} (\texttt{arXiv:2611.21516v1}); and Corollary~\ref{cor:k1mn-k11mn}(b) is explicitly conditional on the preprint~\cite{YLCY22} (\texttt{arXiv:2201.09465}). Independent human verification is warmly welcomed.
 
-\newpage
-\begin{thebibliography}{9}
+\clearpage
+{\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}
 
 \bibitem{Asa86}
 K.~Asano, \emph{The crossing number of $K_{1,3,n}$ and $K_{2,3,n}$}, J.~Graph Theory \textbf{10} (1986), no.~1, 1--8.
@@ -392,6 +579,9 @@ E.~Gethner, L.~Hogben, B.~Lidick\'{y}, F.~Pfender, A.~Ruiz, and M.~Young, \emph{
 
 \bibitem{Har71}
 H.~Harborth, \emph{\"{U}ber die Kreuzungszahl vollst\"{a}ndiger, $n$-geteilter Graphen}, Math.\ Nachr.\ \textbf{48} (1971), 179--188.
+
+\bibitem{Ho08}
+P.~T.~Ho, \emph{The crossing number of $K_{1,m,n}$}, Discrete Math.\ \textbf{308} (2008), no.~24, 5996--6002.
 
 \bibitem{Ho13}
 P.~T.~Ho, \emph{The crossing number of $K_{2,4,n}$}, Ars Combinatoria \textbf{109} (2013), 527--537.
@@ -403,11 +593,21 @@ D.~J.~Kleitman, \emph{The crossing number of $K_{5,n}$}, J.~Combin.\ Theory \tex
 M.~Schaefer and D.~\v{S}tefankovi\v{c}, \emph{Crossing Numbers of Complete Graphs: the independent odd crossing number}, preprint, \texttt{arXiv:2611.21516v1}, November~2026.
 
 \bibitem{Sch26conjd}
-T.~Schulze, \emph{Unbalanced tournament detectors for Harborth's conjecture}, AI-assisted research preprint, \url{https://github.com/schulzee/harborth-conjd}, 2026.
+T.~Schulze, \emph{Unbalanced tournament detectors for Harborth's conjecture}, AI-assisted research preprint, \url{https://github.com/schulzee/harborth-conjd}, \texttt{DOI: 10.5281/zenodo.24775759}, 2026.
 
 \bibitem{Sch26k25n}
 T.~Schulze, \emph{All-$n$ Zarankiewicz-to-Harborth bridge for $K_{2,5,n}$, Woodall horizons for $K_{2,5,n}$ and $K_{3,4,n}$, $\crnum(K_{3,5,5}) = 92$, even-part $K_{4,4,2r}$ collapse, and a Level-3 certificate for $K_{7,n}$}, AI-assisted preprint, \url{https://github.com/schulzee/harborth-k25n-k34n-k355}, 2026.
 
+\bibitem{Tut70}
+W.~T.~Tutte, \emph{Toward a theory of crossing numbers}, J.~Combin.\ Theory \textbf{8} (1970), 45--53.
+
+\bibitem{YLCY22}
+X.~Yang, N.~Lu, X.~Chen, and Y.~Yang, \emph{The crossing number of the complete $4$-partite graph $K_{1,1,m,n}$}, preprint, \texttt{arXiv:2201.09465}, January~2022.
+
+\bibitem{YW21}
+X.~Yang and Y.~Wang, \emph{The Conjecture on the Crossing Number of $K_{1,m,n}$ is true if Zarankiewicz's Conjecture Holds}, Graphs Combin.\ \textbf{37} (2021), no.~3, 1083--1088.
+
 \end{thebibliography}
+}
 
 \end{document}

@@ -1,18 +1,21 @@
 cff-version: 1.2.0
 title: "Harborth's Conjecture for K_{2,m,n} via Characteristic-2 Polynomial Isotropy"
-message: "If you use this preprint or optional verification script, please cite this repository."
+message: "If you use this preprint or optional verification scripts, please cite this repository."
 type: software
 authors:
   - family-names: Schulze
     given-names: Thomas
 repository-code: "https://github.com/schulzee/harborth-k2mn"
 doi: "10.5281/zenodo.24972789"
-version: "1.1.0"
+version: "2.0.0"
 date-released: "2026-12-08"
 license: MIT
 keywords:
   - crossing number
+  - rectilinear crossing number
   - independent odd crossing number
   - Harborth conjecture
+  - Zarankiewicz conjecture
   - complete tripartite graphs
   - polynomial isotropy
+  - transitive tournament detector
