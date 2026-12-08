@@ -1,2 +1,0 @@
-{"sizes": [3, 3, 3], "k": 14, "status": "UNSAT", "solver": "kissat", "k33": false, "sub": true, "sym": true, "vars": 10498, "clauses": 101630, "seconds": 53.3, "V": 9, "E": 27, "pairs": 216, "weight_r0": 15, "xvars_all": 189, "xvars_free": 134, "k33_clauses": 0, "sub_constraints": [[0, 7], [1, 7], [2, 7], [3, 7], [4, 7], [5, 7], [6, 7], [7, 7], [8, 7]], "sym_transpositions": 6}
-{"sizes": [3, 3, 3], "iocr": 15}

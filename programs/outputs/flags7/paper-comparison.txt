@@ -1,1 +1,0 @@
-mathematics items: 1891; words and numbers outside mathematics: 14904; equal: True

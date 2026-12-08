@@ -1,2 +1,0 @@
-{'V': 9, 'E': 27, 'pairs': 216, 'weight_r0': 15, 'xvars_all': 189, 'xvars_free': 134, 'k33_clauses': 0, 'sub_constraints': [], 'sym_transpositions': 6}
-Independent convex origin and switch space agree. Plain symmetry CNF matches byte-independent parsed clauses.

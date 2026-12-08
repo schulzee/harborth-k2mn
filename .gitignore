@@ -1,6 +1,10 @@
 __pycache__/
 *.pyc
-*.aux
-*.log
-*.out
+*.pyo
 .DS_Store
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
