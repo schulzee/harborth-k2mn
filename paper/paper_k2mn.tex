@@ -50,7 +50,7 @@ where $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$.
 Our lower-bound proof of this classical and rectilinear equality is self-contained (combined with the published straight-line upper bound~\cite{Har71,GHLPRY17}) and requires no unrefereed external dependencies: on any simple drawing, an elementary Jordan-curve ribbon perturbation produces a characteristic-$2$ crossing-parity pairing whose local tournaments are transitive, and a short elementary cyclic-invariance argument proves non-degeneracy of the transitive tournament detector over every field and any distinct nodes (allowing the entire proof to run over any finite field $\F_{2^k}$ with $2^k \ge \max(m+2, n+2)$).
 Embedding $E(K_{2,m,n})$ into an $(m+2)\times(n+2)$ grid and imposing a single shared bidegree-$(1,1)$ slice divisor $\Delta(u,v) = (u+t_{a_1})(v+t_{a_2})$ carves out an isotropic subspace $S(2,m,n)$ of exact dimension $Z(m+2,n+2) - mn = H(2,m,n)$ whose evaluation map is injective from ordinary rows alone.
 Assuming Lemma~3.1, Corollary~3.1, and Theorem~3 of Schaefer and \v{S}tefankovi\v{c}~\cite{SS26}, the same subspace also establishes the stronger independent odd crossing equality $\iocr(K_{2,m,n}) = H(2,m,n)$ for all $m, n \ge 1$.
-We conclude with immediate consequences: a self-contained lower-bound proof of Zarankiewicz's conjecture $\crnum(K_{m,n}) = \rcrnum(K_{m,n}) = Z(m,n)$, corollaries for $K_{1,m,n}$ and $K_{1,1,m,n}$, and a short purely combinatorial rectilinear bridge $\rcrnum(K_{2,m,n}) \ge \crnum(K_{m+2,n+2}) - mn$.
+We conclude with immediate consequences: an independent, self-contained classical re-derivation of Zarankiewicz's conjecture $\crnum(K_{m,n}) = \rcrnum(K_{m,n}) = Z(m,n)$ (making no priority claim over OpenAI~(2026) or Schaefer--\v{S}tefankovi\v{c}~\cite[\S9]{SS26}), corollaries for $K_{1,m,n}$ and $K_{1,1,m,n}$, and a short purely combinatorial rectilinear bridge $\rcrnum(K_{2,m,n}) \ge \crnum(K_{m+2,n+2}) - mn$.
 \end{abstract}
 
 %=============================================================================
@@ -477,7 +477,7 @@ Even if one evaluates the special rows $a_1, a_2 \in A$ via the general recipe o
 
 \subsection{Immediate Classical Crossing-Number Corollaries}
 
-\begin{corollary}[Classical Zarankiewicz theorem; self-contained lower bound]\label{cor:zarankiewicz}
+\begin{corollary}[Classical Zarankiewicz theorem; independent self-contained re-derivation]\label{cor:zarankiewicz}
 For all integers $m, n \ge 1$,
 \[
   \crnum(K_{m, n}) = \rcrnum(K_{m, n}) = Z(m, n) = z(m)\,z(n).
@@ -512,6 +512,9 @@ Part~(a) is immediate from~\cite{YW21}, which proves that $\crnum(K_{m,n}) = Z(m
 \end{align*}
 and symmetrically for $m$ odd, $n$ even. Substituting Corollary~\ref{cor:zarankiewicz}, Part~(a), and Theorem~\ref{thm:main}(a) evaluates the displayed right-hand sides to $2H(1, 1, m, n)$, $2H(1, 1, m, n)$, and $4H(1, 1, m, n)$ respectively (where $H(1, 1, m, n) = H(2, m, n) + \lfloor m/2 \rfloor \lfloor n/2 \rfloor$), so dividing by the respective left-hand coefficients ($2$, $2$, and $4$) yields $\crnum(K_{1, 1, m, n}) \ge H(1, 1, m, n)$ in every parity class.
 \end{proof}
+
+\paragraph{Priority note and immediate conditional consequences of OpenAI's Zarankiewicz claim.}
+Corollary~\ref{cor:zarankiewicz} makes no priority claim over OpenAI's~(2026) bipartite polynomial proof of Zarankiewicz's conjecture or over Schaefer and \v{S}tefankovi\v{c}~\cite[\S9]{SS26}, who already give a short characteristic-$2$ proof of the stronger bound $\iocr(K_{m,n}) = Z(m,n)$ by the same two-node-family construction; our contribution in Corollary~\ref{cor:zarankiewicz} is simply that for classical simple drawings, Lemma~\ref{lem:ribbon} and Theorem~\ref{thm:trans-detector} make the lower bound logically self-contained without invoking an unrefereed general-tournament detector. Independently of Corollary~\ref{cor:zarankiewicz}, assuming OpenAI's (currently unrefereed) Zarankiewicz theorem $\crnum(K_{m,n}) = Z(m,n)$ for all $m,n \ge 1$ immediately implies: (i)~$\crnum(K_{1,m,n}) = H(1,m,n)$ for all $m,n \ge 1$ (Ho~\cite{Ho08}; Yang--Wang~\cite{YW21}); (ii)~$\crnum(K_{1,1,m,n}) = H(1,1,m,n)$ for all $m,n \ge 1$ (even--even from Zarankiewicz alone, and all cases with at least one of $m,n$ odd via Yang--Lu--Chen--Yang~\cite[Corollary~3]{YLCY22} combined with Theorem~\ref{thm:main}(a)); (iii)~the all-$n$ ($n \ge 1$, zero finite gap) Harborth equalities $\crnum(K_{2,5,n}) = H(2,5,n)$ and $\crnum(K_{3,4,n}) = H(3,4,n)$ via our companion Zarankiewicz-to-Harborth bridges~\cite{Sch26k25n} (making $K_{3,4,n}$ a second $l=3$ infinite Harborth family alongside unconditional $K_{3,3,n}$); and (iv)~our $m=7$ tripartite / $m=8$ bipartite flag-algebra bound $\liminf_{n\to\infty}\crnum(K_{n,n,n})/H(n,n,n) > 0.9661213341$ (conditioned on $K_{n,2n}$ Zarankiewicz).
 
 \subsection{A Short Purely Combinatorial Rectilinear Bridge}
 
@@ -566,7 +569,7 @@ Although every proof in this paper requires no computer assistance, the companio
 
 This note and its optional corroboration scripts were authored and audited with substantial AI assistance (automated AI referee audit completed; no human mathematician has yet refereed this manuscript). The lower-bound proofs of Theorem~\ref{thm:main}(a) and Corollary~\ref{cor:zarankiewicz}, as well as Proposition~\ref{prop:rect-bridge}, are self-contained (combined with the published straight-line upper bounds~\cite{Kle70,Har71,GHLPRY17}); Corollary~\ref{cor:k1mn-k11mn}(a) additionally uses~\cite{YW21}; Theorem~\ref{thm:main}(b) is explicitly conditional on Lemma~3.1, Corollary~3.1, and Theorem~3 of~\cite{SS26} (\texttt{arXiv:2611.21516v1}); and Corollary~\ref{cor:k1mn-k11mn}(b) is explicitly conditional on the preprint~\cite{YLCY22} (\texttt{arXiv:2201.09465}). Independent human verification is warmly welcomed.
 
-\clearpage
+\medskip
 {\small
 \begin{thebibliography}{12}
 \setlength{\itemsep}{3pt}
