@@ -5,6 +5,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{tikz}
+\usepackage{microtype}
 \usepackage[
   hidelinks,
   pdftitle={Harborth's Conjecture for K(2,m,n) via Characteristic-2 Polynomial Isotropy},
@@ -34,7 +35,7 @@
 \newcommand{\Bform}{\mathcal{B}}
 \newcommand{\Cyc}{\mathcal{Z}_1}
 
-\title{Harborth's Conjecture for $K_{2,m,n}$ via Characteristic-$2$ Polynomial Isotropy}
+\title{Harborth's Conjecture for $K_{2,m,n}$\\ via Characteristic-$2$ Polynomial Isotropy}
 \author{Thomas Schulze\thanks{AI-assisted mathematical preprint; not yet refereed by a human mathematician; see Section~\ref{sec:provenance}.}}
 \date{December 2026}
 
@@ -52,6 +53,11 @@ Embedding $E(K_{2,m,n})$ into an $(m+2)\times(n+2)$ grid and imposing a single s
 Assuming Lemma~3.1, Corollary~3.1, and Theorem~3 of Schaefer and \v{S}tefankovi\v{c}~\cite{SS26}, the same subspace also establishes the stronger independent odd crossing equality $\iocr(K_{2,m,n}) = H(2,m,n)$ for all $m, n \ge 1$.
 We conclude with immediate consequences: an independent, self-contained classical re-derivation of Zarankiewicz's conjecture $\crnum(K_{m,n}) = \rcrnum(K_{m,n}) = Z(m,n)$ (making no priority claim over OpenAI~(2026) or Schaefer--\v{S}tefankovi\v{c}~\cite[\S9]{SS26}), corollaries for $K_{1,m,n}$ and $K_{1,1,m,n}$, and a short purely combinatorial rectilinear bridge $\rcrnum(K_{2,m,n}) \ge \crnum(K_{m+2,n+2}) - mn$.
 \end{abstract}
+
+\newpage
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\medskip
 
 %=============================================================================
 \section{Introduction, Main Result, and Attribution}
@@ -109,7 +115,28 @@ in two self-contained foundational lemmas plus three algebraic steps:
 \label{sec:foundations}
 %=============================================================================
 
-Every $\crnum$-minimal drawing $D$ of a finite simple graph $G = (V, E)$ in $\mathbb{R}^2$ is a \emph{simple drawing}: edges are simple Jordan arcs, adjacent edges never cross, and any two vertex-disjoint edges cross transversely at most once. Let $\Cyc(G; \K)$ denote the $\K$-vector space of $1$-cycles of $G$ (edge weightings with zero boundary at every vertex).
+Every $\crnum$-minimal drawing $D$ of a finite simple graph $G = (V, E)$ in $\mathbb{R}^2$ is a \emph{simple drawing}: edges are simple Jordan arcs, adjacent edges never cross, and any two vertex-disjoint edges cross transversely at most once. Let $\Cyc(G; \K)$ denote the $\K$-vector space of $1$-cycles of $G$ (edge weightings with zero boundary at every vertex). Table~\ref{tab:notation} collects the recurring symbols used across Sections~\ref{sec:intro}--\ref{sec:proof}.
+
+\begin{table}[htb]
+\centering
+\caption{Quick-reference summary of recurring notation across Sections~\ref{sec:intro}--\ref{sec:proof}.}
+\label{tab:notation}
+\small
+\begin{tabular}{@{} >{$}l<{$} >{\raggedright\arraybackslash}p{10.8cm} @{}}
+\toprule
+\text{Symbol} & Meaning and first appearance \\
+\midrule
+\crnum(G),\, \rcrnum(G),\, \iocr(G) & Classical, rectilinear, and independent odd crossing numbers (Sec.~\ref{sec:intro}). \\
+z(k),\, Z(a,b),\, H(l,m,n) & Zarankiewicz functions and Harborth's formula~\eqref{eq:harborth}--\eqref{eq:H2mn} (Sec.~\ref{sec:intro}). \\
+\Cyc(G;\K),\, R_D(e,f) & Space of $1$-cycles and ribbon-perturbation crossing-parity pairing (Sec.~\ref{sec:foundations}). \\
+\Pbox_{d_u,d_v},\, \Bform_{N,L} & Bivariate polynomial box and local tournament detector bilinear form (Sec.~\ref{sec:foundations}). \\
+B^+,\, C^+,\, M,\, N & Augmented vertex sets $B \sqcup A$, $C \sqcup A$ of sizes $M = m+2$, $N = n+2$ (Sec.~\ref{sec:proof}). \\
+x_p,\, w_q,\, \lambda_p^{(B^+)},\, \lambda_q^{(C^+)} & Distinct row/column nodes ($U_b, s_a$; $W_c, t_a$) and Lagrange weights (Sec.~\ref{sec:proof}). \\
+\Pbox,\, \Delta(u,v),\, S(2,m,n) & Ambient box ($\dim Z(M,N)$), slice divisor $(u+t_{a_1})(v+t_{a_2})$, isotropic subspace (Sec.~\ref{sec:proof}). \\
+\Phi_{P,P'},\, T_D,\, \ev_D,\, \Omega_D & Quadratic kernel, crossing-pair set, evaluation map, hyperbolic form (Sec.~\ref{sec:proof}). \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{lemma}[Simple-drawing ribbon-perturbation pairing]\label{lem:ribbon}
 Let $D$ be a finite simple drawing of a finite simple graph $G = (V, E)$ in $\mathbb{R}^2$. Around each vertex $v \in V$, choose a local ray segment $\rho_v$ from $v$ lying in one angular gap between incident edges, and let $\prec_v$ be the clockwise linear order on the neighborhood $N_G(v)$ starting from $\rho_v$. Define $R_D : E \times E \to \F_2$ by
@@ -227,37 +254,37 @@ Set $M := m + 2 \ge 3$, $N := n + 2 \ge 3$, $B^+ := B \sqcup A$ ($|B^+| = M$), a
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=0.88, font=\small]
-  % Main edge blocks (C: 0..4.0, a1: 4.0..5.15, a2: 5.15..6.3)
-  \fill[blue!5]  (0, 2.0) rectangle (4.0, 4.5);
-  \fill[green!6] (0, 0.0) rectangle (4.0, 2.0);
-  \fill[green!6] (4.0, 2.0) rectangle (6.3, 4.5);
+\begin{tikzpicture}[scale=0.85, font=\small]
+  % Main edge blocks (C: 0..3.7, a1: 3.7..5.1, a2: 5.1..6.5)
+  \fill[blue!5]  (0, 2.0) rectangle (3.7, 4.5);
+  \fill[green!6] (0, 0.0) rectangle (3.7, 2.0);
+  \fill[green!6] (3.7, 2.0) rectangle (6.5, 4.5);
 
   % 2x2 phantom corner A x A: diagonal vs off-diagonal
-  \fill[red!18]    (4.0, 1.0) rectangle (5.15, 2.0); % (a1, a1) diagonal
-  \fill[red!18]    (5.15, 0.0) rectangle (6.3, 1.0); % (a2, a2) diagonal
-  \fill[orange!16] (5.15, 1.0) rectangle (6.3, 2.0); % (a1, a2) off-diagonal
-  \fill[orange!16] (4.0, 0.0) rectangle (5.15, 1.0); % (a2, a1) off-diagonal
+  \fill[red!18]    (3.7, 1.0) rectangle (5.1, 2.0); % (a1, a1) diagonal
+  \fill[red!18]    (5.1, 0.0) rectangle (6.5, 1.0); % (a2, a2) diagonal
+  \fill[orange!16] (5.1, 1.0) rectangle (6.5, 2.0); % (a1, a2) off-diagonal
+  \fill[orange!16] (3.7, 0.0) rectangle (5.1, 1.0); % (a2, a1) off-diagonal
 
   % Outer border and block dividers
-  \draw[thick] (0, 0) rectangle (6.3, 4.5);
-  \draw[thick] (0, 2.0) -- (6.3, 2.0);
-  \draw[thick] (4.0, 0) -- (4.0, 4.5);
+  \draw[thick] (0, 0) rectangle (6.5, 4.5);
+  \draw[thick] (0, 2.0) -- (6.5, 2.0);
+  \draw[thick] (3.7, 0) -- (3.7, 4.5);
 
   % Internal A-row and A-column dividers
-  \draw[dashed, gray!80] (0, 1.0) -- (6.3, 1.0);
-  \draw[dashed, gray!80] (5.15, 0) -- (5.15, 4.5);
+  \draw[dashed, gray!80] (0, 1.0) -- (6.5, 1.0);
+  \draw[dashed, gray!80] (5.1, 0) -- (5.1, 4.5);
 
   % Block labels
-  \node[align=center] at (2.0, 3.25) {$B \times C$\\{\footnotesize ($mn$ edges)}};
-  \node[align=center, fill=green!6, inner sep=2.5pt] at (2.0, 1.0) {$A \times C$\\{\footnotesize ($2n$ edges)}};
-  \node[align=center, fill=green!6, inner sep=2.5pt] at (5.15, 3.25) {$B \times A$\\{\footnotesize ($2m$ edges)}};
+  \node[align=center] at (1.85, 3.25) {$B \times C$\\{\footnotesize ($mn$ edges)}};
+  \node[align=center, fill=green!6, inner sep=2.5pt] at (1.85, 1.0) {$A \times C$\\{\footnotesize ($2n$ edges)}};
+  \node[align=center, fill=green!6, inner sep=2.5pt] at (5.1, 3.25) {$B \times A$\\{\footnotesize ($2m$ edges)}};
 
   % Phantom cell labels
-  \node[font=\scriptsize] at (4.575, 1.5) {$(a_1, a_1)$};
-  \node[font=\scriptsize] at (5.725, 1.5) {$(a_1, a_2)$};
-  \node[font=\scriptsize] at (4.575, 0.5) {$(a_2, a_1)$};
-  \node[font=\scriptsize] at (5.725, 0.5) {$(a_2, a_2)$};
+  \node[font=\scriptsize] at (4.4, 1.5) {$(a_1, a_1)$};
+  \node[font=\scriptsize] at (5.8, 1.5) {$(a_1, a_2)$};
+  \node[font=\scriptsize] at (4.4, 0.5) {$(a_2, a_1)$};
+  \node[font=\scriptsize] at (5.8, 0.5) {$(a_2, a_2)$};
 
   % Row labels (left)
   \node[left] at (-0.15, 3.25) {$B$ ($m$ rows, $x_b = U_b$)};
@@ -265,14 +292,14 @@ Set $M := m + 2 \ge 3$, $N := n + 2 \ge 3$, $B^+ := B \sqcup A$ ($|B^+| = M$), a
   \node[left] at (-0.15, 0.5) {$a_2$ ($x_{a_2} = s_{a_2}$)};
 
   % Column labels (top)
-  \node[above] at (2.0, 4.6) {$C$ ($n$ cols, $w_c = W_c$)};
-  \node[above] at (4.575, 4.6) {$a_1$};
-  \node[above] at (5.725, 4.6) {$a_2$};
-  \node[above, font=\scriptsize, gray!80!black] at (4.575, 5.05) {$t_{a_1}$};
-  \node[above, font=\scriptsize, gray!80!black] at (5.725, 5.05) {$t_{a_2}$};
+  \node[above] at (1.85, 4.6) {$C$ ($n$ cols, $w_c = W_c$)};
+  \node[above] at (4.4, 4.6) {$a_1$};
+  \node[above] at (5.8, 4.6) {$a_2$};
+  \node[above, font=\scriptsize, gray!80!black] at (4.4, 5.05) {$t_{a_1}$};
+  \node[above, font=\scriptsize, gray!80!black] at (5.8, 5.05) {$t_{a_2}$};
 
   % Legend (right side)
-  \begin{scope}[shift={(6.7, 3.25)}]
+  \begin{scope}[shift={(6.85, 3.25)}]
     \node[anchor=west, font=\footnotesize\bfseries] at (0, 0.65) {Phantom corner $A \times A$:};
     \fill[red!18] (0, 0.05) rectangle (0.36, 0.36);
     \draw[gray] (0, 0.05) rectangle (0.36, 0.36);

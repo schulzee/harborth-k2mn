@@ -30,7 +30,7 @@ $$\mathrm{iocr}(K_{2,m,n}) = \mathrm{cr}(K_{2,m,n}) = \overline{\mathrm{cr}}(K_{
 
 The polynomial isotropy framework used here builds directly on the polynomial / Lagrange-weight method for complete and complete bipartite crossing numbers originated by **OpenAI (2026)**, and on the characteristic 2 edge-chain formulation, red–blue resolution pairing, and local-detector architecture developed by **Schaefer and Štefankovič (`arXiv:2611.21516v1`, November 2026)**, which in turn acknowledges the foundational edge-chain crossing theory of **Tutte (1970)**. For classical simple drawings, adjacent edges never cross, so the local tournaments are transitive and admit a self-contained elementary proof of Part (a); this logical self-containment does not diminish the methodological credit due to OpenAI (2026), Schaefer and Štefankovič (2026), and Tutte (1970).
 
-### Proof Architecture (Pages 2–11, Computer-Free)
+### Proof Architecture (Pages 3–12, Computer-Free)
 
 1. **Simple-Drawing Ribbon-Perturbation Pairing (Lemma 2.1):** An elementary Jordan-curve perturbation around each vertex of a simple drawing $D$ constructs $R_D : E \times E \to \mathbb{F}_2$ directly with transitive local tournaments $L_v(p, q) = \mathbf{1}[p \prec_v q]$ and cycle-tensor orthogonality $\sum_{e,f} \Psi(e,f) R_D(e,f) = 0$.
 2. **Universal Transitive Local Detector (Theorem 2.2):** A short elementary cyclic-invariance and single-term-isolation induction proves non-degeneracy of $\mathcal{B}_{N, L_{\mathrm{trans}}}$ on $\mathcal{P}_{e_1, e_2}$ for all $N \ge 3$, all $e_1 + e_2 = N - 3$, **every** field $\mathbb{K}$, and **every** choice of distinct nodes (independently machine-checked in Lean 4.33.1 with zero `sorryAx` in [`schulzee/harborth-conjd`](https://github.com/schulzee/harborth-conjd)).
@@ -50,7 +50,7 @@ The polynomial isotropy framework used here builds directly on the polynomial / 
 
 ## 2. Repository Layout
 
-- [`paper/paper_k2mn.pdf`](paper/paper_k2mn.pdf) & [`paper/paper_k2mn.tex`](paper/paper_k2mn.tex) — Self-contained 15-page paper (standard journal typography, TikZ grid figure, unified vanishing table, zero TeX warnings).
+- [`paper/paper_k2mn.pdf`](paper/paper_k2mn.pdf) & [`paper/paper_k2mn.tex`](paper/paper_k2mn.tex) — Self-contained 16-page paper (standard journal typography, Table of Contents, notation table, TikZ grid figure, unified vanishing table, zero TeX warnings).
 - [`verifiers/verify_k2mn_and_alleven_3axis.py`](verifiers/verify_k2mn_and_alleven_3axis.py) — Optional ~2-second pure-Python stdlib sanity check (zero third-party packages, zero floats, zero `assert`, zero `/tmp` writes): verifies $\dim_{\mathbb{K}} S(2,m,n) = H(2,m,n)$ for $1 \le m, n \le 60$ and constructs $S(2,m,n)$ over $\mathbb{F}_{2^{16}}$ on $21$ explicit optimal and suboptimal straight-line drawings across $K_{2,1,3}$ through $K_{2,5,5}$.
 - [`verifiers/verify_selfcontained_v2.py`](verifiers/verify_selfcontained_v2.py) — Optional ~0.3-second pure-Python stdlib sanity check (zero third-party packages, zero floats, zero `/` divisions, zero `assert`, zero `/tmp` writes): corroborates Lemma 2.1 ($496$ cycle-basis pairs on $K_5, K_{3,3}, K_{2,3,3}$ in CW/CCW), Theorem 2.2 (all $42$ boxes $3 \le N \le 14$ over $\mathbb{F}_{2^{16}}$ and $\mathbb{F}_{10^9+7}$ plus Step 1–3 identities), Corollary 4.2(b) (all $900$ pairs $1 \le m, n \le 30$), and Proposition 4.3 ($120$ exact integer straight-line drawings across six $(m,n)$ families).
 - `SHA256SUMS` — Exact SHA-256 manifest covering all other release files.
