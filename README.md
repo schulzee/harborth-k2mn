@@ -10,6 +10,9 @@
 > The stronger independent odd crossing equality $\mathrm{iocr}(K_{2,m,n}) = H(2,m,n)$ (Theorem 1.1(b)) remains explicitly conditional on Lemma 3.1, Corollary 3.1, and Theorem 3 of Schaefer and Štefankovič (`arXiv:2611.21516v1`), and the four-partite $K_{1,1,m,n}$ consequence (Corollary 4.2(b)) is explicitly conditional on the preprint of Yang, Lu, Chen, and Yang (`arXiv:2201.09465`).
 > This manuscript and its optional corroboration scripts were authored and audited with substantial AI assistance (automated AI referee audit completed; no human mathematician has yet refereed this paper). Independent human verification is warmly welcomed.
 
+> [!NOTE]
+> **Subsequent Program Updates (2026-12-22):** The archived `v2.0.0` PDF, verifiers, and Zenodo record (`10.5281/zenodo.24972789`) remain unchanged. Since `v2.0.0`, computer-free, zero-Zarankiewicz `[2-ref]` follow-up manuscripts (independent automated AI referee audits, distinct from human peer review, which remains pending; good drawings only — ordinary $\mathrm{cr}$ and rectilinear $\overline{\mathrm{cr}}$, not $\mathrm{iocr}$), beginning with [`harborth-k3mn-k4mn`](https://github.com/schulzee/harborth-k3mn-k4mn) (`v1.0.2`), settle all $K_{3,m,n}$, $K_{4,m,n}$, $K_{5,m,n}$, $K_{6,m,n}$, $K_{7,m,n}$, $K_{8,8..10,n}$, $K_{9,9,2h+1}$, and all-size 1-page (convex) drawings without invoking Zarankiewicz's conjecture, moving the unique smallest open complete tripartite graph to **$K_{9,9,10}$** ($H = 3{,}136$). See the [Research Program Hub](https://github.com/schulzee/harborth-research).
+
 ---
 
 ## 1. Main Result
