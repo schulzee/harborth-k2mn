@@ -1,6 +1,6 @@
 # Harborth's Conjecture for $K_{2,m,n}$ via Characteristic-2 Polynomial Isotropy
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24972789.svg)](https://doi.org/10.5281/zenodo.24972789)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24972788.svg)](https://doi.org/10.5281/zenodo.24972788)
 
 **Author:** Thomas Schulze · **Release:** `v2.0.0` (`2026-12-08`)  
 [Read the Paper (PDF, 15 pp.)](paper/paper_k2mn.pdf) · [LaTeX Source](paper/paper_k2mn.tex) · [Research Program Hub](https://github.com/schulzee/harborth-research)
@@ -11,7 +11,7 @@
 > This manuscript and its optional corroboration scripts were authored and audited with substantial AI assistance (automated AI referee audit completed; no human mathematician has yet refereed this paper). Independent human verification is warmly welcomed.
 
 > [!NOTE]
-> **Subsequent Program Updates (2026-12-22):** The archived `v2.0.0` PDF, verifiers, and Zenodo record (`10.5281/zenodo.24972789`) remain unchanged. Since `v2.0.0`, computer-free, zero-Zarankiewicz `[2-ref]` follow-up manuscripts (independent automated AI referee audits, distinct from human peer review, which remains pending; good drawings only — ordinary $\mathrm{cr}$ and rectilinear $\overline{\mathrm{cr}}$, not $\mathrm{iocr}$), beginning with [`harborth-k3mn-k4mn`](https://github.com/schulzee/harborth-k3mn-k4mn) (`v1.0.2`), settle all $K_{3,m,n}$, $K_{4,m,n}$, $K_{5,m,n}$, $K_{6,m,n}$, $K_{7,m,n}$, $K_{8,8..10,n}$, $K_{9,9,2h+1}$, and all-size 1-page (convex) drawings without invoking Zarankiewicz's conjecture, moving the unique smallest open complete tripartite graph to **$K_{9,9,10}$** ($H = 3{,}136$). See the [Research Program Hub](https://github.com/schulzee/harborth-research).
+> **Subsequent Program Updates (2026-12-22):** The archived `v2.0.0` PDF, verifiers, and Zenodo record (`10.5281/zenodo.24980013`) remain unchanged. Since `v2.0.0`, computer-free, zero-Zarankiewicz `[2-ref]` follow-up manuscripts (independent automated AI referee audits, distinct from human peer review, which remains pending; good drawings only — ordinary $\mathrm{cr}$ and rectilinear $\overline{\mathrm{cr}}$, not $\mathrm{iocr}$), beginning with [`harborth-k3mn-k4mn`](https://github.com/schulzee/harborth-k3mn-k4mn) (`v1.0.2`), settle all $K_{3,m,n}$, $K_{4,m,n}$, $K_{5,m,n}$, $K_{6,m,n}$, $K_{7,m,n}$, $K_{8,8..10,n}$, $K_{9,9,2h+1}$, and all-size 1-page (convex) drawings without invoking Zarankiewicz's conjecture, moving the unique smallest open complete tripartite graph to **$K_{9,9,10}$** ($H = 3{,}136$). See the [Research Program Hub](https://github.com/schulzee/harborth-research).
 
 ---
 
@@ -77,4 +77,4 @@ python3 -B -O -W error verifiers/verify_selfcontained_v2.py
 ## 4. License and Citation
 
 MIT License for code and metadata; CC BY 4.0 for `paper/` (see [`LICENSE`](LICENSE) and [`CITATION.cff`](CITATION.cff)).  
-Zenodo DOI: [`10.5281/zenodo.24972789`](https://doi.org/10.5281/zenodo.24972789).
+Zenodo DOI: [`10.5281/zenodo.24972788`](https://doi.org/10.5281/zenodo.24972788).
